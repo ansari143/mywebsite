@@ -75,7 +75,7 @@ export default function MatchCard({ event, variant = "schedule" }: MatchCardProp
           <LocalDateTime
             isoDateTime={event.startTime}
             fallback={event.date}
-            mode={variant === "result" ? "dateTime" : "time"}
+            mode="dateTime"
           />
         </span>
         <span className="font-medium text-slate-600">{variant === "live" ? "Watch now" : variant === "result" ? "Final" : "Kickoff"}</span>
