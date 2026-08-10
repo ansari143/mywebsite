@@ -1,5 +1,24 @@
 import Link from "next/link";
-import { FaEnvelope } from "react-icons/fa";
+
+function MailIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      className="h-4 w-4"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+    >
+      <path
+        d="M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Z"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path d="m5 8 7 5 7-5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
 
 export default function Footer() {
   return (
@@ -9,14 +28,14 @@ export default function Footer() {
           <div>
             <h3 className="text-lg font-semibold text-slate-900">Nishaglobal Education</h3>
             <p className="mt-3 text-sm leading-7 text-slate-600">
-              Learn AI skills for every career role with career guidance for students worldwide, including free career tests,
-              global education guidance, practical resources, and future-ready skills.
+              Sports, education, and career guidance in one global destination with practical resources,
+              free tests, live sports updates, and future-ready skills.
             </p>
             <a
               href="mailto:nishaglobaleducation@gmail.com"
               className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-blue-700 hover:underline"
             >
-              <FaEnvelope /> nishaglobaleducation@gmail.com
+              <MailIcon /> nishaglobaleducation@gmail.com
             </a>
           </div>
 
@@ -24,10 +43,11 @@ export default function Footer() {
             <h4 className="text-sm font-semibold uppercase tracking-wide text-slate-900">Explore</h4>
             <div className="mt-3 flex flex-col gap-2 text-sm text-slate-600">
               <Link href="/" className="hover:text-blue-700">Home</Link>
+              <Link href="/sports" className="hover:text-blue-700">Sports</Link>
+              <Link href="/education" className="hover:text-blue-700">Education</Link>
               <Link href="/tests" className="hover:text-blue-700">Career Tests</Link>
               <Link href="/global-careers" className="hover:text-blue-700">Global Careers</Link>
               <Link href="/study-abroad" className="hover:text-blue-700">Study Abroad</Link>
-              <Link href="/international-students" className="hover:text-blue-700">International Students</Link>
               <Link href="/skills" className="hover:text-blue-700">Skills</Link>
               <Link href="/blog" className="font-medium text-blue-700 hover:text-blue-800">
     Blog
@@ -61,8 +81,9 @@ export default function Footer() {
 
             <div className="mt-4 flex flex-col gap-3 text-sm text-slate-600">
               <a href="mailto:nishaglobaleducation@gmail.com" className="flex items-center gap-2 hover:text-blue-700">
-                <FaEnvelope /> nishaglobaleducation@gmail.com
+                <MailIcon /> nishaglobaleducation@gmail.com
               </a>
+              <Link href="/privacy-policy" className="hover:text-blue-700">Privacy policy and cookie choices</Link>
               <Link href="/contact" className="hover:text-blue-700">Go to Contact Page</Link>
             </div>
           </div>

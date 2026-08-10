@@ -9,13 +9,11 @@ export default function Navbar() {
 
   const navLinks = [
     { href: "/", label: "Home" },
-    { href: "/tests", label: "Career Tests" },
-    { href: "/practice-tests", label: "Practice Tests" },
-    { href: "/global-careers", label: "Global Careers" },
+    { href: "/sports", label: "Sports" },
+    { href: "/education", label: "Education" },
+    { href: "/global-careers", label: "Career" },
     { href: "/study-abroad", label: "Study Abroad" },
-    { href: "/resources", label: "Resources" },
     { href: "/blog", label: "Blog" },
-    { href: "/skills", label: "Skills" },
     { href: "/contact", label: "Contact" },
   ];
 
@@ -25,7 +23,7 @@ export default function Navbar() {
         <Link href="/" className="flex items-center gap-3">
           <Image
             src="/logo.png"
-            alt="Nishaglobal Education Logo"
+            alt="Nisha Global Logo"
             width={44}
             height={44}
             priority
@@ -33,10 +31,10 @@ export default function Navbar() {
           />
           <div className="hidden sm:block">
             <span className="block text-lg font-semibold text-slate-900">
-              Nishaglobal Education
+              Nisha Global
             </span>
             <span className="block text-xs text-slate-500">
-              Learn AI skills for every career role with career guidance for students worldwide
+              Sports • Education • Career
             </span>
           </div>
         </Link>
@@ -55,10 +53,10 @@ export default function Navbar() {
           </nav>
 
           <Link
-            href="/tests"
+            href="/education"
             className="site-btn-primary"
           >
-            Free Test
+            Explore Hub
           </Link>
         </div>
 
@@ -76,11 +74,11 @@ export default function Navbar() {
         <div className="border-t border-slate-200 bg-white md:hidden">
           <div className="site-container flex flex-col gap-3 py-3 text-sm">
             <Link
-              href="/tests"
+              href="/education"
               onClick={() => setOpen(false)}
               className="site-btn-primary text-center"
             >
-              Start Free Career Test
+              Explore Education Hub
             </Link>
 
             {navLinks.map((item) => (

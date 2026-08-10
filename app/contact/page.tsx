@@ -80,6 +80,10 @@ export default function ContactPage() {
             relevant for students planning their future in countries such as the
             USA, Canada, the UK, Australia, Europe, and Mexico.
           </p>
+
+          <p className="mt-3 text-sm leading-7 text-slate-700 sm:text-base">
+            Messages submitted through the form are sent to our support workflow via Formspree and may be reviewed by our team to respond to your enquiry.
+          </p>
         </div>
       </section>
 

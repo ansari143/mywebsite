@@ -17,6 +17,8 @@ export const generateViewport = () => ({
 });
 
 export default function PrivacyPolicyPage() {
+  const effectiveDate = "August 10, 2026";
+
   const privacySchema = {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -46,6 +48,8 @@ export default function PrivacyPolicyPage() {
         <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
           Privacy Policy
         </h1>
+
+        <p className="mt-3 text-sm font-medium text-slate-400">Effective date: {effectiveDate}</p>
 
         <p className="mt-5 max-w-4xl text-base leading-8 text-slate-300 sm:text-lg">
           Nishaglobal Education respects your privacy and is committed to protecting your information.
@@ -117,15 +121,27 @@ export default function PrivacyPolicyPage() {
 
         <p className="mt-4 text-sm leading-7 text-slate-300 sm:text-base">
           This website may use cookies and similar technologies to improve functionality, analyze usage,
-          and enhance user experience.
+          and enhance user experience. A cookie preference banner is shown on first visit so you can
+          choose whether you want to allow non-essential advertising-related cookies.
         </p>
 
         <p className="mt-3 text-sm leading-7 text-slate-300 sm:text-base">
-          You can control or disable cookies through your browser settings at any time.
+          Your preference is stored locally in your browser. You can change it later by clearing site data
+          or using the browser settings for cookies.
         </p>
       </section>
 
       <section className="rounded-3xl border border-slate-700 bg-[#111827] p-6 shadow-sm sm:p-8">
+        <h2 className="text-2xl font-bold text-white">Contact Forms and Third-Party Services</h2>
+
+        <p className="mt-4 text-sm leading-7 text-slate-300 sm:text-base">
+          When you use the contact form, your name, email address, country, and message may be sent to
+          our contact processing provider, Formspree, so that we can review and reply to your enquiry.
+          Formspree may process your information according to its own privacy practices.
+        </p>
+      </section>
+
+      <section className="rounded-3xl border border-slate-700 bg-[#0b1220] p-6 shadow-sm sm:p-8">
         <h2 className="text-2xl font-bold text-white">
           Google AdSense and Third-Party Advertising
         </h2>
@@ -188,6 +204,31 @@ export default function PrivacyPolicyPage() {
         <p className="mt-4 text-sm leading-7 text-slate-300 sm:text-base">
           We take reasonable steps to protect user data. However, no internet-based system is completely secure.
           Users should avoid sharing highly sensitive information unless required through official and secure channels.
+        </p>
+      </section>
+
+      <section className="rounded-3xl border border-slate-700 bg-[#0b1220] p-6 shadow-sm sm:p-8">
+        <h2 className="text-2xl font-bold text-white">Data Retention</h2>
+
+        <p className="mt-4 text-sm leading-7 text-slate-300 sm:text-base">
+          We retain submitted data only for as long as needed to respond to enquiries,
+          improve services, meet legal obligations, and maintain basic security records.
+          When data is no longer needed for these purposes, we delete or anonymize it where practical.
+        </p>
+      </section>
+
+      <section className="rounded-3xl border border-slate-700 bg-[#111827] p-6 shadow-sm sm:p-8">
+        <h2 className="text-2xl font-bold text-white">Your Privacy Choices and Rights</h2>
+
+        <p className="mt-4 text-sm leading-7 text-slate-300 sm:text-base">
+          Depending on your location, you may have rights to request access, correction,
+          deletion, or restriction of your personal information. You may also request that
+          we stop using your information for specific communication purposes.
+        </p>
+
+        <p className="mt-3 text-sm leading-7 text-slate-300 sm:text-base">
+          To make a privacy request, contact us using the details in the Contact section below.
+          We may ask for verification details before processing sensitive requests.
         </p>
       </section>
 

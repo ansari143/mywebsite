@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "Disclaimer",
+  title: "Disclaimer | Nishaglobal Education",
   description:
     "Disclaimer for Nishaglobal Education covering career tests, study abroad guidance, educational content, advertisements, and informational use for global users.",
   robots: {
@@ -17,6 +17,8 @@ export const generateViewport = () => ({
 });
 
 export default function DisclaimerPage() {
+  const effectiveDate = "August 10, 2026";
+
   const disclaimerSchema = {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -41,6 +43,8 @@ export default function DisclaimerPage() {
       <h1 className="text-2xl font-bold text-white sm:text-3xl">
         Disclaimer
       </h1>
+
+      <p className="mt-2 text-sm font-medium text-slate-400">Effective date: {effectiveDate}</p>
 
       <div className="mt-5 space-y-4 text-sm leading-7 text-white sm:text-base">
         <p>
@@ -114,14 +118,14 @@ export default function DisclaimerPage() {
         <p>
           If you have questions regarding this Disclaimer, please contact
           <a
-            className="ml-1 font-medium text-blue-700 hover:underline"
+            className="ml-1 font-medium text-blue-300 hover:underline"
             href="mailto:nishaglobaleducation@gmail.com"
           >
             nishaglobaleducation@gmail.com
           </a>
           or visit
           <a
-            className="ml-1 font-medium text-blue-700 hover:underline"
+            className="ml-1 font-medium text-blue-300 hover:underline"
             href="/contact"
           >
             /contact

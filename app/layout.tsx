@@ -1,25 +1,36 @@
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { Analytics } from "@vercel/analytics/next";
+import ConsentManager from "@/components/ConsentManager";
+import { Sora, Source_Sans_3 } from "next/font/google";
+
+const sora = Sora({
+  subsets: ["latin"],
+  variable: "--font-display",
+});
+
+const sourceSans3 = Source_Sans_3({
+  subsets: ["latin"],
+  variable: "--font-body",
+});
 
 export const metadata = {
   metadataBase: new URL("https://www.nishaglobaleducation.com"),
   title: {
-    default: "Nishaglobal Education",
+    default: "Nishaglobal Education | Sports, Education & Career",
     template: "%s",
   },
   description:
-    "Learn AI skills for every career role with career guidance for students worldwide, including free career tests, study abroad guides, educational resources, and future-ready skills learning.",
+    "Nishaglobal Education brings together sports updates, education resources, career guidance, study abroad information and future-ready AI skills.",
   icons: {
     icon: "/icon.png",
     shortcut: "/icon.png",
     apple: "/icon.png",
   },
   openGraph: {
-    title: "Nishaglobal Education",
+    title: "Nishaglobal Education | Sports, Education & Career",
     description:
-      "Learn AI skills for every career role with career guidance for students worldwide through free career tests, global education guides, resources, and future-ready skills.",
+      "Nishaglobal Education brings together sports updates, education resources, career guidance, study abroad information and future-ready AI skills.",
     url: "https://www.nishaglobaleducation.com",
     siteName: "Nishaglobal Education",
     locale: "en_US",
@@ -35,9 +46,9 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nishaglobal Education",
+    title: "Nishaglobal Education | Sports, Education & Career",
     description:
-      "Learn AI skills for every career role with career guidance for students worldwide, including free career tests, study abroad guides, educational resources, and future-ready skills learning.",
+      "Nishaglobal Education brings together sports updates, education resources, career guidance, study abroad information and future-ready AI skills.",
     images: ["/logo.png"],
   },
   verification: {
@@ -52,22 +63,22 @@ export const generateViewport = () => ({
 
 const organizationSchema = {
   "@context": "https://schema.org",
-  "@type": "EducationalOrganization",
+  "@type": "Organization",
   name: "Nishaglobal Education",
   url: "https://www.nishaglobaleducation.com",
   logo: "https://www.nishaglobaleducation.com/logo.png",
   image: "https://www.nishaglobaleducation.com/logo.png",
   email: "nishaglobaleducation@gmail.com",
   description:
-    "Nishaglobal Education helps learners build AI skills for every career role with career guidance for students worldwide, educational resources, study abroad guidance, free career tests, and future-ready skills learning.",
+    "Nishaglobal Education covers sports updates, education resources, career guidance, study abroad planning, and future-ready skills learning.",
   areaServed: "Worldwide",
-  availableLanguage: ["English", "Hindi"],
+  availableLanguage: ["English"],
   contactPoint: [
     {
       "@type": "ContactPoint",
       contactType: "customer support",
       email: "nishaglobaleducation@gmail.com",
-      availableLanguage: ["English", "Hindi"],
+      availableLanguage: ["English"],
     },
   ],
 };
@@ -78,9 +89,9 @@ const websiteSchema = {
   name: "Nishaglobal Education",
   url: "https://www.nishaglobaleducation.com",
   description:
-    "Learn AI skills for every career role with career guidance for students worldwide, including study abroad guides, free career tests, educational resources, and future-ready skills.",
+    "Nishaglobal Education brings together sports updates, education resources, career guidance, study abroad information and future-ready AI skills.",
   publisher: {
-    "@type": "EducationalOrganization",
+    "@type": "Organization",
     name: "Nishaglobal Education",
     url: "https://www.nishaglobaleducation.com",
     logo: {
@@ -104,13 +115,8 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8565540588287869"
-          crossOrigin="anonymous"
-        ></script>
       </head>
-      <body className="site-shell min-h-screen">
+      <body className={`${sora.variable} ${sourceSans3.variable} site-shell min-h-screen`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
@@ -127,7 +133,7 @@ export default function RootLayout({
         </main>
 
         <Footer />
-        <Analytics />
+        <ConsentManager />
       </body>
     </html>
   );

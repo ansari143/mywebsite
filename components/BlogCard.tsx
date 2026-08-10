@@ -58,6 +58,30 @@ const categoryVisuals: Record<
     to: "to-blue-100",
     text: "Career Guidance",
   },
+  "Sports Match Recaps": {
+    icon: "📣",
+    from: "from-cyan-100",
+    to: "to-sky-100",
+    text: "Match Recap",
+  },
+  "Sports History": {
+    icon: "🏛️",
+    from: "from-orange-100",
+    to: "to-amber-100",
+    text: "Sports History",
+  },
+  "Sports League Explainers": {
+    icon: "📘",
+    from: "from-indigo-100",
+    to: "to-blue-100",
+    text: "League Explainer",
+  },
+  "Sports Player & Team Analysis": {
+    icon: "🎯",
+    from: "from-emerald-100",
+    to: "to-teal-100",
+    text: "Player and Team Analysis",
+  },
 };
 
 export default function BlogCard({ post }: BlogCardProps) {

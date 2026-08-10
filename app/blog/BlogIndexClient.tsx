@@ -48,27 +48,29 @@ export default function BlogIndexClient({
     <div className="space-y-10">
       <section className="site-section bg-gradient-to-br from-blue-50 via-white to-indigo-50">
         <p className="inline-flex rounded-full border border-blue-100 bg-blue-50 px-3 py-1 text-sm font-semibold text-blue-700">
-          Nishaglobal Education Blog
+          Nishaglobal Sports and Education Blog
         </p>
         <h1 className="mt-4 max-w-4xl text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-          Study in USA, USA Careers, AI Careers, Scholarships, and Student Guidance
+          Sports Recaps, Study Abroad, USA Careers, AI Skills, and Student Guidance
         </h1>
         <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-700 sm:text-base">
-          Read practical guides built for students, parents, and international learners. Every blog is designed to help you make better decisions with real steps, clear comparisons, and action-ready roadmaps.
+          Read practical guides built for sports fans, students, parents, and international learners.
+          Every blog is designed to help you make better decisions with clear context, real steps,
+          and action-ready roadmaps.
         </p>
 
         <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <Link href="/blog/sports" className="site-btn-secondary">
+            Sports Blog
+          </Link>
+          <Link href="/blog/education-career" className="site-btn-secondary">
+            Education and Career Blog
+          </Link>
+          <Link href="/sports" className="site-btn-secondary">
+            Live Sports
+          </Link>
           <Link href="/tests" className="site-btn-secondary">
             Career Tests
-          </Link>
-          <Link href="/resources" className="site-btn-secondary">
-            Resources
-          </Link>
-          <Link href="/practice-tests" className="site-btn-secondary">
-            Practice Tests
-          </Link>
-          <Link href="/study-abroad" className="site-btn-secondary">
-            Study Abroad
           </Link>
         </div>
       </section>

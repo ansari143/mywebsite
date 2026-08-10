@@ -17,6 +17,8 @@ export const generateViewport = () => ({
 });
 
 export default function TermsAndConditionsPage() {
+  const effectiveDate = "August 10, 2026";
+
   const termsSchema = {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -42,6 +44,8 @@ export default function TermsAndConditionsPage() {
         <h1 className="text-2xl font-bold text-white sm:text-3xl">
           Terms & Conditions
         </h1>
+
+        <p className="mt-2 text-sm font-medium text-slate-400">Effective date: {effectiveDate}</p>
 
         <div className="mt-6 space-y-5 text-sm leading-7 text-white sm:text-base">
 
@@ -140,11 +144,30 @@ export default function TermsAndConditionsPage() {
     policies, or services of third-party platforms.
   </p>
 
+  <h2 className="font-semibold text-white">Suspension or Access Restriction</h2>
+  <p>
+    We reserve the right to limit, suspend, or block access to this website if we reasonably
+    believe a user is misusing the platform, attempting unauthorized access, or violating these terms.
+  </p>
+
   <h2 className="font-semibold text-white">Limitation of Liability</h2>
   <p>
     Nishaglobal Education is not liable for any direct or indirect loss resulting from
     reliance on website content, including but not limited to application outcomes,
     visa decisions, financial losses, or third-party actions.
+  </p>
+
+  <h2 className="font-semibold text-white">Privacy Policy</h2>
+  <p>
+    Use of this website is also governed by our Privacy Policy. Please review
+    <a className="ml-1 font-medium text-blue-700 hover:underline" href="/privacy-policy">/privacy-policy</a>
+    for details about data collection, usage, and user choices.
+  </p>
+
+  <h2 className="font-semibold text-white">Governing Law</h2>
+  <p>
+    These terms are intended to apply globally to users of this website. Where local law
+    requires specific consumer protections, those protections remain applicable.
   </p>
 
   <h2 className="font-semibold text-white">Changes to Terms</h2>

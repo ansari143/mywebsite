@@ -51,7 +51,10 @@ export default function PracticeTestsHubPage() {
     govSlugs.includes(category.slug)
   );
 
-  const renderCard = (category: (typeof practiceCategories)[number]) => {
+  const renderCard = (
+    category: (typeof practiceCategories)[number],
+    tone: "standard" | "government" = "standard"
+  ) => {
     const govCategory = govPracticeCategories.find(
       (item) => item.slug === category.slug
     );
@@ -60,23 +63,33 @@ export default function PracticeTestsHubPage() {
       ? govCategory.sets.filter((set) => set.isLive).length
       : practiceSets.filter((item) => item.category === category.slug).length;
 
+    const cardClass =
+      tone === "government"
+        ? "site-card border-amber-200 bg-amber-50"
+        : "site-card";
+
+    const primaryBadgeClass =
+      tone === "government"
+        ? "rounded-full border border-amber-200 bg-amber-100 px-3 py-1 text-amber-800"
+        : "rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-blue-800";
+
     return (
       <div
         key={category.slug}
-        className="rounded-2xl border border-slate-700 bg-slate-800/70 p-5"
+        className={cardClass}
       >
-        <h3 className="text-xl font-bold text-white">{category.title}</h3>
+        <h3 className="text-xl font-bold text-slate-900">{category.title}</h3>
 
-        <p className="mt-3 text-sm leading-7 text-slate-300">
+        <p className="mt-3 text-sm leading-7 text-slate-600">
           {category.description}
         </p>
 
         <div className="mt-4 flex flex-wrap gap-2 text-sm">
-          <span className="rounded-full border border-blue-500 bg-blue-950/50 px-3 py-1 text-blue-200">
+          <span className={primaryBadgeClass}>
             {count} practice set{count > 1 ? "s" : ""}
           </span>
 
-          <span className="rounded-full border border-slate-700 bg-emerald-950/40 px-3 py-1 text-slate-300">
+          <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-emerald-800">
             Instant feedback
           </span>
         </div>
@@ -95,37 +108,37 @@ export default function PracticeTestsHubPage() {
 
   return (
     <div className="site-page">
-      <section className="rounded-3xl border border-slate-700 bg-[#0b1220] p-6 shadow-sm sm:p-8 lg:p-10">
-        <span className="inline-flex rounded-full border border-blue-500 bg-blue-950/60 px-3 py-1 text-sm font-semibold text-blue-200">
+      <section className="site-section p-6 sm:p-8 lg:p-10">
+        <span className="inline-flex rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-sm font-semibold text-blue-800">
           Practice Zone
         </span>
 
-        <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+        <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
           Practice Tests: Master Exams with Targeted Preparation
         </h1>
 
-        <p className="mt-5 max-w-4xl text-base leading-8 text-slate-300 sm:text-lg">
+        <p className="mt-5 max-w-4xl text-base leading-8 text-slate-600 sm:text-lg">
           Access original practice question sets with instant scoring, detailed explanations,
           and performance analytics. Focus your preparation on specific exam patterns and
           question types.
         </p>
 
         <div className="mt-6 grid gap-4 md:grid-cols-2">
-          <div className="rounded-2xl border border-slate-700 bg-slate-800/70 p-5">
-            <h2 className="text-lg font-semibold text-white">
+          <div className="site-card">
+            <h2 className="text-lg font-semibold text-slate-900">
               Who These Practice Tests Are For
             </h2>
-            <p className="mt-2 text-sm leading-7 text-slate-300">
+            <p className="mt-2 text-sm leading-7 text-slate-600">
               Students preparing for competitive exams, test-takers seeking realistic practice,
               and learners who want detailed feedback on their performance.
             </p>
           </div>
 
-          <div className="rounded-2xl border border-slate-700 bg-slate-800/70 p-5">
-            <h2 className="text-lg font-semibold text-white">
+          <div className="site-card">
+            <h2 className="text-lg font-semibold text-slate-900">
               Who Should Consider Alternatives
             </h2>
-            <p className="mt-2 text-sm leading-7 text-slate-300">
+            <p className="mt-2 text-sm leading-7 text-slate-600">
               Learners seeking full video courses or complete study materials should combine
               these tests with structured lessons and official resources.
             </p>
@@ -137,7 +150,7 @@ export default function PracticeTestsHubPage() {
             (item) => (
               <span
                 key={item}
-                className="rounded-full border border-blue-500 bg-blue-950/50 px-3 py-1 text-blue-200"
+                className="rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-blue-800"
               >
                 {item}
               </span>
@@ -146,12 +159,12 @@ export default function PracticeTestsHubPage() {
         </div>
       </section>
 
-      <section className="rounded-3xl border border-slate-700 bg-[#111827] p-6 shadow-sm sm:p-8">
-        <h2 className="text-2xl font-bold text-white">
+      <section className="site-section-muted p-6 sm:p-8">
+        <h2 className="text-2xl font-bold text-slate-900">
           Practice Test Methodology
         </h2>
 
-        <p className="mt-3 text-slate-300">
+        <p className="mt-3 text-slate-600">
           Our practice tests mirror exam-style conditions with original questions, accurate
           timing, and answer explanations. Each test helps identify improvement areas.
         </p>
@@ -160,52 +173,52 @@ export default function PracticeTestsHubPage() {
           {methodology.map(([icon, title, desc]) => (
             <div
               key={title}
-              className="rounded-2xl border border-slate-700 bg-[#0b1220] p-5 text-center"
+              className="site-card text-center"
             >
               <div className="text-3xl">{icon}</div>
-              <h3 className="mt-3 font-semibold text-white">{title}</h3>
-              <p className="mt-2 text-sm leading-6 text-slate-300">{desc}</p>
+              <h3 className="mt-3 font-semibold text-slate-900">{title}</h3>
+              <p className="mt-2 text-sm leading-6 text-slate-600">{desc}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="rounded-3xl border border-slate-700 bg-[#0b1220] p-6 shadow-sm sm:p-8">
-        <h2 className="text-2xl font-bold text-white">
+      <section className="site-section p-6 sm:p-8">
+        <h2 className="text-2xl font-bold text-slate-900">
           Available Practice Categories
         </h2>
 
-        <p className="mt-2 text-slate-300">
+        <p className="mt-2 text-slate-600">
           Choose from comprehensive practice test collections covering major competitive
           exams. Each category includes question sets with different difficulty levels.
         </p>
 
         <div className="mt-6 grid gap-5 md:grid-cols-2">
-          {generalCategories.map(renderCard)}
+          {generalCategories.map((category) => renderCard(category, "standard"))}
         </div>
       </section>
 
-      <section className="rounded-3xl border border-amber-700 bg-amber-950/40 p-6 shadow-sm sm:p-8">
-        <span className="inline-flex rounded-full border border-amber-500 bg-amber-950/60 px-3 py-1 text-sm font-semibold text-amber-200">
+      <section className="site-section-accent-amber p-6 sm:p-8">
+        <span className="inline-flex rounded-full border border-amber-300 bg-amber-100 px-3 py-1 text-sm font-semibold text-amber-900">
           Government Jobs
         </span>
 
-        <h2 className="mt-4 text-2xl font-bold text-white">
+        <h2 className="mt-4 text-2xl font-bold text-slate-900">
           Government Jobs Practice Tests
         </h2>
 
-        <p className="mt-2 text-slate-300">
+        <p className="mt-2 text-slate-700">
           Bilingual practice sets for CTET, SSC, and Railway recruitment exams with
           full-length mocks, instant scoring, and Hindi-English support.
         </p>
 
         <div className="mt-6 grid gap-5 md:grid-cols-3">
-          {govCategories.map(renderCard)}
+          {govCategories.map((category) => renderCard(category, "government"))}
         </div>
       </section>
 
-      <section className="rounded-3xl border border-slate-700 bg-[#111827] p-6 shadow-sm sm:p-8">
-        <h2 className="text-2xl font-bold text-white">
+      <section className="site-section-muted p-6 sm:p-8">
+        <h2 className="text-2xl font-bold text-slate-900">
           Practice Test Categories Comparison
         </h2>
 
@@ -247,8 +260,8 @@ export default function PracticeTestsHubPage() {
         </div>
       </section>
 
-      <section className="rounded-3xl border border-slate-700 bg-[#0b1220] p-6 shadow-sm sm:p-8">
-        <h2 className="text-2xl font-bold text-white">
+      <section className="site-section p-6 sm:p-8">
+        <h2 className="text-2xl font-bold text-slate-900">
           Frequently Asked Questions
         </h2>
 
@@ -256,10 +269,10 @@ export default function PracticeTestsHubPage() {
           {faqs.map(([q, a]) => (
             <div
               key={q}
-              className="rounded-2xl border border-slate-700 bg-slate-800/70 p-5"
+              className="site-card"
             >
-              <h3 className="text-lg font-semibold text-white">{q}</h3>
-              <p className="mt-2 text-sm leading-7 text-slate-300">{a}</p>
+              <h3 className="text-lg font-semibold text-slate-900">{q}</h3>
+              <p className="mt-2 text-sm leading-7 text-slate-600">{a}</p>
             </div>
           ))}
         </div>

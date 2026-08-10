@@ -11,6 +11,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticRoutes = [
     "",
+    "/sports",
+    "/sports/football",
+    "/sports/nfl",
+    "/sports/mlb",
+    "/sports/nba",
+    "/sports/nhl",
+    "/education",
     "/about",
     "/blog",
     "/editorial-policy",
@@ -53,11 +60,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const routePriority = (route: string) => {
     if (route === "") return 1;
 
-    if (["/blog", "/resources", "/study-abroad", "/tests", "/skills"].includes(route)) {
+    if (["/blog", "/resources", "/study-abroad", "/tests", "/skills", "/sports", "/education"].includes(route)) {
       return 0.9;
     }
 
-    if (route.startsWith("/blog/") || route.startsWith("/study-in-") || route.startsWith("/resources/country/")) {
+    if (
+      route.startsWith("/blog/") ||
+      route.startsWith("/study-in-") ||
+      route.startsWith("/resources/country/") ||
+      route.startsWith("/sports/")
+    ) {
       return 0.85;
     }
 
@@ -76,6 +88,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const routeFrequency = (route: string): MetadataRoute.Sitemap[number]["changeFrequency"] => {
     if (route === "") return "weekly";
     if (route.startsWith("/blog") || route.startsWith("/resources")) return "weekly";
+    if (route.startsWith("/sports")) return "hourly";
     if (route.startsWith("/study-") || route.startsWith("/skills")) return "monthly";
     if (route.startsWith("/practice-tests") || route.startsWith("/tests")) return "monthly";
     return "monthly";

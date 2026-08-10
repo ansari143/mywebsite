@@ -15,6 +15,15 @@ function slugToId(value: string) {
 }
 
 function getCategoryInternalLink(category: string) {
+  if (
+    category === "Sports Match Recaps" ||
+    category === "Sports History" ||
+    category === "Sports League Explainers" ||
+    category === "Sports Player & Team Analysis"
+  ) {
+    return "/blog/sports";
+  }
+
   if (category === "AI & Tech Careers") {
     return "/skills";
   }
@@ -97,21 +106,38 @@ export default async function BlogDetailPage({ params }: BlogPageParams) {
     notFound();
   }
 
+  const matchRecap = post.content.matchRecap;
+  const isStoryRecap = post.category === "Sports Match Recaps" && Boolean(matchRecap);
+
   const tocItems = [
     { label: "Introduction", id: "introduction" },
-    { label: "Who this guide is for", id: "who-this-guide-is-for" },
-    { label: "Who should avoid this", id: "who-should-avoid-this" },
-    ...post.content.mainExplanation.map((section) => ({
-      label: section.heading,
-      id: slugToId(section.heading),
-    })),
-    { label: "Step-by-step guidance", id: "step-by-step-guidance" },
-    post.content.comparisonTable
-      ? { label: post.content.comparisonTable.title, id: "comparison-table" }
-      : null,
-    { label: "Common mistakes", id: "common-mistakes" },
-    { label: "Final tips", id: "final-tips" },
-    { label: "FAQs", id: "faqs" },
+    ...(isStoryRecap && matchRecap
+      ? [
+          { label: "Score card", id: "score-card" },
+          ...matchRecap.storySections.map((section) => ({
+            label: section.heading,
+            id: slugToId(section.heading),
+          })),
+          { label: matchRecap.keyStats.title, id: "key-stats" },
+          { label: matchRecap.spotlightTitle, id: "spotlight" },
+          { label: "What this means", id: "what-this-means" },
+          { label: "Fan question", id: "fan-question" },
+        ]
+      : [
+          { label: "Who this guide is for", id: "who-this-guide-is-for" },
+          { label: "Who should avoid this", id: "who-should-avoid-this" },
+          ...post.content.mainExplanation.map((section) => ({
+            label: section.heading,
+            id: slugToId(section.heading),
+          })),
+          { label: "Step-by-step guidance", id: "step-by-step-guidance" },
+          post.content.comparisonTable
+            ? { label: post.content.comparisonTable.title, id: "comparison-table" }
+            : null,
+          { label: "Common mistakes", id: "common-mistakes" },
+          { label: "Final tips", id: "final-tips" },
+          { label: "FAQs", id: "faqs" },
+        ]),
   ].filter((item): item is { label: string; id: string } => item !== null);
 
   const internalDestination = getCategoryInternalLink(post.category);
@@ -185,6 +211,123 @@ export default async function BlogDetailPage({ params }: BlogPageParams) {
     },
   };
 
+
+  if (isStoryRecap && matchRecap) {
+    return (
+      <main className="space-y-8 dark:[&_.border-gray-200]:border-slate-700 dark:[&_.border-slate-200]:border-slate-700 dark:[&_.bg-[#15233d]]:bg-slate-900 dark:[&_.bg-[#15233d]]:bg-slate-800 dark:[&_.bg-[#15233d]]:bg-emerald-900/20 dark:[&_.bg-[#15233d]]:bg-rose-900/20 dark:[&_.text-white]:text-slate-100 dark:[&_.text-white]:text-slate-300 dark:[&_.text-white]:text-slate-300 dark:[&_.text-slate-300]:text-slate-300 dark:[&_.text-emerald-900]:text-slate-300 dark:[&_.text-rose-900]:text-slate-300">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(blogSchema) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }} />
+
+        <article className="space-y-8">
+          <header className="rounded-3xl border border-slate-200 bg-[#15233d] p-6 shadow-sm sm:p-8">
+            <p className="inline-flex rounded-full border border-blue-100 bg-[#15233d] px-3 py-1 text-sm font-semibold text-blue-700">
+              {post.category}
+            </p>
+            <h1 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">{post.title}</h1>
+            <p className="mt-4 max-w-3xl text-sm leading-7 text-white sm:text-base">{post.description}</p>
+            <div className="mt-5 flex flex-wrap gap-3 text-sm text-slate-300">
+              <span>Author: {post.author}</span>
+              <span>Updated: {new Date(post.updatedAt).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}</span>
+              <span>{post.readingTime}</span>
+            </div>
+          </header>
+
+          <section className="rounded-3xl border border-slate-200 bg-[#15233d] p-6 shadow-sm sm:p-8">
+            <h2 className="text-2xl font-bold text-white">Table of Contents</h2>
+            <div className="mt-4 grid gap-2 sm:grid-cols-2">
+              {tocItems.map((item) => (
+                <a key={item.id} href={`#${item.id}`} className="text-sm font-semibold text-blue-700 hover:underline">
+                  {item.label}
+                </a>
+              ))}
+            </div>
+          </section>
+
+          <section id="introduction" className="rounded-3xl border border-slate-200 bg-[#15233d] p-6 shadow-sm sm:p-8">
+            <h2 className="text-2xl font-bold text-white">Opening Hook</h2>
+            <div className="mt-4 space-y-4 text-sm leading-7 text-white sm:text-base">
+              {post.content.introduction.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+          </section>
+
+          <section id="score-card" className="rounded-3xl border border-slate-200 bg-[#15233d] p-6 shadow-sm sm:p-8">
+            <h2 className="text-2xl font-bold text-white">Score Card</h2>
+            <ul className="mt-4 space-y-2 text-sm leading-7 text-white sm:text-base">
+              {matchRecap.scoreCard.map((item) => (
+                <li key={item} className="rounded-2xl border border-slate-200 bg-[#15233d] px-4 py-3">
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          {matchRecap.storySections.map((section) => (
+            <section key={section.heading} id={slugToId(section.heading)} className="rounded-3xl border border-slate-200 bg-[#15233d] p-6 shadow-sm sm:p-8">
+              <h2 className="text-2xl font-bold text-white">{section.heading}</h2>
+              <div className="mt-4 space-y-4 text-sm leading-7 text-white sm:text-base">
+                {section.paragraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+            </section>
+          ))}
+
+          <section id="key-stats" className="rounded-3xl border border-slate-200 bg-[#15233d] p-6 shadow-sm sm:p-8">
+            <h2 className="text-2xl font-bold text-white">{matchRecap.keyStats.title}</h2>
+            <div className="mt-5 overflow-x-auto">
+              <table className="w-full border-collapse border border-slate-200 text-sm">
+                <thead>
+                  <tr className="bg-[#15233d]">
+                    {matchRecap.keyStats.headers.map((header) => (
+                      <th key={header} className="border border-slate-200 px-4 py-3 text-left font-semibold text-white">
+                        {header}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {matchRecap.keyStats.rows.map((row, rowIndex) => (
+                    <tr key={`${row[0]}-${rowIndex}`}>
+                      {row.map((cell, cellIndex) => (
+                        <td key={`${cell}-${cellIndex}`} className="border border-slate-200 px-4 py-3 text-white">
+                          {cell}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="spotlight" className="rounded-3xl border border-slate-200 bg-[#15233d] p-6 shadow-sm sm:p-8">
+            <h2 className="text-2xl font-bold text-white">{matchRecap.spotlightTitle}</h2>
+            <p className="mt-4 text-sm leading-7 text-white sm:text-base">{matchRecap.spotlight}</p>
+          </section>
+
+          <section id="what-this-means" className="rounded-3xl border border-slate-200 bg-[#15233d] p-6 shadow-sm sm:p-8">
+            <h2 className="text-2xl font-bold text-white">What This Means</h2>
+            <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-white sm:text-base">
+              {matchRecap.whatThisMeans.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </section>
+
+          <section id="fan-question" className="rounded-3xl border border-slate-200 bg-[#15233d] p-6 shadow-sm sm:p-8">
+            <h2 className="text-2xl font-bold text-white">Fan Question</h2>
+            <p className="mt-4 text-sm leading-7 text-white sm:text-base">{matchRecap.fanQuestion}</p>
+          </section>
+
+          <RelatedBlogs slugs={post.relatedSlugs ?? []} />
+        </article>
+      </main>
+    );
+  }
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
