@@ -3,6 +3,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import PracticeTestClient from "@/components/PracticeTestClient";
 import PracticeQuiz from "@/components/PracticeQuiz";
+import PracticeQuestionReview, {
+  fromGovQuestions,
+  fromPracticeQuestions,
+} from "@/components/PracticeQuestionReview";
 import {
   getGovPracticeSet,
   getPracticeSetBySlug,
@@ -185,6 +189,8 @@ export default async function PracticeSetPage({ params }: Props) {
           </div>
         </section>
 
+        <PracticeQuestionReview title={set.title} questions={fromPracticeQuestions(set.questions)} />
+
         {group.disclaimer && (
           <section className="rounded-3xl border border-amber-700 bg-amber-950/40 p-5 text-sm leading-7 text-slate-300">
             <span className="font-semibold text-white">Disclaimer:</span>{" "}
@@ -278,6 +284,8 @@ export default async function PracticeSetPage({ params }: Props) {
             </Link>
           </div>
         </section>
+
+        <PracticeQuestionReview title={set.title} questions={fromPracticeQuestions(set.questions)} />
 
         <section className="rounded-3xl border border-amber-700 bg-amber-950/40 p-5 text-sm leading-7 text-slate-300">
           <span className="font-semibold text-white">Important note:</span>{" "}
@@ -385,6 +393,8 @@ export default async function PracticeSetPage({ params }: Props) {
             </div>
           </section>
 
+          <PracticeQuestionReview title={govSet.title} questions={fromGovQuestions(govSet.questions ?? [])} />
+
           <section className="rounded-3xl border border-amber-700 bg-amber-950/40 p-5 text-sm leading-7 text-slate-300">
             <span className="font-semibold text-white">Disclaimer:</span> These are original
             NEET-style practice questions for self-assessment and preparation support. They are not
@@ -404,6 +414,8 @@ export default async function PracticeSetPage({ params }: Props) {
             categoryData={categoryData}
           />
         </section>
+
+        <PracticeQuestionReview title={govSet.title} questions={fromGovQuestions(govSet.questions ?? [])} />
       </div>
     );
   }
@@ -414,6 +426,8 @@ export default async function PracticeSetPage({ params }: Props) {
         <section className="rounded-3xl border border-slate-700 bg-[#111827] p-6 shadow-sm sm:p-8">
           <PracticeTestClient set={set} />
         </section>
+
+        <PracticeQuestionReview title={set.title} questions={fromPracticeQuestions(set.questions)} />
       </div>
     );
   }

@@ -1,7 +1,12 @@
 import type { MetadataRoute } from "next";
 import { resourcePages } from "@/data/resourcePages";
 import { countryResourcesWithTopics, isCountryUsingDefaultTopics } from "@/data/countryResources";
-import { practiceCategories, govPracticeCategories } from "@/data/practiceTests";
+import {
+  practiceCategories,
+  govPracticeCategories,
+  practiceSets,
+  getEngineeringPracticeGroups,
+} from "@/data/practiceTests";
 import { getIndexableBlogPosts } from "@/data/blogs";
 import { tests } from "@/data/tests";
 import { skillsPages } from "@/data/skillsPages";
@@ -41,6 +46,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const govSetRoutes = govPracticeCategories.flatMap((cat) =>
     cat.sets.filter((set) => set.isLive).map((set) => `/practice-tests/${cat.slug}/${set.slug}`)
   );
+
+  // Engineering set pages only render when their exam has a group; skip legacy sets that 404.
+  const engineeringExams = new Set(getEngineeringPracticeGroups().map((group) => group.examName));
+  const practiceSetRoutes = practiceSets
+    .filter((set) => set.category !== "engineering-entrance" || engineeringExams.has(set.examType))
+    .map((set) => `/practice-tests/${set.category}/${set.slug}`);
 
   const resourceRoutes = resourcePages.map((page) => `/resources/${page.slug}`);
   const countryRoutes = countryResourcesWithTopics.flatMap((country) => {
