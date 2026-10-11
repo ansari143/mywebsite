@@ -339,3 +339,11 @@ button[class*="rounded-xl"][class*="border-slate-300"][class*="text-white"]:hove
     box-shadow: none !important;
   }
 }
+/* Solid colored buttons keep white text even inside the legacy dark-surface
+   containers above, whose overrides would otherwise turn it dark on blue. */
+[class*="bg-blue-6"].text-white,
+[class*="bg-blue-7"].text-white,
+[class*="bg-emerald-6"].text-white,
+[class*="bg-emerald-7"].text-white {
+  color: #ffffff !important;
+}

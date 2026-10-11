@@ -25,52 +25,58 @@ export function getSportsProvider(): SportsProvider {
   return providerInstance;
 }
 
+// The fallback wraps the cache rather than living inside it: a thrown error is never
+// cached, so the next request retries, and a failed background revalidation keeps
+// serving the last good feed.
 function withGracefulFallback(loader: () => Promise<SportsFeed>): Promise<SportsFeed> {
-  return loader().catch(() => ({
-    events: [],
-    message: FALLBACK_MESSAGE,
-    unavailable: true,
-  }));
+  return loader().catch((error: unknown) => {
+    console.error("[sports] feed unavailable:", error);
+    return {
+      events: [],
+      message: FALLBACK_MESSAGE,
+      unavailable: true,
+    };
+  });
 }
 
 const cachedLiveEvents = unstable_cache(
-  async (sport?: SportKey) => withGracefulFallback(() => getSportsProvider().getLiveEvents(sport)),
+  async (sport?: SportKey) => getSportsProvider().getLiveEvents(sport),
   ["sports-live"],
   { revalidate: 60 },
 );
 
 const cachedTodayEvents = unstable_cache(
-  async (sport?: SportKey) => withGracefulFallback(() => getSportsProvider().getTodayMatches(sport)),
+  async (sport?: SportKey) => getSportsProvider().getTodayMatches(sport),
   ["sports-today"],
   { revalidate: 60 },
 );
 
 const cachedResults = unstable_cache(
-  async (sport?: SportKey) => withGracefulFallback(() => getSportsProvider().getLatestResults(sport)),
+  async (sport?: SportKey) => getSportsProvider().getLatestResults(sport),
   ["sports-results"],
   { revalidate: 300 },
 );
 
 const cachedUpcoming = unstable_cache(
-  async (sport?: SportKey) => withGracefulFallback(() => getSportsProvider().getUpcomingMatches(sport)),
+  async (sport?: SportKey) => getSportsProvider().getUpcomingMatches(sport),
   ["sports-upcoming"],
   { revalidate: 900 },
 );
 
 export async function getLiveSportsFeed(sport?: SportKey): Promise<SportsFeed> {
-  return cachedLiveEvents(sport);
+  return withGracefulFallback(() => cachedLiveEvents(sport));
 }
 
 export async function getTodaySportsFeed(sport?: SportKey): Promise<SportsFeed> {
-  return cachedTodayEvents(sport);
+  return withGracefulFallback(() => cachedTodayEvents(sport));
 }
 
 export async function getSportsResultsFeed(sport?: SportKey): Promise<SportsFeed> {
-  return cachedResults(sport);
+  return withGracefulFallback(() => cachedResults(sport));
 }
 
 export async function getUpcomingSportsFeed(sport?: SportKey): Promise<SportsFeed> {
-  return cachedUpcoming(sport);
+  return withGracefulFallback(() => cachedUpcoming(sport));
 }
 
 export function parseSportParam(value?: string): SportKey | undefined {

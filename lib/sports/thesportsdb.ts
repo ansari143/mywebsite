@@ -35,6 +35,7 @@ const SPORTS_META: Record<
 
 type TheSportsDbEvent = {
   idEvent?: string;
+  idLeague?: string;
   strSport?: string;
   strLeague?: string;
   strHomeTeam?: string;
@@ -53,15 +54,22 @@ type TheSportsDbResponse = {
   event?: TheSportsDbEvent[] | null;
 };
 
-const FALLBACK_ERROR_MESSAGE =
-  "Sports data is temporarily unavailable. Please check again shortly.";
-
 function getApiBaseUrl(): string {
   return process.env.SPORTS_API_BASE_URL?.trim() || DEFAULT_BASE_URL;
 }
 
+let warnedAboutTestKey = false;
+
 function getApiKey(): string {
-  return process.env.SPORTS_API_KEY?.trim() || "3";
+  const key = process.env.SPORTS_API_KEY?.trim();
+  if (key) return key;
+
+  // "3" is TheSportsDB's shared test key: heavily rate-limited with partial data.
+  if (!warnedAboutTestKey && process.env.NODE_ENV === "production") {
+    warnedAboutTestKey = true;
+    console.warn("[sports] SPORTS_API_KEY is not set; falling back to the public test key.");
+  }
+  return "3";
 }
 
 function toIsoDate(dateValue?: string, timeValue?: string): string | null {
@@ -127,14 +135,13 @@ async function fetchSportsDb(
       next: { revalidate: revalidateSeconds },
     });
 
+    // Throw instead of returning [] so outages surface as "unavailable", not "no matches".
     if (!response.ok) {
-      return [];
+      throw new Error(`TheSportsDB ${path} responded ${response.status}`);
     }
 
     const payload = (await response.json()) as TheSportsDbResponse;
     return payload.events ?? payload.event ?? [];
-  } catch {
-    return [];
   } finally {
     clearTimeout(timeout);
   }
@@ -191,9 +198,7 @@ async function getLiveEventsBySport(sport: SportKey): Promise<SportsEvent[]> {
     60,
   );
 
-  return events
-    .map((event) => normalizeEvent(event, sport))
-    .filter((event): event is SportsEvent => Boolean(event));
+  return normalizeLeagueEvents(events, sport);
 }
 
 async function getTodayEventsBySport(sport: SportKey): Promise<SportsEvent[]> {
@@ -204,7 +209,15 @@ async function getTodayEventsBySport(sport: SportKey): Promise<SportsEvent[]> {
     60,
   );
 
+  return normalizeLeagueEvents(events, sport);
+}
+
+// Live and day endpoints return every league for a sport (e.g. Australian NBL under
+// "Basketball"), so keep only the leagues this sport page covers.
+function normalizeLeagueEvents(events: TheSportsDbEvent[], sport: SportKey): SportsEvent[] {
+  const { leagueIds } = SPORTS_META[sport];
   return events
+    .filter((event) => event.idLeague && leagueIds.includes(event.idLeague))
     .map((event) => normalizeEvent(event, sport))
     .filter((event): event is SportsEvent => Boolean(event));
 }
@@ -230,6 +243,25 @@ function buildFeed(events: SportsEvent[], emptyMessage: string): SportsFeed {
   return { events };
 }
 
+// Loads each sport independently so one failing league does not blank the whole feed.
+// Throws only when every sport failed.
+async function collectBySport(
+  sport: SportKey | undefined,
+  loader: (key: SportKey) => Promise<SportsEvent[]>,
+): Promise<SportsEvent[]> {
+  const settled = await Promise.allSettled(resolveSports(sport).map(loader));
+  const failures = settled.filter((r): r is PromiseRejectedResult => r.status === "rejected");
+  const events = settled.flatMap((r) => (r.status === "fulfilled" ? r.value : []));
+
+  if (failures.length === settled.length) {
+    throw failures[0].reason;
+  }
+  for (const failure of failures) {
+    console.error("[sports] partial feed failure:", failure.reason);
+  }
+  return dedupeEvents(events);
+}
+
 function resolveSports(sport?: SportKey): SportKey[] {
   if (sport) {
     return [sport];
@@ -246,59 +278,24 @@ export function getSportLabel(sport: SportKey): string {
 }
 
 export class TheSportsDbProvider implements SportsProvider {
+  // These throw when every source fails; provider.ts turns that into an "unavailable" feed.
   async getLiveEvents(sport?: SportKey): Promise<SportsFeed> {
-    try {
-      const eventsBySport = await Promise.all(resolveSports(sport).map((key) => getLiveEventsBySport(key)));
-      const events = sortByStartTime(dedupeEvents(eventsBySport.flat()), "asc");
-      return buildFeed(events, "No live games right now. Check today's fixtures below.");
-    } catch {
-      return {
-        events: [],
-        message: FALLBACK_ERROR_MESSAGE,
-        unavailable: true,
-      };
-    }
+    const events = await collectBySport(sport, getLiveEventsBySport);
+    return buildFeed(sortByStartTime(events, "asc"), "No live games right now. Check today's fixtures below.");
   }
 
   async getTodayMatches(sport?: SportKey): Promise<SportsFeed> {
-    try {
-      const eventsBySport = await Promise.all(resolveSports(sport).map((key) => getTodayEventsBySport(key)));
-      const events = sortByStartTime(dedupeEvents(eventsBySport.flat()), "asc");
-      return buildFeed(events, "No scheduled games found for today.");
-    } catch {
-      return {
-        events: [],
-        message: FALLBACK_ERROR_MESSAGE,
-        unavailable: true,
-      };
-    }
+    const events = await collectBySport(sport, getTodayEventsBySport);
+    return buildFeed(sortByStartTime(events, "asc"), "No scheduled games found for today.");
   }
 
   async getLatestResults(sport?: SportKey): Promise<SportsFeed> {
-    try {
-      const eventsBySport = await Promise.all(resolveSports(sport).map((key) => getLatestBySport(key)));
-      const events = sortByStartTime(dedupeEvents(eventsBySport.flat()), "desc");
-      return buildFeed(events, "No recent results are available right now.");
-    } catch {
-      return {
-        events: [],
-        message: FALLBACK_ERROR_MESSAGE,
-        unavailable: true,
-      };
-    }
+    const events = await collectBySport(sport, getLatestBySport);
+    return buildFeed(sortByStartTime(events, "desc"), "No recent results are available right now.");
   }
 
   async getUpcomingMatches(sport?: SportKey): Promise<SportsFeed> {
-    try {
-      const eventsBySport = await Promise.all(resolveSports(sport).map((key) => getUpcomingBySport(key)));
-      const events = sortByStartTime(dedupeEvents(eventsBySport.flat()), "asc");
-      return buildFeed(events, "No upcoming fixtures available at the moment.");
-    } catch {
-      return {
-        events: [],
-        message: FALLBACK_ERROR_MESSAGE,
-        unavailable: true,
-      };
-    }
+    const events = await collectBySport(sport, getUpcomingBySport);
+    return buildFeed(sortByStartTime(events, "asc"), "No upcoming fixtures available at the moment.");
   }
 }

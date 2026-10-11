@@ -94,9 +94,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
     return "monthly";
   };
 
+  // Only report dates we actually know; a lastModified that always says "now" teaches
+  // Google to ignore it. Routes without a known date omit the field.
+  const blogUpdatedAt = new Map(
+    getIndexableBlogPosts().map((post) => [`/blog/${post.slug}`, post.updatedAt || post.date]),
+  );
+  const lastModifiedFor = (route: string): Date | undefined => {
+    if (route.startsWith("/sports")) return new Date();
+    const blogDate = blogUpdatedAt.get(route);
+    if (!blogDate) return undefined;
+    const parsed = new Date(blogDate);
+    return Number.isNaN(parsed.getTime()) ? undefined : parsed;
+  };
+
   return [...staticRoutes, ...resourceRoutes, ...countryRoutes, ...practiceRoutes, ...govSetRoutes, ...blogRoutes, ...testRoutes, ...skillRoutes].map((route) => ({
     url: `${baseUrl}${route}`,
-    lastModified: new Date(),
+    lastModified: lastModifiedFor(route),
     changeFrequency: routeFrequency(route),
     priority: routePriority(route),
   }));

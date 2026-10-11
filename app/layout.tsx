@@ -51,8 +51,13 @@ export const metadata = {
       "Nishaglobal Education brings together sports updates, education resources, career guidance, study abroad information and future-ready AI skills.",
     images: ["/logo.png"],
   },
-  verification: {
-    google: "ca-pub-8565540588287869",
+  // Search Console token (not the AdSense ID) — set GOOGLE_SITE_VERIFICATION in Vercel.
+  verification: process.env.GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.GOOGLE_SITE_VERIFICATION }
+    : undefined,
+  // AdSense site ownership; needed because the AdSense script only loads after consent.
+  other: {
+    "google-adsense-account": "ca-pub-8565540588287869",
   },
 };
 
