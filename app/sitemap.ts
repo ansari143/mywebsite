@@ -10,18 +10,13 @@ import {
 import { getIndexableBlogPosts } from "@/data/blogs";
 import { tests } from "@/data/tests";
 import { skillsPages } from "@/data/skillsPages";
+import { DAILY_EXAMS } from "@/lib/dailyPractice";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.nishaglobaleducation.com";
 
   const staticRoutes = [
     "",
-    "/sports",
-    "/sports/football",
-    "/sports/nfl",
-    "/sports/mlb",
-    "/sports/nba",
-    "/sports/nhl",
     "/education",
     "/about",
     "/blog",
@@ -53,6 +48,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .filter((set) => set.category !== "engineering-entrance" || engineeringExams.has(set.examType))
     .map((set) => `/practice-tests/${set.category}/${set.slug}`);
 
+  const dailyRoutes = ["/practice-tests/daily", ...DAILY_EXAMS.map((exam) => `/practice-tests/daily/${exam.slug}`)];
+
   const resourceRoutes = resourcePages.map((page) => `/resources/${page.slug}`);
   const countryRoutes = countryResourcesWithTopics.flatMap((country) => {
     const routes = isCountryUsingDefaultTopics(country.slug)
@@ -71,15 +68,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const routePriority = (route: string) => {
     if (route === "") return 1;
 
-    if (["/blog", "/resources", "/study-abroad", "/tests", "/skills", "/sports", "/education"].includes(route)) {
+    if (["/blog", "/resources", "/study-abroad", "/tests", "/skills", "/education"].includes(route)) {
       return 0.9;
     }
 
     if (
       route.startsWith("/blog/") ||
       route.startsWith("/study-in-") ||
-      route.startsWith("/resources/country/") ||
-      route.startsWith("/sports/")
+      route.startsWith("/resources/country/")
     ) {
       return 0.85;
     }
@@ -99,8 +95,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const routeFrequency = (route: string): MetadataRoute.Sitemap[number]["changeFrequency"] => {
     if (route === "") return "weekly";
     if (route.startsWith("/blog") || route.startsWith("/resources")) return "weekly";
-    if (route.startsWith("/sports")) return "hourly";
     if (route.startsWith("/study-") || route.startsWith("/skills")) return "monthly";
+    if (route.startsWith("/practice-tests/daily")) return "daily";
     if (route.startsWith("/practice-tests") || route.startsWith("/tests")) return "monthly";
     return "monthly";
   };
@@ -111,14 +107,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     getIndexableBlogPosts().map((post) => [`/blog/${post.slug}`, post.updatedAt || post.date]),
   );
   const lastModifiedFor = (route: string): Date | undefined => {
-    if (route.startsWith("/sports")) return new Date();
+    if (route.startsWith("/practice-tests/daily")) return new Date();
     const blogDate = blogUpdatedAt.get(route);
     if (!blogDate) return undefined;
     const parsed = new Date(blogDate);
     return Number.isNaN(parsed.getTime()) ? undefined : parsed;
   };
 
-  return [...staticRoutes, ...resourceRoutes, ...countryRoutes, ...practiceRoutes, ...govSetRoutes, ...blogRoutes, ...testRoutes, ...skillRoutes].map((route) => ({
+  return [...staticRoutes, ...resourceRoutes, ...countryRoutes, ...practiceRoutes, ...govSetRoutes, ...practiceSetRoutes, ...dailyRoutes, ...blogRoutes, ...testRoutes, ...skillRoutes].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: lastModifiedFor(route),
     changeFrequency: routeFrequency(route),

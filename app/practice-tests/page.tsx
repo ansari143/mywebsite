@@ -7,10 +7,9 @@ import {
 } from "@/data/practiceTests";
 
 export const metadata: Metadata = {
-  title:
-    "Free Practice Tests for Engineering Entrance, IELTS, TOEFL, CTET, SSC, Railway, Medical NEET and Aviation Careers",
+  title: "Free Practice Tests: JEE, NEET, SSC, CTET, Railway, IELTS",
   description:
-    "Take free original practice tests with instant scoring and explanations for JEE Main, JEE Advanced, COMEDK, WBJEE, KCET, IELTS, TOEFL, CTET, SSC, Railway, Medical NEET, and Aviation career roles.",
+    "Free practice tests with answers and explanations for JEE, COMEDK, KCET, WBJEE, NEET, SSC, CTET, Railway, IELTS, TOEFL and aviation careers.",
   alternates: {
     canonical: "https://www.nishaglobaleducation.com/practice-tests",
   },
@@ -157,6 +156,17 @@ export default function PracticeTestsHubPage() {
             )
           )}
         </div>
+      </section>
+
+      <section className="site-section flex flex-col gap-4 border-emerald-200 bg-emerald-50 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+        <div>
+          <p className="text-sm font-semibold uppercase tracking-wide text-emerald-700">New every day</p>
+          <h2 className="mt-1 text-xl font-bold text-slate-900">Daily Practice: 10 questions, instant answers</h2>
+          <p className="mt-1 text-sm leading-6 text-slate-700">SSC, Railway, CTET, NEET and engineering entrance. Build a daily streak.</p>
+        </div>
+        <Link href="/practice-tests/daily" className="site-btn-primary shrink-0 px-6 py-3">
+          Start today&apos;s practice
+        </Link>
       </section>
 
       <section className="site-section-muted p-6 sm:p-8">

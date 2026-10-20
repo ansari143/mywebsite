@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
+import { track } from "@vercel/analytics";
 import type { Option, Question } from "@/data/tests";
 import { scoreTest } from "./actions";
 
@@ -60,6 +61,7 @@ export default function QuizClient({ slug, title, questions }: QuizClientProps) 
         }
 
         sessionStorage.setItem("nge_result", JSON.stringify(scored.result));
+        track("test_completed", { test: slug, score: Math.floor(scored.result.percent / 10) * 10 });
         sessionStorage.setItem("nge_result_details", JSON.stringify(scored.details));
         router.push("/result");
       } catch {
@@ -80,9 +82,9 @@ export default function QuizClient({ slug, title, questions }: QuizClientProps) 
           </div>
 
           <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-sm font-semibold text-slate-900">
+            <h1 className="text-sm font-semibold text-slate-900">
               {title} • Question {index + 1}/{questions.length}
-            </p>
+            </h1>
 
             <p className="rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-sm font-semibold text-blue-800">
               Answered: {answeredCount}/{questions.length}
@@ -114,12 +116,12 @@ export default function QuizClient({ slug, title, questions }: QuizClientProps) 
           </div>
 
           <h2 className="mt-6 text-xl font-bold leading-8 text-slate-900">
-            {(lang === "EN" || lang === "BOTH") && <div>{q.text}</div>}
+            {(lang === "EN" || lang === "BOTH") && <span className="block">{q.text}</span>}
 
             {(lang === "HI" || lang === "BOTH") && q.hi && (
-              <div className="mt-2 text-base font-medium leading-8 text-slate-600">
+              <span className="mt-2 block text-base font-medium leading-8 text-slate-600">
                 {q.hi}
-              </div>
+              </span>
             )}
           </h2>
 

@@ -258,3 +258,33 @@ export const testInsights: Record<string, TestInsight> = {
   },
 };
 
+
+// Practice sets to send students to after each career test result.
+export const testPracticeLinks: Record<string, { label: string; href: string }[]> = {
+  engineering: [
+    { label: "Engineering entrance practice (JEE, COMEDK, KCET)", href: "/practice-tests/engineering-entrance" },
+    { label: "Today's engineering practice questions", href: "/practice-tests/daily/engineering" },
+  ],
+  medical: [
+    { label: "NEET practice sets", href: "/practice-tests/medical" },
+    { label: "Today's NEET practice questions", href: "/practice-tests/daily/neet" },
+  ],
+  government: [
+    { label: "SSC practice sets", href: "/practice-tests/ssc" },
+    { label: "Railway practice sets", href: "/practice-tests/railway" },
+    { label: "Today's SSC practice questions", href: "/practice-tests/daily/ssc" },
+  ],
+  teacher: [
+    { label: "CTET practice sets", href: "/practice-tests/ctet" },
+    { label: "Today's CTET practice questions", href: "/practice-tests/daily/ctet" },
+  ],
+  aviation: [{ label: "Aviation career practice sets", href: "/practice-tests/aviation" }],
+  nursing: [
+    { label: "NEET biology and chemistry practice", href: "/practice-tests/medical" },
+    { label: "Today's NEET practice questions", href: "/practice-tests/daily/neet" },
+  ],
+  bcom: [
+    { label: "SSC quantitative and reasoning practice", href: "/practice-tests/ssc" },
+    { label: "Today's SSC practice questions", href: "/practice-tests/daily/ssc" },
+  ],
+};

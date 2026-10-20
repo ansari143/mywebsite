@@ -2,6 +2,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ConsentManager from "@/components/ConsentManager";
+import { Analytics } from "@vercel/analytics/next";
 import { Sora, Source_Sans_3 } from "next/font/google";
 
 const sora = Sora({
@@ -17,20 +18,20 @@ const sourceSans3 = Source_Sans_3({
 export const metadata = {
   metadataBase: new URL("https://www.nishaglobaleducation.com"),
   title: {
-    default: "Nishaglobal Education | Sports, Education & Career",
+    default: "Nishaglobal Education | Career Tests, Exam Practice & Study Abroad",
     template: "%s",
   },
   description:
-    "Nishaglobal Education brings together sports updates, education resources, career guidance, study abroad information and future-ready AI skills.",
+    "Nishaglobal Education offers free career tests for students after 10th and 12th, daily exam practice, study abroad guidance, career resources and future-ready AI skills.",
   icons: {
     icon: "/icon.png",
     shortcut: "/icon.png",
     apple: "/icon.png",
   },
   openGraph: {
-    title: "Nishaglobal Education | Sports, Education & Career",
+    title: "Nishaglobal Education | Career Tests, Exam Practice & Study Abroad",
     description:
-      "Nishaglobal Education brings together sports updates, education resources, career guidance, study abroad information and future-ready AI skills.",
+      "Nishaglobal Education offers free career tests for students after 10th and 12th, daily exam practice, study abroad guidance, career resources and future-ready AI skills.",
     url: "https://www.nishaglobaleducation.com",
     siteName: "Nishaglobal Education",
     locale: "en_US",
@@ -46,9 +47,9 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nishaglobal Education | Sports, Education & Career",
+    title: "Nishaglobal Education | Career Tests, Exam Practice & Study Abroad",
     description:
-      "Nishaglobal Education brings together sports updates, education resources, career guidance, study abroad information and future-ready AI skills.",
+      "Nishaglobal Education offers free career tests for students after 10th and 12th, daily exam practice, study abroad guidance, career resources and future-ready AI skills.",
     images: ["/logo.png"],
   },
   // Search Console token (not the AdSense ID) — set GOOGLE_SITE_VERIFICATION in Vercel.
@@ -75,7 +76,7 @@ const organizationSchema = {
   image: "https://www.nishaglobaleducation.com/logo.png",
   email: "nishaglobaleducation@gmail.com",
   description:
-    "Nishaglobal Education covers sports updates, education resources, career guidance, study abroad planning, and future-ready skills learning.",
+    "Nishaglobal Education covers career tests, exam practice, education resources, study abroad planning, and future-ready skills learning.",
   areaServed: "Worldwide",
   availableLanguage: ["English"],
   contactPoint: [
@@ -94,7 +95,7 @@ const websiteSchema = {
   name: "Nishaglobal Education",
   url: "https://www.nishaglobaleducation.com",
   description:
-    "Nishaglobal Education brings together sports updates, education resources, career guidance, study abroad information and future-ready AI skills.",
+    "Nishaglobal Education offers free career tests for students after 10th and 12th, daily exam practice, study abroad guidance, career resources and future-ready AI skills.",
   publisher: {
     "@type": "Organization",
     name: "Nishaglobal Education",
@@ -139,6 +140,8 @@ export default function RootLayout({
 
         <Footer />
         <ConsentManager />
+        {/* Cookieless page-view analytics; does not depend on the ad consent choice. */}
+        <Analytics />
       </body>
     </html>
   );

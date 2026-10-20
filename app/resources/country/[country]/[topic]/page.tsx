@@ -1,12 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { countryResourcesWithTopics, getCountryTopic, isCountryUsingDefaultTopics } from "@/data/countryResources";
-import {
-  heroClass,
-  sectionClass,
-  cardClass,
-  amberClass,
-} from "@/lib/theme";
+import { cardClass } from "@/lib/theme";
 
 type Props = {
   params: Promise<{ country: string; topic: string }>;

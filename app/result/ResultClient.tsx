@@ -3,14 +3,11 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { CareerTest } from "@/data/tests";
-import { testInsights } from "@/data/testInsights";
+import { testInsights, testPracticeLinks } from "@/data/testInsights";
 import { QRCodeSVG as QRCode } from "qrcode.react";
-import {
-  heroClass,
-  sectionClass,
-  cardClass,
-  amberClass,
-} from "@/lib/theme";
+import { track } from "@vercel/analytics";
+import { guidance, readinessBand, shareResultPath } from "@/lib/resultGuidance";
+import { sectionClass } from "@/lib/theme";
 
 type ResultPayload = {
   slug: string;
@@ -33,65 +30,13 @@ type QuestionDetail = {
   isCorrect: boolean;
 };
 
-function guidance(percent: number) {
-  if (percent >= 90) {
-    return {
-      label: "Excellent Match",
-      message:
-        "Excellent alignment. This stream looks strongly suitable for your current interest pattern and aptitude score.",
-      badge: "bg-purple-100 text-purple-800",
-      border: "border-purple-200",
-    };
-  }
-  if (percent >= 80) {
-    return {
-      label: "Strong Match",
-      message:
-        "You have a strong foundation for this path. With focused effort, this stream can become a very good long-term option.",
-      badge: "bg-blue-100 text-blue-800",
-      border: "border-blue-200",
-    };
-  }
-  if (percent >= 70) {
-    return {
-      label: "Good Potential",
-      message:
-        "You show positive potential here. Strengthen your basics and explore the pathway before finalizing your decision.",
-      badge: "bg-green-100 text-green-800",
-      border: "border-green-200",
-    };
-  }
-  if (percent >= 60) {
-    return {
-      label: "Possible With Effort",
-      message:
-        "This path is possible, but it needs stronger fundamentals, more consistency, and careful planning before committing.",
-      badge: "bg-yellow-100 text-yellow-800",
-      border: "border-yellow-200",
-    };
-  }
-  return {
-    label: "Explore Alternatives",
-    message:
-      "This result suggests you should compare backup options as well. Use the guidance below to choose a more natural-fit direction.",
-    badge: "bg-red-100 text-red-800",
-    border: "border-red-200",
-  };
-}
-
-function readinessBand(percent: number) {
-  if (percent >= 85) return "Ready to move ahead confidently";
-  if (percent >= 70) return "Promising, but still needs planning";
-  if (percent >= 60) return "Needs stronger basics before final decision";
-  return "Better to compare other pathways first";
-}
-
 export type TestSummary = Pick<CareerTest, "slug" | "title" | "icon" | "summary">;
 
 export default function ResultClient({ tests }: { tests: TestSummary[] }) {
   const [data, setData] = useState<ResultPayload | null>(null);
   const [questionDetails, setQuestionDetails] = useState<QuestionDetail[]>([]);
   const [studentName, setStudentName] = useState("");
+  const [linkCopied, setLinkCopied] = useState(false);
   const certRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -191,6 +136,7 @@ export default function ResultClient({ tests }: { tests: TestSummary[] }) {
     const safeTitle = (data.title || "Result").replace(/[^a-z0-9]+/gi, "-");
     const safeName = (studentName || "Student").replace(/[^a-z0-9]+/gi, "-");
     pdf.save(`Nishaglobal-Education-${safeTitle}-${safeName}-Result.pdf`);
+    track("pdf_downloaded", { test: data.slug });
   };
 
   if (!data) {
@@ -206,7 +152,41 @@ export default function ResultClient({ tests }: { tests: TestSummary[] }) {
   }
 
   const issuedOn = data.attemptedOn ? new Date(data.attemptedOn).toLocaleString() : new Date().toLocaleString();
-  const qrValue = "https://www.nishaglobaleducation.com";
+  // The QR code and share buttons point at the public score page, which shows a
+  // preview card and invites friends to take the same test.
+  const shareUrl = `https://www.nishaglobaleducation.com${shareResultPath(data.slug, data.percent)}`;
+  const shareText = `I scored ${data.percent}% (${g.label}) on the free ${data.title} at Nishaglobal Education. Try it:`;
+  const qrValue = shareUrl;
+
+  const shareResult = async () => {
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: `${data.title} result`, text: shareText, url: shareUrl });
+        track("result_shared", { test: data.slug, method: "native" });
+      } catch {
+        // Closing the share sheet rejects; nothing to do.
+      }
+      return;
+    }
+    shareOnWhatsApp();
+  };
+
+  const shareOnWhatsApp = () => {
+    window.open(`https://wa.me/?text=${encodeURIComponent(`${shareText} ${shareUrl}`)}`, "_blank", "noopener");
+    track("result_shared", { test: data.slug, method: "whatsapp" });
+  };
+
+  const copyShareLink = async () => {
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setLinkCopied(true);
+      track("result_shared", { test: data.slug, method: "copy" });
+    } catch {
+      window.prompt("Copy this link:", shareUrl);
+    }
+  };
+
+  const practiceLinks = testPracticeLinks[data.slug] ?? [];
 
   return (
     <div className="space-y-6">
@@ -443,10 +423,21 @@ export default function ResultClient({ tests }: { tests: TestSummary[] }) {
           )}
         </div>
 
-        <aside className="space-y-6">
+        <div className="space-y-6">
           <section className="rounded-3xl border border-gray-200 bg-[#15233d] p-6 shadow-sm lg:sticky lg:top-24">
             <h2 className="text-lg font-bold text-white">Save or share your result</h2>
             <div className="mt-4 space-y-3">
+              <button onClick={shareResult} className="w-full rounded-xl bg-emerald-600 px-4 py-3 font-semibold text-white hover:bg-emerald-700">
+                Share Your Result
+              </button>
+              <div className="grid grid-cols-2 gap-3">
+                <button onClick={shareOnWhatsApp} className="site-btn-secondary px-3 py-3 text-sm">
+                  WhatsApp
+                </button>
+                <button onClick={copyShareLink} className="site-btn-secondary px-3 py-3 text-sm">
+                  {linkCopied ? "Link copied" : "Copy link"}
+                </button>
+              </div>
               <div>
                 <label className="text-sm font-semibold text-white">Student name (optional)</label>
                 <input
@@ -466,6 +457,19 @@ export default function ResultClient({ tests }: { tests: TestSummary[] }) {
                 Take Another Test
               </Link>
             </div>
+
+            {practiceLinks.length > 0 && (
+              <div className="mt-6 rounded-2xl border border-blue-200 bg-blue-50 p-4">
+                <p className="text-sm font-semibold text-slate-900">Practice for this stream</p>
+                <div className="mt-3 space-y-2">
+                  {practiceLinks.map((item) => (
+                    <Link key={item.href} href={item.href} className="site-btn-primary block w-full px-4 py-3 text-center text-sm">
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {insight && (
               <>
@@ -497,7 +501,7 @@ export default function ResultClient({ tests }: { tests: TestSummary[] }) {
               This result is for guidance purposes only. Final academic and career decisions should be verified with parents, teachers, counselors, institutions, and official sources.
             </div>
           </section>
-        </aside>
+        </div>
       </section>
 
       <div
@@ -554,7 +558,7 @@ export default function ResultClient({ tests }: { tests: TestSummary[] }) {
               <p suppressHydrationWarning className="mt-1 font-medium text-white">{issuedOn}</p>
             </div>
             <div className="text-center">
-              <QRCode value={qrValue} size={84} />
+              <QRCode value={qrValue} size={84} title="QR code: open this result online" />
               <p className="mt-2 text-xs text-gray-500">Nishaglobal Education</p>
             </div>
           </div>

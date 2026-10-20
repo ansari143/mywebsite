@@ -85,7 +85,10 @@ h6 {
 }
 
 .site-btn-primary {
-  @apply inline-flex items-center justify-center rounded-xl px-4 py-2 text-sm font-semibold text-white transition;
+  /* Color is set directly: `@apply text-white` would also copy every override
+     that darkens .text-white inside the legacy dark containers below. */
+  @apply inline-flex items-center justify-center rounded-xl px-4 py-2 text-sm font-semibold transition;
+  color: #ffffff;
   background: var(--site-primary);
 }
 
@@ -339,6 +342,56 @@ button[class*="rounded-xl"][class*="border-slate-300"][class*="text-white"]:hove
     box-shadow: none !important;
   }
 }
+/* ---- Light-theme contrast fixes (WCAG AA) ----
+   The site was built dark and is repainted light by the overrides above. These
+   rules cover the translucent dark tints and light text colors those overrides
+   missed, which otherwise render as grey-on-grey or white-on-white. */
+.bg-blue-950\/50,
+.bg-blue-950\/60 {
+  background-color: #eff6ff !important;
+  border-color: #bfdbfe !important;
+}
+
+.bg-amber-950\/30,
+.bg-amber-950\/40 {
+  background-color: #fffbeb !important;
+  border-color: #fcd34d !important;
+}
+
+.bg-rose-950\/30 {
+  background-color: #fff1f2 !important;
+  border-color: #fda4af !important;
+}
+
+.bg-emerald-950\/40 {
+  background-color: #ecfdf5 !important;
+  border-color: #6ee7b7 !important;
+}
+
+:is(.bg-\[\#15233d\], .bg-\[\#0b1220\], .bg-\[\#111827\], .bg-slate-900, .bg-slate-800, .bg-slate-800\/70, .bg-slate-800\/60, .bg-slate-950, .bg-slate-950\/70, .bg-blue-950\/50, .bg-blue-950\/60, .bg-amber-950\/30, .bg-amber-950\/40, .bg-rose-950\/30, .bg-emerald-950\/40, .bg-amber-50, .bg-gray-50, .bg-slate-100) .text-white,
+:is(.bg-\[\#15233d\], .bg-\[\#0b1220\], .bg-\[\#111827\], .bg-slate-900, .bg-slate-800, .bg-slate-800\/70, .bg-slate-800\/60, .bg-slate-950, .bg-slate-950\/70, .bg-blue-950\/50, .bg-blue-950\/60, .bg-amber-950\/30, .bg-amber-950\/40, .bg-rose-950\/30, .bg-emerald-950\/40, .bg-amber-50, .bg-gray-50, .bg-slate-100).text-white {
+  color: var(--site-text) !important;
+}
+
+:is(.bg-\[\#15233d\], .bg-\[\#0b1220\], .bg-\[\#111827\], .bg-slate-900, .bg-slate-800, .bg-slate-800\/70, .bg-slate-800\/60, .bg-slate-950, .bg-slate-950\/70, .bg-blue-950\/50, .bg-blue-950\/60, .bg-amber-950\/30, .bg-amber-950\/40, .bg-rose-950\/30, .bg-emerald-950\/40, .bg-amber-50, .bg-gray-50, .bg-slate-100) :is(.text-slate-100, .text-slate-200, .text-slate-300, .text-slate-400),
+:is(.bg-\[\#15233d\], .bg-\[\#0b1220\], .bg-\[\#111827\], .bg-slate-900, .bg-slate-800, .bg-slate-800\/70, .bg-slate-800\/60, .bg-slate-950, .bg-slate-950\/70, .bg-blue-950\/50, .bg-blue-950\/60, .bg-amber-950\/30, .bg-amber-950\/40, .bg-rose-950\/30, .bg-emerald-950\/40, .bg-amber-50, .bg-gray-50, .bg-slate-100):is(.text-slate-100, .text-slate-200, .text-slate-300, .text-slate-400) {
+  color: var(--site-text-muted) !important;
+}
+
+:is(.bg-\[\#15233d\], .bg-\[\#0b1220\], .bg-\[\#111827\], .bg-slate-900, .bg-slate-800, .bg-slate-800\/70, .bg-slate-800\/60, .bg-slate-950, .bg-slate-950\/70, .bg-blue-950\/50, .bg-blue-950\/60, .bg-amber-950\/30, .bg-amber-950\/40, .bg-rose-950\/30, .bg-emerald-950\/40, .bg-amber-50, .bg-gray-50, .bg-slate-100) :is(.text-blue-100, .text-blue-200, .text-blue-300),
+:is(.bg-\[\#15233d\], .bg-\[\#0b1220\], .bg-\[\#111827\], .bg-slate-900, .bg-slate-800, .bg-slate-800\/70, .bg-slate-800\/60, .bg-slate-950, .bg-slate-950\/70, .bg-blue-950\/50, .bg-blue-950\/60, .bg-amber-950\/30, .bg-amber-950\/40, .bg-rose-950\/30, .bg-emerald-950\/40, .bg-amber-50, .bg-gray-50, .bg-slate-100):is(.text-blue-100, .text-blue-200, .text-blue-300) {
+  color: #1d4ed8 !important;
+}
+
+/* Tailwind's emerald-600 is too light for white text (3.8:1); use emerald-700. */
+.bg-emerald-600 {
+  background-color: #047857 !important;
+}
+
+.hover\:bg-emerald-700:hover {
+  background-color: #065f46 !important;
+}
+
 /* Solid colored buttons keep white text even inside the legacy dark-surface
    containers above, whose overrides would otherwise turn it dark on blue. */
 [class*="bg-blue-6"].text-white,

@@ -188,7 +188,7 @@ export const countryGuides: CountryGuide[] = [
     relatedBlogs: [
   {
     title: "Top 10 High Paying Careers in USA 2026",
-    link: "/blog/top-careers-usa-2026",
+    link: "/blog/top-10-highest-paying-careers-in-usa-2026",
   },
 ],
   },
@@ -717,7 +717,7 @@ export const countryGuides: CountryGuide[] = [
     relatedBlogs: [
   {
     title: "Jobs That Will Stay Strong Even in the AI Era",
-    link: "/blog/future-proof-jobs-ai-era",
+    link: "/blog/best-careers-that-will-survive-ai",
   },
 ],
   },

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import PracticeTestClient from "@/components/PracticeTestClient";
 import PracticeQuiz from "@/components/PracticeQuiz";
+import { DESCRIPTION_MAX, TITLE_MAX, fitText } from "@/lib/seo";
 import PracticeQuestionReview, {
   fromGovQuestions,
   fromPracticeQuestions,
@@ -21,6 +22,13 @@ type Props = {
   params: Promise<{ category: string; setId: string }>;
 };
 
+const GOV_EXAM_NAMES: Record<string, string> = {
+  ctet: "CTET",
+  ssc: "SSC",
+  railway: "Railway",
+  medical: "NEET",
+};
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { category, setId } = await params;
   const set = getPracticeSetBySlug(setId);
@@ -34,9 +42,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         robots: "noindex",
       };
     }
+    // Lead with the exam name ("SSC English Language Set 1") since that is what students search for.
+    const examName = GOV_EXAM_NAMES[category] ?? getGovPracticeCategoryBySlug(category)?.title.replace(/ Practice Tests$/, "") ?? "";
+    const setName = govSet.title.startsWith(examName) ? govSet.title : `${examName} ${govSet.title}`;
+    const languages = govSet.bilingual ? " in Hindi and English" : "";
+    const fullTitle = `${setName} – ${govSet.questionCount} MCQs with Answers`;
     return {
-      title: govSet.title,
-      description: `Practice ${govSet.title} with ${govSet.questionCount} questions.`,
+      title: fitText(fullTitle.length <= TITLE_MAX ? fullTitle : `${setName} – ${govSet.questionCount} MCQs`, TITLE_MAX),
+      // The set title keeps each description unique across numbered sets.
+      description: fitText(
+        `Free ${setName}: ${govSet.questionCount} MCQs with answers and explanations${languages}. Attempt online with instant scoring.`,
+        DESCRIPTION_MAX,
+      ),
       alternates: {
         canonical: `https://www.nishaglobaleducation.com/practice-tests/${category}/${setId}`,
       },
@@ -46,16 +63,23 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (set) {
     if (category === "engineering-entrance") {
       return {
-        title: `${set.title} - Engineering Entrance Practice`,
-        description: `Practice ${set.questionCount} questions for ${set.examType}. Prepare with original questions and detailed solutions.`,
+        title: fitText(`${set.title} – ${set.examType} Practice`, TITLE_MAX),
+        description: fitText(
+          `${set.title}: ${set.questionCount} ${set.examType}-style questions with answers and step-by-step solutions. Free, with instant scoring.`,
+          DESCRIPTION_MAX,
+        ),
         alternates: {
           canonical: `https://www.nishaglobaleducation.com/practice-tests/${category}/${setId}`,
         },
       };
     }
     return {
-      title: set.seoTitle,
-      description: set.seoDescription,
+      title: fitText(set.seoTitle, TITLE_MAX),
+      // Numbered sets share an seoDescription; leading with the set title keeps each unique.
+      description: fitText(
+        set.seoDescription.includes(set.title) ? set.seoDescription : `${set.title}: ${set.seoDescription}`,
+        DESCRIPTION_MAX,
+      ),
       keywords: set.keywords,
       alternates: {
         canonical: `https://www.nishaglobaleducation.com/practice-tests/${category}/${setId}`,

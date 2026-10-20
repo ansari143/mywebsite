@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { tests } from "@/data/tests";
 
 export const metadata: Metadata = {
-  title: "Free Career Tests | Find Your Best Academic and Career Path | Nishaglobal Education",
+  title: "Free Career Tests After 10th & 12th | Nishaglobal Education",
   description:
     "Take free career tests for engineering, medical, government jobs, aviation, and more. Get instant scores, topic-wise insights, and personalized guidance to choose the right stream.",
   alternates: {

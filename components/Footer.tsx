@@ -28,8 +28,8 @@ export default function Footer() {
           <div>
             <h3 className="text-lg font-semibold text-slate-900">Nishaglobal Education</h3>
             <p className="mt-3 text-sm leading-7 text-slate-600">
-              Sports, education, and career guidance in one global destination with practical resources,
-              free tests, live sports updates, and future-ready skills.
+              Free career tests, exam practice, and study abroad guidance for students after 10th and 12th,
+              with practical resources and future-ready skills.
             </p>
             <a
               href="mailto:nishaglobaleducation@gmail.com"
@@ -43,7 +43,7 @@ export default function Footer() {
             <h4 className="text-sm font-semibold uppercase tracking-wide text-slate-900">Explore</h4>
             <div className="mt-3 flex flex-col gap-2 text-sm text-slate-600">
               <Link href="/" className="hover:text-blue-700">Home</Link>
-              <Link href="/sports" className="hover:text-blue-700">Sports</Link>
+              <Link href="/practice-tests" className="hover:text-blue-700">Practice Tests</Link>
               <Link href="/education" className="hover:text-blue-700">Education</Link>
               <Link href="/tests" className="hover:text-blue-700">Career Tests</Link>
               <Link href="/global-careers" className="hover:text-blue-700">Global Careers</Link>

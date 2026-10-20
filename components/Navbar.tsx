@@ -9,7 +9,7 @@ export default function Navbar() {
 
   const navLinks = [
     { href: "/", label: "Home" },
-    { href: "/sports", label: "Sports" },
+    { href: "/tests", label: "Career Tests" },
     { href: "/education", label: "Education" },
     { href: "/global-careers", label: "Career" },
     { href: "/study-abroad", label: "Study Abroad" },
@@ -34,7 +34,7 @@ export default function Navbar() {
               Nisha Global
             </span>
             <span className="block text-xs text-slate-500">
-              Sports • Education • Career
+              Career • Exams • Study Abroad
             </span>
           </div>
         </Link>

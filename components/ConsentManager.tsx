@@ -51,7 +51,7 @@ export default function ConsentManager() {
     <div className="fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-slate-950/95 px-4 py-4 text-sm text-slate-100 shadow-2xl backdrop-blur">
       <div className="mx-auto flex max-w-7xl flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div className="max-w-3xl">
-          <p className="font-semibold">Your privacy choices</p>
+          <p className="font-semibold text-white">Your privacy choices</p>
           <p className="mt-1 leading-6 text-slate-300">
             We use cookies and similar technologies for site functionality and, where consent is given,
             to support advertising partners such as Google AdSense. You can manage your choice here.
@@ -60,7 +60,7 @@ export default function ConsentManager() {
 
         <div className="flex flex-wrap items-center gap-2">
           <Link href="/privacy-policy" className="text-sm font-medium text-blue-300 hover:text-blue-200 hover:underline">
-            Learn more
+            Privacy &amp; cookie policy
           </Link>
           <button
             type="button"

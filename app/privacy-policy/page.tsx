@@ -129,6 +129,12 @@ export default function PrivacyPolicyPage() {
           Your preference is stored locally in your browser. You can change it later by clearing site data
           or using the browser settings for cookies.
         </p>
+
+        <p className="mt-3 text-sm leading-7 text-slate-300 sm:text-base">
+          We use Vercel Web Analytics to count page views and a few actions, such as completing a career
+          test, downloading a result PDF, or sharing a result. It does not use cookies and does not
+          identify individual visitors.
+        </p>
       </section>
 
       <section className="rounded-3xl border border-slate-700 bg-[#111827] p-6 shadow-sm sm:p-8">

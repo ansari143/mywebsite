@@ -46,8 +46,30 @@ export default function PracticeQuestionReview({
 }) {
   if (questions.length === 0) return null;
 
+  // schema.org Quiz markup; capped so 180-question mocks don't double the page weight.
+  const quizSchema = {
+    "@context": "https://schema.org",
+    "@type": "Quiz",
+    name: title,
+    educationalLevel: "Exam preparation",
+    hasPart: questions.slice(0, 50).map((q) => ({
+      "@type": "Question",
+      eduQuestionType: "Multiple choice",
+      text: q.text,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: q.options.find((opt) => opt.id === q.correct)?.text ?? q.correct,
+        answerExplanation: { "@type": "Comment", text: q.explanation },
+      },
+      suggestedAnswer: q.options
+        .filter((opt) => opt.id !== q.correct)
+        .map((opt) => ({ "@type": "Answer", text: opt.text })),
+    })),
+  };
+
   return (
     <section className="rounded-3xl border border-slate-700 bg-[#111827] p-6 shadow-sm sm:p-8">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(quizSchema).replace(/</g, "\\u003c") }} />
       <h2 className="text-xl font-bold text-white">
         {title}: all {questions.length} questions with answers
       </h2>

@@ -77,7 +77,7 @@ export default function OffCampusPlacementGuidePage() {
   };
 
   return (
-    <main className="mx-auto max-w-5xl space-y-8 px-4 py-10">
+    <div className="mx-auto max-w-5xl space-y-8 px-4 py-10">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
@@ -291,6 +291,6 @@ export default function OffCampusPlacementGuidePage() {
           </Link>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

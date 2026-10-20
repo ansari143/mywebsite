@@ -102,9 +102,9 @@ export default function SkillsRoadmapPortal({
           </div>
 
           <div className="space-y-3">
-            <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
+            <h2 className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
               AI Skills Roadmap for Modern Careers
-            </h1>
+            </h2>
             <p className="max-w-3xl text-base leading-8 text-slate-700 sm:text-lg">
               Learn step-by-step roadmaps to transform traditional careers into AI-driven careers.
             </p>
@@ -285,15 +285,16 @@ export default function SkillsRoadmapPortal({
                   }
                   className="flex w-full items-center justify-between gap-3 bg-gradient-to-r from-slate-50 via-white to-blue-50 px-5 py-4 text-left dark:from-slate-900 dark:via-slate-900 dark:to-slate-800"
                 >
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-wide text-slate-300 dark:text-slate-300">
+                  {/* Buttons may only contain phrasing content, so these are spans. */}
+                  <span className="block">
+                    <span className="block text-xs font-semibold uppercase tracking-wide text-slate-300 dark:text-slate-300">
                       {roadmap.currentRole} to {roadmap.futureRole}
-                    </p>
-                    <h3 className="mt-1 text-xl font-bold text-white dark:text-slate-100">{roadmap.futureRole}</h3>
-                    <p className="mt-2 inline-flex rounded-full border border-emerald-200 bg-[#15233d] px-2 py-0.5 text-[11px] font-semibold text-emerald-700">
+                    </span>
+                    <span className="mt-1 block text-xl font-bold text-white dark:text-slate-100">{roadmap.futureRole}</span>
+                    <span className="mt-2 inline-flex rounded-full border border-emerald-200 bg-[#15233d] px-2 py-0.5 text-[11px] font-semibold text-emerald-700">
                       🚀 Future Ready 2026
-                    </p>
-                  </div>
+                    </span>
+                  </span>
                   <span className="rounded-full border border-slate-300 bg-[#15233d] px-3 py-1 text-xs font-semibold text-white dark:border-slate-600 dark:bg-slate-800 dark:text-slate-300">
                     {expandedRoleId === roadmap.id ? "Collapse" : "Expand"}
                   </span>
@@ -313,7 +314,7 @@ export default function SkillsRoadmapPortal({
                     </div>
 
                     <div className="rounded-2xl border border-slate-200 bg-[#15233d] p-4 dark:border-slate-700 dark:bg-slate-900">
-                      <h4 className="text-base font-semibold text-white dark:text-slate-100">Career Overview</h4>
+                      <h3 className="text-base font-semibold text-white dark:text-slate-100">Career Overview</h3>
                       <p className="mt-2 text-sm leading-7 text-white dark:text-slate-300">{roadmap.careerOverview}</p>
                       {roadmap.id === "ai-engineer" ? (
                         <div className="mt-4 rounded-2xl border border-blue-100 bg-[#15233d] p-4 dark:border-blue-700 dark:bg-blue-900/30">
@@ -335,7 +336,7 @@ export default function SkillsRoadmapPortal({
 
                     <div className="grid gap-4 lg:grid-cols-2">
                       <div className="rounded-2xl border border-slate-200 bg-[#15233d] p-4 dark:border-slate-700 dark:bg-slate-900">
-                        <h4 className="text-base font-semibold text-white dark:text-slate-100">Skills Needed</h4>
+                        <h3 className="text-base font-semibold text-white dark:text-slate-100">Skills Needed</h3>
                         <div className="mt-3 flex flex-wrap gap-2">
                           {roadmap.skillsNeeded.map((skill) => (
                             <span
@@ -349,7 +350,7 @@ export default function SkillsRoadmapPortal({
                       </div>
 
                       <div className="rounded-2xl border border-slate-200 bg-[#15233d] p-4 dark:border-slate-700 dark:bg-slate-900">
-                        <h4 className="text-base font-semibold text-white dark:text-slate-100">Estimated Duration</h4>
+                        <h3 className="text-base font-semibold text-white dark:text-slate-100">Estimated Duration</h3>
                         <p className="mt-2 text-sm leading-7 text-white dark:text-slate-300">{roadmap.learningTimeline}</p>
                         <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-indigo-600 dark:text-indigo-300">8-14 Weeks per role</p>
                         <div className="mt-4 space-y-3">
@@ -376,7 +377,7 @@ export default function SkillsRoadmapPortal({
 
                     <div className="grid gap-4 lg:grid-cols-2">
                       <div className="rounded-2xl border border-slate-200 bg-[#15233d] p-4 dark:border-slate-700 dark:bg-slate-900">
-                        <h4 className="text-base font-semibold text-white dark:text-slate-100">Tools Used</h4>
+                        <h3 className="text-base font-semibold text-white dark:text-slate-100">Tools Used</h3>
                         <div className="mt-3 flex flex-wrap gap-2">
                           {roadmap.toolsUsed.map((tool) => (
                             <span
@@ -390,7 +391,7 @@ export default function SkillsRoadmapPortal({
                       </div>
 
                       <div className="rounded-2xl border border-slate-200 bg-[#15233d] p-4 dark:border-slate-700 dark:bg-slate-900">
-                        <h4 className="text-base font-semibold text-white dark:text-slate-100">Recommended Certifications</h4>
+                        <h3 className="text-base font-semibold text-white dark:text-slate-100">Recommended Certifications</h3>
                         <div className="mt-3 space-y-3">
                           {roadmap.recommendedCertifications.map((certification) => (
                             <div key={certification.name} className="rounded-xl border border-slate-200 bg-[#15233d] p-3 dark:border-slate-700 dark:bg-slate-800">
@@ -403,8 +404,8 @@ export default function SkillsRoadmapPortal({
                     </div>
 
                     <div className="rounded-2xl border border-slate-200 bg-[#15233d] p-4 dark:border-slate-700 dark:bg-slate-900">
-                      <h4 className="text-base font-semibold text-white dark:text-slate-100">Roadmap Table</h4>
-                      <div className="mt-4 overflow-x-auto">
+                      <h3 className="text-base font-semibold text-white dark:text-slate-100">Roadmap Table</h3>
+                      <div className="mt-4 overflow-x-auto" tabIndex={0} role="region" aria-label="Roadmap table (scrolls sideways)">
                         <table className="min-w-[980px] border-collapse text-left text-sm">
                           <thead>
                             <tr className="bg-slate-100 text-white dark:bg-slate-800 dark:text-slate-300">
@@ -433,7 +434,7 @@ export default function SkillsRoadmapPortal({
                     </div>
 
                     <div className="rounded-2xl border border-slate-200 bg-[#15233d] p-4 dark:border-slate-700 dark:bg-slate-900">
-                      <h4 className="text-base font-semibold text-white dark:text-slate-100">Recommended Learning Resources</h4>
+                      <h3 className="text-base font-semibold text-white dark:text-slate-100">Recommended Learning Resources</h3>
                       <div className="mt-3 flex flex-wrap gap-2">
                         {RESOURCE_TABS.map((tab) => (
                           <button
@@ -514,7 +515,7 @@ export default function SkillsRoadmapPortal({
                     </div>
 
                     <div className="rounded-2xl border border-slate-200 bg-[#15233d] p-4 dark:border-slate-700 dark:bg-slate-900">
-                      <h4 className="text-base font-semibold text-white dark:text-slate-100">Final Capstone Project</h4>
+                      <h3 className="text-base font-semibold text-white dark:text-slate-100">Final Capstone Project</h3>
                       <div className="mt-3 grid gap-2 sm:grid-cols-2">
                         {roadmap.practiceProjects.map((project) => (
                           <div
@@ -586,7 +587,7 @@ export default function SkillsRoadmapPortal({
           <Link href="/practice-tests" className="site-btn-secondary px-4 py-2 text-sm">
             Practice Tests
           </Link>
-          <Link href="/career-guidance" className="site-btn-secondary px-4 py-2 text-sm">
+          <Link href="/global-careers" className="site-btn-secondary px-4 py-2 text-sm">
             Career Guidance
           </Link>
         </div>

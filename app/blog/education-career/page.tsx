@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import BlogCard from "@/components/BlogCard";
-import { getBlogsByArea, getLatestBlogs } from "@/data/blogs";
+import { blogPosts, getLatestBlogs } from "@/data/blogs";
 
 export const metadata: Metadata = {
   title: "Education and Career Blog | Study Abroad, AI Skills, Exams, Scholarships",
@@ -13,13 +13,11 @@ export const metadata: Metadata = {
 };
 
 export default function EducationCareerBlogPage() {
-  const educationCareerBlogs = getBlogsByArea("education-career");
-  const latest = getLatestBlogs(30).filter(
-    (post) => !["Sports Match Recaps", "Sports History", "Sports League Explainers", "Sports Player & Team Analysis"].includes(post.category),
-  );
+  const educationCareerBlogs = blogPosts;
+  const latest = getLatestBlogs(30);
 
   return (
-    <main className="site-page">
+    <div className="site-page">
       <section className="site-section bg-gradient-to-br from-emerald-50 via-white to-blue-50">
         <p className="inline-flex rounded-full border border-emerald-200 bg-emerald-100 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-emerald-900">
           Education and Career Blog
@@ -59,6 +57,6 @@ export default function EducationCareerBlogPage() {
           Total education and career blogs available: {educationCareerBlogs.length}
         </p>
       </section>
-    </main>
+    </div>
   );
 }

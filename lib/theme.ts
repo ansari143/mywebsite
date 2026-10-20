@@ -1,8 +1,10 @@
+// The site is light-themed: bg-[#0b1220] is repainted as a light surface (with
+// dark text) by app/globals.css, so these shared classes stay readable.
 export const heroClass =
-  "rounded-3xl border border-slate-700 bg-gradient-to-br from-[#071226] via-[#0B1730] to-[#112240] p-6 shadow-sm sm:p-8 lg:p-10";
+  "rounded-3xl border border-slate-700 bg-[#0b1220] p-6 shadow-sm sm:p-8 lg:p-10";
 
 export const sectionClass =
-  "rounded-3xl border border-slate-700 bg-gradient-to-br from-[#0B1730] to-[#16213E] p-6 shadow-sm sm:p-8";
+  "rounded-3xl border border-slate-700 bg-[#0b1220] p-6 shadow-sm sm:p-8";
 
 export const cardClass =
   "rounded-2xl border border-slate-700 bg-[#15233d] p-5";

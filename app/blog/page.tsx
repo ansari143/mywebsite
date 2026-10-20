@@ -4,14 +4,13 @@ import BlogIndexClient from "./BlogIndexClient";
 import { BLOG_CATEGORIES, type BlogCategory } from "@/data/blogs";
 
 export const metadata: Metadata = {
-  title: "Sports and Education Blog | Match Recaps, Study Abroad, AI Skills, and Career Guidance",
+  title: "Education & Career Blog | Nishaglobal Education",
   description:
-    "Read practical sports and education blogs: match recaps, sports explainers, AI skills, scholarships, study abroad planning, and career roadmaps.",
+    "Practical education and career guides: study abroad planning, entrance exams, scholarships, AI skills, and career roadmaps for students.",
   keywords: [
-    "sports blog",
-    "match recap",
-    "soccer analysis",
-    "nfl analysis",
+    "education blog",
+    "career guidance",
+    "entrance exams",
     "USA careers",
     "study in USA",
     "international students",
@@ -25,9 +24,9 @@ export const metadata: Metadata = {
     canonical: "https://www.nishaglobaleducation.com/blog",
   },
   openGraph: {
-    title: "Sports and Education Blog",
+    title: "Education and Career Blog",
     description:
-      "Practical blog hub for sports recaps, sports explainers, AI skills, global careers, scholarships, and study abroad guidance.",
+      "Practical guides on study abroad, entrance exams, scholarships, AI skills, and global careers.",
     url: "https://www.nishaglobaleducation.com/blog",
     siteName: "Nishaglobal Education",
     locale: "en_US",
@@ -43,9 +42,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sports and Education Blog",
+    title: "Education and Career Blog",
     description:
-      "Read practical blogs on sports recaps, AI careers, scholarships, study abroad planning, and student success.",
+      "Read practical guides on AI careers, scholarships, study abroad planning, and student success.",
     images: ["https://www.nishaglobaleducation.com/logo.png"],
   },
 };
@@ -71,15 +70,15 @@ export default async function BlogIndexPage({ searchParams }: BlogIndexPageProps
   const collectionSchema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: "Nishaglobal Sports and Education Blog",
+    name: "Nishaglobal Education Blog",
     url: "https://www.nishaglobaleducation.com/blog",
     description:
-      "Blog hub for sports recaps, sports explainers, USA careers, AI careers, scholarships, and student guidance.",
+      "Blog hub for study abroad, USA careers, AI careers, entrance exams, scholarships, and student guidance.",
     inLanguage: "en-US",
   };
 
   return (
-    <main className="site-page">
+    <div className="site-page">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }}
@@ -88,17 +87,17 @@ export default async function BlogIndexPage({ searchParams }: BlogIndexPageProps
       <section className="site-section bg-gradient-to-br from-blue-50 via-white to-indigo-50">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">
-              Latest Sports, Career, and Study Abroad Articles
-            </h1>
+            <h2 className="text-2xl font-bold text-slate-900 sm:text-3xl">
+              Latest Career, Exam, and Study Abroad Articles
+            </h2>
             <p className="mt-2 text-sm leading-7 text-slate-700 sm:text-base">
-              Updated weekly with practical sports recaps, league explainers, AI skills, scholarships, global careers, and study abroad strategy.
+              Practical guides on AI skills, scholarships, entrance exams, global careers, and study abroad strategy.
             </p>
             <p className="mt-1 text-sm font-medium text-slate-600">Updated: August 2026</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Link href="/blog/sports" className="site-btn-secondary">
-              Explore Sports Blog
+            <Link href="/practice-tests/daily" className="site-btn-secondary">
+              Daily Practice
             </Link>
             <Link href="/skills" className="site-btn-primary">
               Explore AI Skills
@@ -113,14 +112,14 @@ export default async function BlogIndexPage({ searchParams }: BlogIndexPageProps
       <section className="grid gap-5 lg:grid-cols-2">
         <article className="site-section">
           <p className="inline-flex rounded-full bg-cyan-50 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-cyan-800">
-            Sports Blog Hub
+            Exam Practice
           </p>
-          <h2 className="mt-3 text-2xl font-bold text-slate-900">Match Recaps, Sports History, and League Explainers</h2>
+          <h2 className="mt-3 text-2xl font-bold text-slate-900">Practise What You Read</h2>
           <p className="mt-3 text-sm leading-7 text-slate-700">
-            Follow high-value sports content across Soccer, American Football (NFL), MLB, NBA, and NHL with recap frameworks and reader-friendly analysis.
+            Ten new questions every day for SSC, Railway, CTET, NEET, and engineering entrance, with answers and explanations.
           </p>
-          <Link href="/blog/sports" className="site-btn-primary mt-5">
-            Open Sports Blog
+          <Link href="/practice-tests/daily" className="site-btn-primary mt-5">
+            Start Daily Practice
           </Link>
         </article>
 
@@ -139,6 +138,6 @@ export default async function BlogIndexPage({ searchParams }: BlogIndexPageProps
       </section>
 
       <BlogIndexClient initialQuery={initialQuery} initialCategory={initialCategory} />
-    </main>
+    </div>
   );
 }

@@ -1576,7 +1576,7 @@ export default async function PracticeCategoryPage({ params }: Props) {
       )}
 
       <section className="space-y-6">
-        <h2 className="text-2xl font-bold text-white">
+        <h2 className="text-2xl font-bold text-slate-900">
           {isGov ? "Live Practice Sets" : "Practice Sets"}
         </h2>
         <div className="grid gap-4">
@@ -1873,8 +1873,8 @@ export default async function PracticeCategoryPage({ params }: Props) {
 
               {ieltsFoundationSets.length > 0 && (
                 <div className="space-y-4">
-                  <h3 className="text-xl font-bold text-white">Foundation English Basics</h3>
-                  <p className="text-sm leading-7 text-slate-300">
+                  <h3 className="text-xl font-bold text-slate-900">Foundation English Basics</h3>
+                  <p className="text-sm leading-7 text-slate-600">
                     {isIelts
                       ? "These shorter sets are useful before moving into section-based IELTS practice if you still need grammar, vocabulary, and short reading confidence."
                       : "These shorter sets are useful before moving into section-based TOEFL practice if you still need grammar, vocabulary, and short reading confidence."}

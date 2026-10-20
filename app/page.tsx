@@ -1,233 +1,125 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import BlogCard from "@/components/BlogCard";
-import {
-  getLiveSportsFeed,
-  getTodaySportsFeed,
-  getUpcomingSportsFeed,
-} from "@/lib/sports/provider";
 import { getLatestBlogs } from "@/data/blogs";
+import { tests } from "@/data/tests";
+import { DAILY_EXAMS } from "@/lib/dailyPractice";
 
 export const metadata: Metadata = {
-  title: "Nisha Global | Sports, Education & Career",
+  title: "Free Career Tests & Exam Practice | Nishaglobal Education",
   description:
-    "Nisha Global brings together sports scores and fixtures, education resources, career guidance, study abroad information and future-ready AI skills.",
+    "Free career tests for students after 10th and 12th, daily practice for SSC, Railway, CTET, NEET and JEE, study abroad guides and AI skills roadmaps.",
   alternates: {
     canonical: "https://www.nishaglobaleducation.com",
   },
 };
 
-function summarizeStatus(status: string): string {
-  if (!status) {
-    return "Scheduled";
-  }
-  return status;
-}
+const sections = [
+  { title: "Career Tests", text: "Find the stream that fits your strengths in about 25 minutes.", href: "/tests", icon: "🎯" },
+  { title: "Practice Tests", text: "2,000+ exam-style questions with answers and explanations.", href: "/practice-tests", icon: "📝" },
+  { title: "Resource Guides", text: "Career options after 10th and 12th, entrance exams and scholarships.", href: "/resources", icon: "📚" },
+  { title: "Study Abroad", text: "Costs, visas and planning for the USA, UK, Canada, Australia and Europe.", href: "/study-abroad", icon: "🌍" },
+  { title: "AI Skills", text: "Role-based roadmaps for future-ready careers.", href: "/skills", icon: "🤖" },
+  { title: "Global Careers", text: "High-paying and international career paths.", href: "/global-careers", icon: "💼" },
+];
 
-export default async function HomePage() {
-  const [liveFeed, todayFeed, upcomingFeed] = await Promise.all([
-    getLiveSportsFeed(),
-    getTodaySportsFeed(),
-    getUpcomingSportsFeed(),
-  ]);
-
-  const sportsPreviewEvents =
-    liveFeed.events.length > 0
-      ? liveFeed.events.slice(0, 3)
-      : todayFeed.events.length > 0
-      ? todayFeed.events.slice(0, 3)
-      : upcomingFeed.events.slice(0, 3);
-
-  const latestEducationPosts = getLatestBlogs(3);
+export default function HomePage() {
+  const latestPosts = getLatestBlogs(3);
 
   return (
     <div className="site-page">
       <section className="overflow-hidden rounded-3xl border border-slate-700 bg-gradient-to-br from-[#061126] via-[#0b1d3b] to-[#0f2f5d] p-6 shadow-sm sm:p-8 lg:p-12">
-        <div className="relative z-10 max-w-4xl">
-          <h1 className="text-3xl font-bold tracking-tight text-white sm:text-5xl">NISHA GLOBAL</h1>
-          <p className="mt-3 text-lg font-semibold text-cyan-100 sm:text-xl">Sports • Education • Career</p>
+        <div className="max-w-4xl">
+          <p className="text-sm font-semibold uppercase tracking-[0.22em] text-cyan-100">Nishaglobal Education</p>
+          <h1 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-5xl">
+            Find your stream. Practise for your exam. Plan your future.
+          </h1>
           <p className="mt-5 max-w-3xl text-sm leading-7 text-slate-200 sm:text-base">
-            Your global destination for sports updates, education resources, career guidance and
-            future-ready skills.
+            Free career tests for students after 10th and 12th, daily exam practice, and practical guides for careers
+            and study abroad. In English and Hindi, no sign-up needed.
           </p>
 
-          <div className="mt-6 rounded-2xl border border-slate-500/40 bg-slate-900/30 p-4 backdrop-blur-sm">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-cyan-100">
-              One Platform, Two Journeys
-            </p>
-
-            <div className="mt-3 flex flex-wrap gap-2">
-              {[
-                { label: "Soccer (Global Football)", href: "/sports/soccer", icon: "⚽" },
-                { label: "American Football (NFL)", href: "/sports/nfl", icon: "🏈" },
-                { label: "MLB", href: "/sports/mlb", icon: "⚾" },
-                { label: "NBA", href: "/sports/nba", icon: "🏀" },
-                { label: "NHL", href: "/sports/nhl", icon: "🏒" },
-              ].map((sport) => (
-                <Link
-                  key={sport.label}
-                  href={sport.href}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-cyan-300/30 bg-cyan-400/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-cyan-100 transition hover:border-cyan-200 hover:bg-cyan-300/20"
-                >
-                  <span aria-hidden="true" className="text-sm leading-none">{sport.icon}</span>
-                  {sport.label}
-                </Link>
-              ))}
-            </div>
-
-            <div className="mt-2 flex flex-wrap gap-2">
-              {[
-                { label: "Study Abroad", href: "/study-abroad", icon: "🌍" },
-                { label: "Practice Tests", href: "/practice-tests", icon: "📝" },
-                { label: "Career Guidance", href: "/career-guidance", icon: "🎯" },
-                { label: "AI Skills", href: "/skills", icon: "🤖" },
-              ].map((area) => (
-                <Link
-                  key={area.label}
-                  href={area.href}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300/30 bg-emerald-400/10 px-3 py-1 text-xs font-semibold tracking-wide text-emerald-100 transition hover:border-emerald-200 hover:bg-emerald-300/20"
-                >
-                  <span aria-hidden="true" className="text-sm leading-none">{area.icon}</span>
-                  {area.label}
-                </Link>
-              ))}
-            </div>
-
-            <p className="mt-3 text-sm text-slate-200">
-              Live Sports Signals + Practical Education and Career Guidance
-            </p>
-          </div>
-
           <div className="mt-7 flex flex-wrap gap-3">
-            <Link href="/sports" className="rounded-xl bg-white px-5 py-2.5 text-sm font-semibold text-slate-900 hover:bg-slate-100">
-              Explore Sports →
+            <Link href="/tests" className="rounded-xl bg-white px-5 py-3 text-sm font-semibold text-slate-900 hover:bg-slate-100 sm:text-base">
+              Take a Free Career Test →
             </Link>
             <Link
-              href="/education"
-              className="rounded-xl border border-slate-400/50 bg-transparent px-5 py-2.5 text-sm font-semibold text-white hover:bg-slate-700/30"
+              href="/practice-tests/daily"
+              className="rounded-xl border border-slate-400/50 bg-transparent px-5 py-3 text-sm font-semibold text-white hover:bg-slate-700/30 sm:text-base"
             >
-              Explore Education →
+              Today&apos;s Daily Practice →
             </Link>
           </div>
         </div>
-      </section>
-
-      <section className="grid gap-5 lg:grid-cols-2">
-        <article className="rounded-3xl border border-slate-700 bg-gradient-to-br from-[#07182f] via-[#0f2748] to-[#11365f] p-6 shadow-sm sm:p-8">
-          <p className="text-xs font-semibold uppercase tracking-wide text-cyan-100">🏆 SPORTS</p>
-          <h2 className="mt-3 text-2xl font-bold text-white">Live Scores • Results • Fixtures • Sports News</h2>
-          <p className="mt-4 text-sm leading-7 text-slate-200 sm:text-base">
-            Follow Soccer (global football), American Football (NFL), MLB, NBA, NHL and other major sports with live scores, latest
-            results, upcoming fixtures and sports updates.
-          </p>
-          <Link
-            href="/sports"
-            className="mt-6 inline-flex rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-slate-900 hover:bg-slate-100"
-          >
-            Explore Sports →
-          </Link>
-        </article>
-
-        <article className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-          <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700">🎓 EDUCATION &amp; CAREER</p>
-          <h2 className="mt-3 text-2xl font-bold text-slate-900">Education • Career Guidance • Study Abroad • AI Skills</h2>
-          <p className="mt-4 text-sm leading-7 text-slate-600 sm:text-base">
-            Explore the existing career tests, education resources, AI learning paths, study abroad
-            guidance and global career content.
-          </p>
-          <Link href="/education" className="site-btn-primary mt-6">
-            Explore Education →
-          </Link>
-        </article>
       </section>
 
       <section className="site-section">
-        <h2 className="text-2xl font-bold text-slate-900">Latest from Nisha Global</h2>
-
-        <div className="mt-6 grid gap-6 lg:grid-cols-2">
-          <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
-            <h3 className="text-lg font-semibold text-slate-900">SPORTS</h3>
-            {sportsPreviewEvents.length === 0 ? (
-              <p className="mt-3 text-sm text-slate-600">
-                Connect a sports data provider to display live matches.
-              </p>
-            ) : (
-              <ul className="mt-4 space-y-3">
-                {sportsPreviewEvents.map((event) => (
-                  <li key={event.id} className="rounded-xl border border-slate-200 bg-white p-3">
-                    <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{event.league}</p>
-                    <p className="mt-1 text-sm font-semibold text-slate-900">
-                      {event.homeTeam} vs {event.awayTeam}
-                    </p>
-                    <p className="mt-1 text-xs text-slate-600">{summarizeStatus(event.status)}</p>
-                  </li>
-                ))}
-              </ul>
-            )}
-            <Link href="/sports" className="mt-4 inline-block text-sm font-semibold text-blue-700 hover:underline">
-              View full sports dashboard →
+        <h2 className="text-2xl font-bold text-slate-900">Career tests by stream</h2>
+        <p className="mt-2 text-sm leading-7 text-slate-600 sm:text-base">
+          50 questions each, with a topic-wise result, backup streams, and a downloadable certificate.
+        </p>
+        <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {tests.map((test) => (
+            <Link
+              key={test.slug}
+              href={`/tests/${test.slug}`}
+              className="rounded-2xl border border-slate-200 bg-white p-4 transition hover:border-blue-300 hover:bg-blue-50"
+            >
+              <p className="text-2xl" aria-hidden="true">{test.icon}</p>
+              <p className="mt-2 font-semibold text-slate-900">{test.title}</p>
+              <p className="mt-1 text-sm leading-6 text-slate-600">{test.summary}</p>
             </Link>
-          </div>
-
-          <div className="rounded-2xl border border-slate-200 bg-white p-5">
-            <h3 className="text-lg font-semibold text-slate-900">EDUCATION &amp; CAREER</h3>
-            <div className="mt-4 grid gap-4">
-              {latestEducationPosts.map((post) => (
-                <BlogCard key={post.slug} post={post} />
-              ))}
-            </div>
-          </div>
+          ))}
         </div>
       </section>
 
-      <section className="grid gap-5 lg:grid-cols-2">
-        <article className="site-section">
-          <h2 className="text-2xl font-bold text-slate-900">Short Sports Preview</h2>
-          <p className="mt-2 text-sm leading-7 text-slate-600">
-            Track major categories with dedicated pages for Soccer (global football), American Football (NFL), MLB, NBA, and NHL.
+      <section className="site-section flex flex-col gap-4 border-emerald-200 bg-emerald-50 lg:flex-row lg:items-center lg:justify-between">
+        <div>
+          <p className="text-sm font-semibold uppercase tracking-wide text-emerald-700">New every day</p>
+          <h2 className="mt-1 text-2xl font-bold text-slate-900">10 daily practice questions</h2>
+          <p className="mt-2 text-sm leading-7 text-slate-700 sm:text-base">
+            Instant answers with explanations. Build a streak, one day at a time.
           </p>
-          <div className="mt-5 flex flex-wrap gap-2">
-            {[
-              { key: "soccer", label: "Soccer" },
-              { key: "nfl", label: "American Football" },
-              { key: "mlb", label: "MLB" },
-              { key: "nba", label: "NBA" },
-              { key: "nhl", label: "NHL" },
-            ].map((sport) => (
-              <Link
-                key={sport.key}
-                href={`/sports/${sport.key}`}
-                className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold uppercase text-slate-700 hover:bg-slate-100"
-              >
-                {sport.label}
-              </Link>
-            ))}
-          </div>
-        </article>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {DAILY_EXAMS.map((exam) => (
+            <Link key={exam.slug} href={`/practice-tests/daily/${exam.slug}`} className="site-btn-secondary">
+              {exam.label}
+            </Link>
+          ))}
+        </div>
+      </section>
 
-        <article className="site-section">
-          <h2 className="text-2xl font-bold text-slate-900">Short Education Preview</h2>
-          <p className="mt-2 text-sm leading-7 text-slate-600">
-            Continue with your current learning pathway using existing tests, resources, blog guides,
-            and AI skills pages.
-          </p>
-          <div className="mt-5 flex flex-wrap gap-2">
-            <Link href="/tests" className="site-btn-secondary">Career Tests</Link>
-            <Link href="/practice-tests" className="site-btn-secondary">Practice Tests</Link>
-            <Link href="/resources" className="site-btn-secondary">Resources</Link>
-            <Link href="/skills" className="site-btn-secondary">AI Skills</Link>
-            <Link href="/study-abroad" className="site-btn-secondary">Study Abroad</Link>
-          </div>
-        </article>
+      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {sections.map((section) => (
+          <Link key={section.href} href={section.href} className="site-section block transition hover:border-blue-300 hover:shadow-md">
+            <p className="text-2xl" aria-hidden="true">{section.icon}</p>
+            <h2 className="mt-2 text-xl font-bold text-slate-900">{section.title}</h2>
+            <p className="mt-2 text-sm leading-7 text-slate-600">{section.text}</p>
+          </Link>
+        ))}
+      </section>
+
+      <section className="site-section">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <h2 className="text-2xl font-bold text-slate-900">Latest guides</h2>
+          <Link href="/blog" className="text-sm font-semibold text-blue-700 hover:underline">
+            All articles →
+          </Link>
+        </div>
+        <div className="mt-6 grid gap-4 lg:grid-cols-3">
+          {latestPosts.map((post) => (
+            <BlogCard key={post.slug} post={post} />
+          ))}
+        </div>
       </section>
 
       <section className="site-section-muted">
-        <h2 className="text-2xl font-bold text-slate-900">About Nisha Global</h2>
+        <h2 className="text-2xl font-bold text-slate-900">About Nishaglobal Education</h2>
         <p className="mt-3 max-w-4xl text-sm leading-7 text-slate-600 sm:text-base">
-          Nisha Global is an umbrella platform connecting two major journeys: sports engagement and
-          education-career growth. Students, parents, and global audiences can follow live sports,
-          discover career pathways, prepare for tests, explore study abroad options, and build
-          future-ready AI skills in one trusted destination.
+          Nishaglobal Education helps students and parents make better decisions after 10th and 12th. Take a career test
+          to see which stream fits, practise for competitive exams, explore study abroad options, and build future-ready
+          skills, all free and in one place.
         </p>
       </section>
     </div>
