@@ -79,6 +79,7 @@ const organizationSchema = {
     "Nishaglobal Education covers career tests, exam practice, education resources, study abroad planning, and future-ready skills learning.",
   areaServed: "Worldwide",
   availableLanguage: ["English"],
+  sameAs: ["https://www.youtube.com/@NishaglobalEducation"],
   contactPoint: [
     {
       "@type": "ContactPoint",

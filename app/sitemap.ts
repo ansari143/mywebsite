@@ -11,6 +11,7 @@ import { getIndexableBlogPosts } from "@/data/blogs";
 import { tests } from "@/data/tests";
 import { skillsPages } from "@/data/skillsPages";
 import { DAILY_EXAMS } from "@/lib/dailyPractice";
+import { COURSE, allCourseVideos } from "@/data/aiAgentsCourse";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.nishaglobaleducation.com";
@@ -49,6 +50,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .map((set) => `/practice-tests/${set.category}/${set.slug}`);
 
   const dailyRoutes = ["/practice-tests/daily", ...DAILY_EXAMS.map((exam) => `/practice-tests/daily/${exam.slug}`)];
+
+  const courseRoutes = [`/courses/${COURSE.slug}`, ...allCourseVideos().map(({ video }) => `/courses/${COURSE.slug}/${video.slug}`)];
 
   const resourceRoutes = resourcePages.map((page) => `/resources/${page.slug}`);
   const countryRoutes = countryResourcesWithTopics.flatMap((country) => {
@@ -114,7 +117,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     return Number.isNaN(parsed.getTime()) ? undefined : parsed;
   };
 
-  return [...staticRoutes, ...resourceRoutes, ...countryRoutes, ...practiceRoutes, ...govSetRoutes, ...practiceSetRoutes, ...dailyRoutes, ...blogRoutes, ...testRoutes, ...skillRoutes].map((route) => ({
+  return [...staticRoutes, ...resourceRoutes, ...countryRoutes, ...practiceRoutes, ...govSetRoutes, ...practiceSetRoutes, ...dailyRoutes, ...courseRoutes, ...blogRoutes, ...testRoutes, ...skillRoutes].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: lastModifiedFor(route),
     changeFrequency: routeFrequency(route),

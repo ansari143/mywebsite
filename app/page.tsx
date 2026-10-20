@@ -4,6 +4,7 @@ import BlogCard from "@/components/BlogCard";
 import { getLatestBlogs } from "@/data/blogs";
 import { tests } from "@/data/tests";
 import { DAILY_EXAMS } from "@/lib/dailyPractice";
+import { COURSE, allCourseVideos, courseChapters } from "@/data/aiAgentsCourse";
 
 export const metadata: Metadata = {
   title: "Free Career Tests & Exam Practice | Nishaglobal Education",
@@ -25,6 +26,7 @@ const sections = [
 
 export default function HomePage() {
   const latestPosts = getLatestBlogs(3);
+  const courseVideoCount = allCourseVideos().length;
 
   return (
     <div className="site-page">
@@ -88,6 +90,20 @@ export default function HomePage() {
             </Link>
           ))}
         </div>
+      </section>
+
+      <section className="site-section flex flex-col gap-4 border-blue-200 bg-blue-50 lg:flex-row lg:items-center lg:justify-between">
+        <div>
+          <p className="text-sm font-semibold uppercase tracking-wide text-blue-700">Free video course</p>
+          <h2 className="mt-1 text-2xl font-bold text-slate-900">{COURSE.title}</h2>
+          <p className="mt-2 text-sm leading-7 text-slate-700 sm:text-base">
+            {courseChapters.length} chapters, from AI basics to production multi-agent systems. {courseVideoCount} video
+            {courseVideoCount === 1 ? "" : "s"} out now, with more lessons coming chapter by chapter.
+          </p>
+        </div>
+        <Link href={`/courses/${COURSE.slug}`} className="site-btn-primary shrink-0 px-6 py-3">
+          Watch the course →
+        </Link>
       </section>
 
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

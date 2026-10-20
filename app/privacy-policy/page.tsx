@@ -135,6 +135,12 @@ export default function PrivacyPolicyPage() {
           test, downloading a result PDF, or sharing a result. It does not use cookies and does not
           identify individual visitors.
         </p>
+
+        <p className="mt-3 text-sm leading-7 text-slate-300 sm:text-base">
+          Course videos are embedded from YouTube in privacy-enhanced mode. Nothing is loaded from YouTube
+          until you press play. Once a video plays, YouTube (Google) may set cookies and collect data under
+          its own privacy policy.
+        </p>
       </section>
 
       <section className="rounded-3xl border border-slate-700 bg-[#111827] p-6 shadow-sm sm:p-8">

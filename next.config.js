@@ -29,8 +29,13 @@ const nextConfig = {
   // a canonical outside <head>, and our metadata is static data, so always render
   // it in <head>.
   htmlLimitedBots: /.*/,
+  // Course video thumbnails.
+  images: {
+    remotePatterns: [{ protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/**" }],
+  },
   async redirects() {
     return [
+      { source: "/courses", destination: "/courses/ai-agents", permanent: false },
       { source: "/sports", destination: "/", permanent: true },
       { source: "/sports/:path*", destination: "/", permanent: true },
       { source: "/blog/sports", destination: "/blog", permanent: true },
