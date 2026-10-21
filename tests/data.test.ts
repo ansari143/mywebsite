@@ -1,10 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { tests } from "@/data/tests";
-import { testInsights } from "@/data/testInsights";
-import { practiceSets, govPracticeCategories } from "@/data/practiceTests";
+import { practiceCategories, practiceSets } from "@/data/practiceTests";
+import { aiInterviewTopics } from "@/data/aiInterviewQuestions";
 import { blogPosts } from "@/data/blogs";
 import { skillsPages } from "@/data/skillsPages";
-import { resourcePages } from "@/data/resourcePages";
 
 const OPTION_IDS = ["A", "B", "C", "D"];
 
@@ -21,40 +19,22 @@ function expectValidOptions(where: string, options: { id: string; text: string }
   expect(OPTION_IDS, `${where}: correct answer "${correct}"`).toContain(correct);
 }
 
-describe("career tests", () => {
-  it("have unique slugs", () => {
-    expect(duplicates(tests.map((t) => t.slug))).toEqual([]);
-  });
-
-  it("each have 50 well-formed bilingual questions", () => {
-    for (const test of tests) {
-      expect(test.questions.length, `${test.slug}: question count`).toBe(50);
-      expect(duplicates(test.questions.map((q) => q.id)), `${test.slug}: duplicate ids`).toEqual([]);
-
-      for (const q of test.questions) {
-        const where = `${test.slug}/${q.id}`;
-        expect(q.text.trim(), `${where}: empty text`).not.toBe("");
-        expect(q.hi.trim(), `${where}: missing Hindi`).not.toBe("");
-        expectValidOptions(where, q.options, q.correct);
-      }
-    }
-  });
-
-  it("have result insights whose backup streams exist", () => {
-    const slugs = new Set(tests.map((t) => t.slug));
-    for (const test of tests) {
-      const insight = testInsights[test.slug];
-      expect(insight, `${test.slug}: missing insight`).toBeDefined();
-      for (const backup of insight.backupSlugs) {
-        expect(slugs.has(backup), `${test.slug}: unknown backup "${backup}"`).toBe(true);
-      }
-    }
-  });
-});
-
 describe("practice sets", () => {
   it("have unique category/slug pairs", () => {
     expect(duplicates(practiceSets.map((s) => `${s.category}/${s.slug}`))).toEqual([]);
+  });
+
+  it("belong to a listed category", () => {
+    const categories = new Set(practiceCategories.map((c) => c.slug));
+    for (const set of practiceSets) {
+      expect(categories.has(set.category as never), `${set.slug}: unknown category "${set.category}"`).toBe(true);
+    }
+  });
+
+  it("report the right question count", () => {
+    for (const set of practiceSets.filter((s) => s.category === "ai-skills")) {
+      expect(set.questionCount, `${set.slug}: questionCount`).toBe(set.questions.length);
+    }
   });
 
   it("have well-formed questions", () => {
@@ -69,25 +49,13 @@ describe("practice sets", () => {
   });
 });
 
-describe("government practice sets", () => {
-  it("have unique category and set slugs", () => {
-    expect(duplicates(govPracticeCategories.map((c) => c.slug))).toEqual([]);
-    for (const category of govPracticeCategories) {
-      expect(duplicates(category.sets.map((s) => s.slug)), `${category.slug}: duplicate set slugs`).toEqual([]);
-    }
-  });
-
-  it("live sets have well-formed questions", () => {
-    for (const category of govPracticeCategories) {
-      for (const set of category.sets.filter((s) => s.isLive)) {
-        const where = `${category.slug}/${set.slug}`;
-        const questions = set.questions ?? [];
-        expect(questions.length, `${where}: live set has no questions`).toBeGreaterThan(0);
-        expect(duplicates(questions.map((q) => q.id)), `${where}: duplicate ids`).toEqual([]);
-        for (const q of questions) {
-          expectValidOptions(`${where}/${q.id}`, q.options, q.correct);
-        }
-      }
+describe("AI interview questions", () => {
+  it("have unique topic slugs and questions, each with an answer", () => {
+    expect(duplicates(aiInterviewTopics.map((t) => t.slug))).toEqual([]);
+    const questions = aiInterviewTopics.flatMap((t) => t.questions);
+    expect(duplicates(questions.map((q) => q.question))).toEqual([]);
+    for (const q of questions) {
+      expect(q.answer.length, `${q.question}: no answer`).toBeGreaterThan(0);
     }
   });
 });
@@ -107,8 +75,7 @@ describe("content pages", () => {
     }
   });
 
-  it("skills and resource pages have unique slugs", () => {
+  it("skills pages have unique slugs", () => {
     expect(duplicates(skillsPages.map((p) => p.slug))).toEqual([]);
-    expect(duplicates(resourcePages.map((p) => p.slug))).toEqual([]);
   });
 });

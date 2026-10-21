@@ -9,12 +9,12 @@ export default function Navbar() {
 
   const navLinks = [
     { href: "/", label: "Home" },
-    { href: "/tests", label: "Career Tests" },
-    { href: "/education", label: "Education" },
-    { href: "/global-careers", label: "Career" },
+    { href: "/practice-tests", label: "Practice Tests" },
+    { href: "/skills", label: "AI Skills" },
+    { href: "/ai-interview-questions", label: "AI Interview Q&A" },
     { href: "/study-abroad", label: "Study Abroad" },
+    { href: "/global-careers", label: "Careers" },
     { href: "/blog", label: "Blog" },
-    { href: "/contact", label: "Contact" },
   ];
 
   return (
@@ -34,7 +34,7 @@ export default function Navbar() {
               Nisha Global
             </span>
             <span className="block text-xs text-slate-500">
-              Career • Exams • Study Abroad
+              English Tests • AI Skills • Study Abroad
             </span>
           </div>
         </Link>

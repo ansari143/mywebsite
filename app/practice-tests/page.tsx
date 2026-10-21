@@ -1,15 +1,11 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import {
-  practiceCategories,
-  practiceSets,
-  govPracticeCategories,
-} from "@/data/practiceTests";
+import { practiceCategories, practiceSets } from "@/data/practiceTests";
 
 export const metadata: Metadata = {
-  title: "Free Practice Tests: JEE, NEET, SSC, CTET, Railway, IELTS",
+  title: "Free Practice Tests: IELTS, TOEFL, AI Skills & Aviation",
   description:
-    "Free practice tests with answers and explanations for JEE, COMEDK, KCET, WBJEE, NEET, SSC, CTET, Railway, IELTS, TOEFL and aviation careers.",
+    "Free practice tests with answers and explanations for IELTS, TOEFL iBT, AI skills (prompting, LLMs, RAG, agents) and aviation careers.",
   alternates: {
     canonical: "https://www.nishaglobaleducation.com/practice-tests",
   },
@@ -25,10 +21,7 @@ const methodology = [
 const comparisonRows = [
   ["IELTS", "Reading, Listening, Writing, Speaking", "2.5-3 hours", "Study abroad applicants"],
   ["TOEFL iBT", "Reading, Listening, Speaking, Writing", "About 2 hours", "University English proficiency"],
-  ["Engineering Entrance", "Physics, Chemistry, Math MCQs", "3 hours", "Engineering aspirants"],
-  ["CTET", "Child Development and Teaching MCQs", "2.5 hours", "Teaching certification candidates"],
-  ["SSC Exams", "GK, Reasoning, Quant, English MCQs", "1-2 hours", "Government job aspirants"],
-  ["Medical NEET", "Physics, Chemistry, Biology MCQs", "3 hours", "Medical aspirants"],
+  ["AI Skills", "ML, prompting, LLMs, RAG, agents and Python MCQs", "15-20 min per set", "AI learners and job seekers"],
   ["Aviation Careers", "Role-wise MCQs and interview scenarios", "15-20 min", "Cabin crew and airport roles"],
 ];
 
@@ -36,46 +29,17 @@ const faqs = [
   ["Are these official practice tests?", "No. These are original practice questions designed for preparation and guidance. Always check official exam websites for final syllabus and exam rules."],
   ["Are the tests free?", "Yes. These practice tests are designed as free learning resources for students and career learners."],
   ["Do I get instant score?", "Yes. Practice tests are designed to provide instant scoring and useful feedback where available."],
-  ["Which test should I start with?", "Choose the category that matches your target exam. For engineering, start with JEE or state-level tests. For abroad, start with IELTS or TOEFL."],
+  ["Which test should I start with?", "Choose the category that matches your goal. For study or work abroad, start with IELTS or TOEFL. For AI jobs, start with the AI Skills fundamentals set."],
 ];
 
 export default function PracticeTestsHubPage() {
-  const govSlugs = ["ctet", "ssc", "railway"];
-
-  const generalCategories = practiceCategories.filter(
-    (category) => !govSlugs.includes(category.slug)
-  );
-
-  const govCategories = practiceCategories.filter((category) =>
-    govSlugs.includes(category.slug)
-  );
-
-  const renderCard = (
-    category: (typeof practiceCategories)[number],
-    tone: "standard" | "government" = "standard"
-  ) => {
-    const govCategory = govPracticeCategories.find(
-      (item) => item.slug === category.slug
-    );
-
-    const count = govCategory
-      ? govCategory.sets.filter((set) => set.isLive).length
-      : practiceSets.filter((item) => item.category === category.slug).length;
-
-    const cardClass =
-      tone === "government"
-        ? "site-card border-amber-200 bg-amber-50"
-        : "site-card";
-
-    const primaryBadgeClass =
-      tone === "government"
-        ? "rounded-full border border-amber-200 bg-amber-100 px-3 py-1 text-amber-800"
-        : "rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-blue-800";
+  const renderCard = (category: (typeof practiceCategories)[number]) => {
+    const count = practiceSets.filter((item) => item.category === category.slug).length;
 
     return (
       <div
         key={category.slug}
-        className={cardClass}
+        className="site-card"
       >
         <h3 className="text-xl font-bold text-slate-900">{category.title}</h3>
 
@@ -84,7 +48,7 @@ export default function PracticeTestsHubPage() {
         </p>
 
         <div className="mt-4 flex flex-wrap gap-2 text-sm">
-          <span className={primaryBadgeClass}>
+          <span className="rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-blue-800">
             {count} practice set{count > 1 ? "s" : ""}
           </span>
 
@@ -128,8 +92,8 @@ export default function PracticeTestsHubPage() {
               Who These Practice Tests Are For
             </h2>
             <p className="mt-2 text-sm leading-7 text-slate-600">
-              Students preparing for competitive exams, test-takers seeking realistic practice,
-              and learners who want detailed feedback on their performance.
+              Students preparing for IELTS or TOEFL, learners building AI skills, and job seekers
+              who want realistic practice with detailed feedback.
             </p>
           </div>
 
@@ -162,7 +126,7 @@ export default function PracticeTestsHubPage() {
         <div>
           <p className="text-sm font-semibold uppercase tracking-wide text-emerald-700">New every day</p>
           <h2 className="mt-1 text-xl font-bold text-slate-900">Daily Practice: 10 questions, instant answers</h2>
-          <p className="mt-1 text-sm leading-6 text-slate-700">SSC, Railway, CTET, NEET and engineering entrance. Build a daily streak.</p>
+          <p className="mt-1 text-sm leading-6 text-slate-700">IELTS, TOEFL, AI skills and aviation. Build a daily streak.</p>
         </div>
         <Link href="/practice-tests/daily" className="site-btn-primary shrink-0 px-6 py-3">
           Start today&apos;s practice
@@ -199,31 +163,11 @@ export default function PracticeTestsHubPage() {
         </h2>
 
         <p className="mt-2 text-slate-600">
-          Choose from comprehensive practice test collections covering major competitive
-          exams. Each category includes question sets with different difficulty levels.
+          Choose a category below. Each one includes question sets at different difficulty levels.
         </p>
 
         <div className="mt-6 grid gap-5 md:grid-cols-2">
-          {generalCategories.map((category) => renderCard(category, "standard"))}
-        </div>
-      </section>
-
-      <section className="site-section-accent-amber p-6 sm:p-8">
-        <span className="inline-flex rounded-full border border-amber-300 bg-amber-100 px-3 py-1 text-sm font-semibold text-amber-900">
-          Government Jobs
-        </span>
-
-        <h2 className="mt-4 text-2xl font-bold text-slate-900">
-          Government Jobs Practice Tests
-        </h2>
-
-        <p className="mt-2 text-slate-700">
-          Bilingual practice sets for CTET, SSC, and Railway recruitment exams with
-          full-length mocks, instant scoring, and Hindi-English support.
-        </p>
-
-        <div className="mt-6 grid gap-5 md:grid-cols-3">
-          {govCategories.map((category) => renderCard(category, "government"))}
+          {practiceCategories.map((category) => renderCard(category))}
         </div>
       </section>
 

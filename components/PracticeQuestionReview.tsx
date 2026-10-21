@@ -1,36 +1,20 @@
-import type { GovPracticeQuestion, PracticeQuestion } from "@/data/practiceTests";
+import type { PracticeQuestion } from "@/data/practiceTests";
 
 type ReviewQuestion = {
   id: string;
   text: string;
-  hi?: string;
-  options: { id: string; text: string; hi?: string }[];
+  options: { id: string; text: string }[];
   correct: string;
   explanation: string;
-  explanationHi?: string;
 };
 
 export function fromPracticeQuestions(questions: PracticeQuestion[]): ReviewQuestion[] {
   return questions.map((q) => ({
     id: q.id,
     text: q.question,
-    hi: q.hi,
     options: q.options,
     correct: q.correctAnswer,
     explanation: q.explanation,
-    explanationHi: q.explanationHi,
-  }));
-}
-
-export function fromGovQuestions(questions: GovPracticeQuestion[]): ReviewQuestion[] {
-  return questions.map((q) => ({
-    id: q.id,
-    text: q.text,
-    hi: q.hi,
-    options: q.options,
-    correct: q.correct,
-    explanation: q.explanation,
-    explanationHi: q.explanationHi,
   }));
 }
 
@@ -46,7 +30,7 @@ export default function PracticeQuestionReview({
 }) {
   if (questions.length === 0) return null;
 
-  // schema.org Quiz markup; capped so 180-question mocks don't double the page weight.
+  // schema.org Quiz markup; capped so 40-question sets don't double the page weight.
   const quizSchema = {
     "@context": "https://schema.org",
     "@type": "Quiz",
@@ -84,14 +68,12 @@ export default function PracticeQuestionReview({
               <span className="mr-2 text-slate-300">Q{index + 1}.</span>
               {q.text}
             </h3>
-            {q.hi && q.hi !== q.text && <p className="mt-1 text-sm leading-7 text-slate-300">{q.hi}</p>}
 
             <ul className="mt-3 grid gap-2 text-sm leading-6 text-slate-300 sm:grid-cols-2">
               {q.options.map((opt) => (
                 <li key={opt.id}>
                   <span className="mr-1 font-semibold text-white">{opt.id}.</span>
                   {opt.text}
-                  {opt.hi && opt.hi !== opt.text && <span className="block text-xs">{opt.hi}</span>}
                 </li>
               ))}
             </ul>
@@ -103,9 +85,6 @@ export default function PracticeQuestionReview({
                 {q.options.find((opt) => opt.id === q.correct)?.text}
               </p>
               <p className="mt-1 text-slate-300">{q.explanation}</p>
-              {q.explanationHi && q.explanationHi !== q.explanation && (
-                <p className="mt-1 text-slate-300">{q.explanationHi}</p>
-              )}
             </details>
           </li>
         ))}

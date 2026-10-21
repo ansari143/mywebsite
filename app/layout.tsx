@@ -18,20 +18,20 @@ const sourceSans3 = Source_Sans_3({
 export const metadata = {
   metadataBase: new URL("https://www.nishaglobaleducation.com"),
   title: {
-    default: "Nishaglobal Education | Career Tests, Exam Practice & Study Abroad",
+    default: "Nishaglobal Education | IELTS, TOEFL & AI Skills Practice",
     template: "%s",
   },
   description:
-    "Nishaglobal Education offers free career tests for students after 10th and 12th, daily exam practice, study abroad guidance, career resources and future-ready AI skills.",
+    "Nishaglobal Education offers free IELTS and TOEFL practice tests, AI skills quizzes, AI interview questions, a free AI agents course and study abroad guidance.",
   icons: {
     icon: "/icon.png",
     shortcut: "/icon.png",
     apple: "/icon.png",
   },
   openGraph: {
-    title: "Nishaglobal Education | Career Tests, Exam Practice & Study Abroad",
+    title: "Nishaglobal Education | IELTS, TOEFL & AI Skills Practice",
     description:
-      "Nishaglobal Education offers free career tests for students after 10th and 12th, daily exam practice, study abroad guidance, career resources and future-ready AI skills.",
+      "Nishaglobal Education offers free IELTS and TOEFL practice tests, AI skills quizzes, AI interview questions, a free AI agents course and study abroad guidance.",
     url: "https://www.nishaglobaleducation.com",
     siteName: "Nishaglobal Education",
     locale: "en_US",
@@ -47,9 +47,9 @@ export const metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nishaglobal Education | Career Tests, Exam Practice & Study Abroad",
+    title: "Nishaglobal Education | IELTS, TOEFL & AI Skills Practice",
     description:
-      "Nishaglobal Education offers free career tests for students after 10th and 12th, daily exam practice, study abroad guidance, career resources and future-ready AI skills.",
+      "Nishaglobal Education offers free IELTS and TOEFL practice tests, AI skills quizzes, AI interview questions, a free AI agents course and study abroad guidance.",
     images: ["/logo.png"],
   },
   // Search Console token (not the AdSense ID) — set GOOGLE_SITE_VERIFICATION in Vercel.
@@ -76,7 +76,7 @@ const organizationSchema = {
   image: "https://www.nishaglobaleducation.com/logo.png",
   email: "nishaglobaleducation@gmail.com",
   description:
-    "Nishaglobal Education covers career tests, exam practice, education resources, study abroad planning, and future-ready skills learning.",
+    "Nishaglobal Education covers IELTS and TOEFL practice, AI skills, AI interview preparation, study abroad planning, and global careers.",
   areaServed: "Worldwide",
   availableLanguage: ["English"],
   sameAs: ["https://www.youtube.com/@NishaglobalEducation"],
@@ -96,7 +96,7 @@ const websiteSchema = {
   name: "Nishaglobal Education",
   url: "https://www.nishaglobaleducation.com",
   description:
-    "Nishaglobal Education offers free career tests for students after 10th and 12th, daily exam practice, study abroad guidance, career resources and future-ready AI skills.",
+    "Nishaglobal Education offers free IELTS and TOEFL practice tests, AI skills quizzes, AI interview questions, a free AI agents course and study abroad guidance.",
   publisher: {
     "@type": "Organization",
     name: "Nishaglobal Education",

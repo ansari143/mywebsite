@@ -102,8 +102,8 @@ export default async function BlogIndexPage({ searchParams }: BlogIndexPageProps
             <Link href="/skills" className="site-btn-primary">
               Explore AI Skills
             </Link>
-            <Link href="/tests" className="site-btn-secondary">
-              Start Free Career Test
+            <Link href="/practice-tests" className="site-btn-secondary">
+              Browse Practice Tests
             </Link>
           </div>
         </div>
@@ -116,7 +116,7 @@ export default async function BlogIndexPage({ searchParams }: BlogIndexPageProps
           </p>
           <h2 className="mt-3 text-2xl font-bold text-slate-900">Practise What You Read</h2>
           <p className="mt-3 text-sm leading-7 text-slate-700">
-            Ten new questions every day for SSC, Railway, CTET, NEET, and engineering entrance, with answers and explanations.
+            Ten new questions every day for IELTS, TOEFL, AI skills and aviation careers, with answers and explanations.
           </p>
           <Link href="/practice-tests/daily" className="site-btn-primary mt-5">
             Start Daily Practice

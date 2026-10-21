@@ -60,13 +60,13 @@ export type BlogPost = {
 };
 
 const curatedIndexableBlogSlugs = new Set([
-  "how-indian-students-can-study-in-usa-after-12th",
+  "how-to-study-in-usa-after-high-school",
   "f1-visa-interview-questions-with-answers",
   "top-10-highest-paying-careers-in-usa-2026",
   "how-to-become-software-engineer-in-usa",
   "best-ai-skills-to-learn-in-2026",
   "best-affordable-universities-in-usa-for-international-students",
-  "top-scholarships-in-usa-for-indian-students-2026",
+  "top-scholarships-in-usa-for-international-students-2026",
   "community-college-vs-university-in-usa",
   "living-cost-in-usa-for-students",
   "best-careers-that-will-survive-ai",
@@ -131,7 +131,7 @@ const highPayingCareersContent: BlogContentTemplate = {
     "The examples here are aligned with USA careers, study in USA pathways, international students, AI careers, scholarships, and career roadmap planning keywords without keyword stuffing.",
   ],
   whoThisGuideIsFor: [
-    "Indian students planning undergraduate or graduate education in the USA.",
+    "International students planning undergraduate or graduate education in the USA.",
     "Parents comparing career outcomes before finalizing expensive education decisions.",
     "International students targeting high paying jobs in technology, healthcare, finance, or engineering.",
     "Learners who want a step-by-step career roadmap instead of generic motivation posts.",
@@ -219,7 +219,7 @@ const highPayingCareersContent: BlogContentTemplate = {
     "Focus on skills that survive AI: problem framing, domain understanding, communication, and systems thinking.",
     "Use internships to test career fit early, not just to collect certificates.",
     "Track role demand in two regions to avoid geographic dependence.",
-    "Use our career tests and resources to align path selection with your strengths.",
+    "Use our practice tests and resources to check your readiness for the path you choose.",
   ],
   faqs: [
     {
@@ -235,7 +235,7 @@ const highPayingCareersContent: BlogContentTemplate = {
     {
       question: "How early should I start career planning?",
       answer:
-        "Start in Class 11 or first year of college. Early planning gives more time for portfolio depth, test strategy, and scholarship applications.",
+        "Start in Grade 11 or first year of college. Early planning gives more time for portfolio depth, test strategy, and scholarship applications.",
     },
     {
       question: "Is a masters degree required for high salary outcomes?",
@@ -247,12 +247,12 @@ const highPayingCareersContent: BlogContentTemplate = {
 
 const studyInUSAfter12Content: BlogContentTemplate = {
   introduction: [
-    "For many Indian students, studying in the USA after 12th feels exciting but confusing. Questions about tests, budget, visa, and university selection can delay decisions and increase cost.",
-    "This guide gives a structured plan from Class 11 planning to landing in the USA for your first semester. It is designed for students and parents who want clarity, not generic advice.",
+    "For many international students, studying in the USA after high school feels exciting but confusing. Questions about tests, budget, visa, and university selection can delay decisions and increase cost.",
+    "This guide gives a structured plan from Grade 11 planning to landing in the USA for your first semester. It is designed for students and parents who want clarity, not generic advice.",
     "You will learn what to do month by month, what mistakes to avoid, and how to connect scholarships, profile building, and visa readiness into one workflow.",
   ],
   whoThisGuideIsFor: [
-    "Indian students in Class 11 or 12 targeting undergraduate study in USA.",
+    "Students in Grade 11 or 12 targeting undergraduate study in USA.",
     "Parents planning budget and scholarship strategy for international education.",
     "Students comparing community college, public university, and private university pathways.",
   ],
@@ -286,13 +286,13 @@ const studyInUSAfter12Content: BlogContentTemplate = {
   ],
   stepByStepGuidance: [
     { title: "Step 1: Define your goal", detail: "Choose major direction, preferred states, and yearly budget range with your family." },
-    { title: "Step 2: Build your profile", detail: "Improve academics, projects, extracurriculars, and communication outcomes from Class 11 onward." },
+    { title: "Step 2: Build your profile", detail: "Improve academics, projects, extracurriculars, and communication outcomes from Grade 11 onward." },
     { title: "Step 3: Prepare tests", detail: "Plan SAT or ACT if required, and complete IELTS or TOEFL preparation early." },
     { title: "Step 4: Build your application set", detail: "Create shortlist buckets: reach, match, and safe universities." },
     { title: "Step 5: Prepare visa strategy", detail: "Organize financial proof and practice F1 interview responses with clarity and confidence." },
   ],
   comparisonTable: {
-    title: "Pathway comparison after 12th",
+    title: "Pathway comparison after high school",
     headers: ["Pathway", "Cost", "Entry Flexibility", "Best For"],
     rows: [
       ["Public University", "Medium", "Moderate", "Students seeking balance of quality and cost"],
@@ -316,19 +316,19 @@ const studyInUSAfter12Content: BlogContentTemplate = {
   ],
   faqs: [
     {
-      question: "Can I study in USA after 12th without SAT?",
+      question: "Can I study in USA after high school without SAT?",
       answer:
         "Many universities are test-optional, but strong standardized scores can still strengthen your profile, especially for scholarships.",
     },
     {
-      question: "How much does studying in USA after 12th cost?",
+      question: "How much does studying in USA after high school cost?",
       answer:
         "Costs vary widely by university and location, often between $25,000 and $65,000 per year including living expenses.",
     },
     {
       question: "When should I start my application planning?",
       answer:
-        "Ideally start in Class 11. This gives time for profile building, test prep, and stronger essays.",
+        "Ideally start in Grade 11. This gives time for profile building, test prep, and stronger essays.",
     },
     {
       question: "Is community college a weak option?",
@@ -500,7 +500,7 @@ const softwareEngineerUSAContent: BlogContentTemplate = {
     "Project quality beats project quantity.",
     "Keep a weekly interview and coding schedule.",
     "Write clean documentation to prove ownership.",
-    "Use career test and blog resources to align path decisions.",
+    "Use practice tests and blog resources to align path decisions.",
   ],
   faqs: [
     {
@@ -622,7 +622,7 @@ const affordableUniversitiesUSAContent: BlogContentTemplate = {
   introduction: [
     "Students often search for affordable universities in USA and get trapped in ranking lists that ignore total cost, scholarship reality, and city expenses. That leads to poor shortlists and expensive mistakes.",
     "A good affordable-university decision is not just about low tuition. It should combine manageable yearly cost, program strength, internship access, and a realistic fit for international students.",
-    "This guide helps Indian students and other international students compare affordable USA options with a decision process they can actually use. Instead of pushing a generic top-10 list, it explains how to evaluate value properly.",
+    "This guide helps international students compare affordable USA options with a decision process they can actually use. Instead of pushing a generic top-10 list, it explains how to evaluate value properly.",
   ],
   whoThisGuideIsFor: [
     "Students targeting study in USA with a strict family budget.",
@@ -702,10 +702,10 @@ const scholarshipsUSAContent: BlogContentTemplate = {
   introduction: [
     "Many students search for scholarships in USA and end up reading vague pages that simply repeat names of awards without explaining who actually has a strong chance, when to prepare, or what makes an application competitive.",
     "Scholarship planning works best when families treat it as a profile-building process, not a lucky bonus. Students who start early, show clear academic direction, and present credible impact stories usually do better.",
-    "This guide is written for Indian students and parents who want a realistic scholarship strategy for 2026, including how to think about merit aid, institutional scholarships, and what strong applications usually look like.",
+    "This guide is written for international students and parents who want a realistic scholarship strategy for 2026, including how to think about merit aid, institutional scholarships, and what strong applications usually look like.",
   ],
   whoThisGuideIsFor: [
-    "Indian students applying to undergraduate or postgraduate study in USA.",
+    "International students applying to undergraduate or postgraduate study in USA.",
     "Parents trying to reduce total education cost without depending on risky assumptions.",
     "Applicants willing to prepare essays, activity evidence, and documents early.",
     "Students who want scholarship strategy linked to university selection, not handled separately at the last minute.",
@@ -770,7 +770,7 @@ const scholarshipsUSAContent: BlogContentTemplate = {
     "Track every requirement in one spreadsheet from day one.",
   ],
   faqs: [
-    { question: "Can Indian students get scholarships in USA even without perfect marks?", answer: "Yes. Strong essays, leadership, project depth, and a well-matched university list can still create meaningful scholarship opportunities even without perfect marks." },
+    { question: "Can international students get scholarships in USA even without perfect marks?", answer: "Yes. Strong essays, leadership, project depth, and a well-matched university list can still create meaningful scholarship opportunities even without perfect marks." },
     { question: "Are full scholarships common for international students?", answer: "They exist, but they are highly competitive. A realistic plan should also include partial scholarships, aid combinations, and budget-safe universities." },
     { question: "When should students start scholarship planning?", answer: "Ideally 9 to 12 months before the first application deadlines, especially if essays, tests, and recommendation letters are involved." },
     { question: "Do scholarships only matter for undergraduate students?", answer: "No. Graduate students often have additional options such as departmental funding, assistantships, and research-related support." },
@@ -1011,11 +1011,11 @@ const careersSurviveAIContent: BlogContentTemplate = {
 
 export const blogPosts: BlogPost[] = [
   {
-    title: "How Indian Students Can Study in USA After 12th",
-    slug: "how-indian-students-can-study-in-usa-after-12th",
+    title: "How to Study in the USA After High School",
+    slug: "how-to-study-in-usa-after-high-school",
     category: "Study in USA",
     description:
-      "A complete roadmap for Indian students to study in USA after Class 12 with admission strategy, budget planning, scholarships, visa steps, and timelines.",
+      "A complete roadmap for international students to study in the USA after high school with admission strategy, budget planning, scholarships, visa steps, and timelines.",
     keywords: ["study in USA", "international students", "USA universities", "student guidance", "career roadmap"],
     readingTime: "12 min read",
     date: "2026-05-12",
@@ -1044,12 +1044,12 @@ export const blogPosts: BlogPost[] = [
     content: affordableUniversitiesUSAContent,
   },
   {
-    title: "Top Scholarships in USA for Indian Students 2026",
-    slug: "top-scholarships-in-usa-for-indian-students-2026",
+    title: "Top Scholarships in the USA for International Students 2026",
+    slug: "top-scholarships-in-usa-for-international-students-2026",
     category: "Scholarships",
     description:
-      "A practical scholarship guide for Indian students targeting USA education in 2026 with timelines, profile tips, and application strategy.",
-    keywords: ["scholarships", "study in USA", "Indian students", "student guidance"],
+      "A practical scholarship guide for international students targeting USA education in 2026 with timelines, profile tips, and application strategy.",
+    keywords: ["scholarships", "study in USA", "international students", "student guidance"],
     readingTime: "9 min read",
     date: "2026-05-09",
     featured: true,
@@ -1074,7 +1074,7 @@ export const blogPosts: BlogPost[] = [
     updatedAt: "2026-05-20",
     coverImage: "/logo.png",
     content: f1VisaInterviewContent,
-    relatedSlugs: ["how-indian-students-can-study-in-usa-after-12th", "community-college-vs-university-in-usa"],
+    relatedSlugs: ["how-to-study-in-usa-after-high-school", "community-college-vs-university-in-usa"],
   },
   {
     title: "Community College vs University in USA",
@@ -1688,11 +1688,11 @@ export const blogPosts: BlogPost[] = [
     }),
   },
   {
-    title: "Career Roadmap After 12th for Confused Students",
-    slug: "career-roadmap-after-12th-for-confused-students",
+    title: "Career Roadmap After High School for Confused Students",
+    slug: "career-roadmap-after-high-school-for-confused-students",
     category: "Career Guidance",
     description:
-      "A clear roadmap to choose career direction after 12th with stream fit, course options, and decision framework.",
+      "A clear roadmap to choose career direction after high school with interest fit, course options, and decision framework.",
     keywords: ["career guidance", "student guidance", "career roadmap", "high paying jobs"],
     readingTime: "8 min read",
     date: "2026-04-17",
@@ -1702,7 +1702,7 @@ export const blogPosts: BlogPost[] = [
     updatedAt: "2026-05-16",
     coverImage: "/logo.png",
     content: buildTemplate({
-      topic: "building a career roadmap after Class 12",
+      topic: "building a career roadmap after high school",
       audience: ["Students confused between multiple options", "Parents supporting career decisions"],
       avoid: ["Students choosing by peer pressure only"],
       overview: ["Career clarity comes from structured decision filters and self-assessment.", "Use aptitude, market demand, and budget together."],
@@ -1712,9 +1712,9 @@ export const blogPosts: BlogPost[] = [
         { title: "Create action plan", detail: "Set 12-month milestones for exams, skills, and applications." },
       ],
       mistakes: ["No self-assessment", "Ignoring budget reality", "No backup plan"],
-      tips: ["Take career tests", "Discuss with mentors", "Review plan quarterly"],
+      tips: ["Take self-assessments", "Discuss with mentors", "Review plan quarterly"],
       faqs: [
-        { question: "How do I choose career after 12th?", answer: "Use a mix of interest, aptitude, market demand, and financial planning for better decisions." },
+        { question: "How do I choose career after high school?", answer: "Use a mix of interest, aptitude, market demand, and financial planning for better decisions." },
         { question: "Should I choose passion or salary?", answer: "Choose a balanced path where your strengths and market demand overlap." },
       ],
     }),

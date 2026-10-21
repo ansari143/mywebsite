@@ -1,14 +1,9 @@
-import {
-  govPracticeCategories,
-  practiceSets,
-  getEngineeringPracticeGroups,
-} from "@/data/practiceTests";
+import { practiceSets } from "@/data/practiceTests";
 
 export type DailyQuestion = {
   id: string;
   text: string;
-  hi?: string;
-  options: { id: string; text: string; hi?: string }[];
+  options: { id: string; text: string }[];
   correct: string;
   explanation: string;
   source: { title: string; href: string };
@@ -17,11 +12,10 @@ export type DailyQuestion = {
 export const DAILY_QUESTION_COUNT = 10;
 
 export const DAILY_EXAMS = [
-  { slug: "ssc", label: "SSC", name: "SSC (CGL, CHSL, MTS)", govCategory: "ssc" },
-  { slug: "railway", label: "Railway", name: "Railway (RRB NTPC, Group D)", govCategory: "railway" },
-  { slug: "ctet", label: "CTET", name: "CTET (Paper I and II)", govCategory: "ctet" },
-  { slug: "neet", label: "NEET", name: "NEET UG", govCategory: "medical" },
-  { slug: "engineering", label: "Engineering", name: "Engineering entrance (JEE, COMEDK, KCET)", govCategory: null },
+  { slug: "ielts", label: "IELTS", name: "IELTS (Academic and General Training)", category: "ielts" },
+  { slug: "toefl", label: "TOEFL", name: "TOEFL iBT", category: "toefl" },
+  { slug: "ai-skills", label: "AI Skills", name: "AI skills (ML, prompting, LLMs, RAG, agents)", category: "ai-skills" },
+  { slug: "aviation", label: "Aviation", name: "Aviation careers (cabin crew and airport roles)", category: "aviation" },
 ] as const;
 
 export type DailyExam = (typeof DAILY_EXAMS)[number];
@@ -32,31 +26,12 @@ export function getDailyExam(slug: string): DailyExam | undefined {
 
 // Every question that could appear in an exam's daily set, with a link back to its full set.
 export function getDailyPool(exam: DailyExam): DailyQuestion[] {
-  if (exam.govCategory) {
-    const category = govPracticeCategories.find((c) => c.slug === exam.govCategory);
-    return (category?.sets ?? [])
-      .filter((set) => set.isLive)
-      .flatMap((set) =>
-        (set.questions ?? []).map((q) => ({
-          id: q.id,
-          text: q.text,
-          hi: q.hi,
-          options: q.options,
-          correct: q.correct,
-          explanation: q.explanation,
-          source: { title: set.title, href: `/practice-tests/${category!.slug}/${set.slug}` },
-        })),
-      );
-  }
-
-  const engineeringExams = new Set(getEngineeringPracticeGroups().map((group) => group.examName));
   return practiceSets
-    .filter((set) => set.category === "engineering-entrance" && engineeringExams.has(set.examType))
+    .filter((set) => set.category === exam.category && set.isLive !== false)
     .flatMap((set) =>
       set.questions.map((q) => ({
         id: q.id,
         text: q.question,
-        hi: q.hi,
         options: q.options,
         correct: q.correctAnswer,
         explanation: q.explanation,
@@ -65,9 +40,9 @@ export function getDailyPool(exam: DailyExam): DailyQuestion[] {
     );
 }
 
-// Students are mostly in India, so the "day" rolls over at midnight IST.
-export function todayInIndia(now = new Date()): string {
-  return now.toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+// Visitors are spread across time zones, so the "day" rolls over at midnight UTC.
+export function todayUtc(now = new Date()): string {
+  return now.toISOString().slice(0, 10);
 }
 
 function seededRandom(seedText: string): () => number {

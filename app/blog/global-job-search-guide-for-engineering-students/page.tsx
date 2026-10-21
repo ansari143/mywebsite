@@ -27,7 +27,7 @@ export const generateViewport = () => ({
 const faqs = [
   {
     q: "Can fresh engineering graduates get jobs abroad directly?",
-    a: "Sometimes yes, but it is usually harder than domestic hiring. Many students first build experience in India, pursue higher studies, or enter global work through remote roles, internships, or shortage-skill markets.",
+    a: "Sometimes yes, but it is usually harder than domestic hiring. Many students first build experience in their home country, pursue higher studies, or enter global work through remote roles, internships, or shortage-skill markets.",
   },
   {
     q: "Which countries are most practical for engineering-related global careers?",
@@ -119,7 +119,7 @@ export default function GlobalJobSearchGuidePage() {
           Global Job Search Guide for Engineering Students
         </h1>
         <p className="mt-4 text-base leading-7 text-white sm:text-lg">
-          Many engineering students say they want a global career, but their plan is often too vague. Global job search works better when students choose a route: direct international hiring, remote work, higher studies leading to work rights, or experience-first in India followed by relocation. This guide explains how to choose a realistic path and avoid expensive mistakes.
+          Many engineering students say they want a global career, but their plan is often too vague. Global job search works better when students choose a route: direct international hiring, remote work, higher studies leading to work rights, or experience-first at home followed by relocation. This guide explains how to choose a realistic path and avoid expensive mistakes.
         </p>
       </section>
 
@@ -127,7 +127,7 @@ export default function GlobalJobSearchGuidePage() {
         <div className="rounded-3xl border border-emerald-200 bg-[#15233d] p-6">
           <h2 className="text-xl font-bold text-emerald-950">Who should use this guide</h2>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-7 text-emerald-900">
-            <li>Engineering students comparing India vs global job routes.</li>
+            <li>Engineering students comparing home-country and international job routes.</li>
             <li>Graduates planning remote jobs, relocation, or higher-study-to-work pathways.</li>
             <li>Families evaluating return on investment and country fit.</li>
             <li>Students who want honest planning instead of migration hype.</li>
@@ -148,10 +148,10 @@ export default function GlobalJobSearchGuidePage() {
         <h2 className="text-2xl font-bold text-white">Choose the right global route first</h2>
         <div className="mt-4 space-y-4 text-sm leading-7 text-white sm:text-base">
           <p>
-            Students usually talk about global jobs as if there is only one path. In reality, there are four main routes. Route one is direct hiring from India. This works best for strong software, product, research, or highly specialized profiles, but it is competitive. Route two is remote work for global companies, which can be a practical way to build international exposure without immediate relocation.
+            Students usually talk about global jobs as if there is only one path. In reality, there are four main routes. Route one is direct hiring from your home country. This works best for strong software, product, research, or highly specialized profiles, but it is competitive. Route two is remote work for global companies, which can be a practical way to build international exposure without immediate relocation.
           </p>
           <p>
-            Route three is higher study followed by internships and local job search in the destination country. Route four is experience-first: students work in India for one to three years, then move when their profile is stronger. The correct route depends on branch, financial comfort, English readiness, immigration rules, and job-market timing.
+            Route three is higher study followed by internships and local job search in the destination country. Route four is experience-first: students work in their home country for one to three years, then move when their profile is stronger. The correct route depends on branch, financial comfort, English readiness, immigration rules, and job-market timing.
           </p>
         </div>
       </section>
@@ -250,7 +250,7 @@ export default function GlobalJobSearchGuidePage() {
           <div className="rounded-2xl bg-[#15233d] p-5">
             <h3 className="font-bold text-white">Step 5: Start applications with a fallback plan</h3>
             <p className="mt-2 text-sm leading-7 text-white">
-              Apply in batches, track response quality, and keep an India-based or remote backup route active.
+              Apply in batches, track response quality, and keep a home-country or remote backup route active.
             </p>
           </div>
           <div className="rounded-2xl bg-[#15233d] p-5">
@@ -307,11 +307,11 @@ export default function GlobalJobSearchGuidePage() {
           If you want a global engineering career, do not begin with a country fantasy. Begin with a role, a skills gap review, a budget check, and a route that you can actually sustain.
         </p>
         <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-          <Link href="/blog/how-to-prepare-for-campus-placement-during-engineering" className="rounded-xl bg-sky-600 px-5 py-3 text-center text-sm font-semibold text-white hover:bg-sky-700">
-            Read Campus Placement Guide
+          <Link href="/practice-tests/ielts" className="rounded-xl bg-sky-600 px-5 py-3 text-center text-sm font-semibold text-white hover:bg-sky-700">
+            Practise for IELTS
           </Link>
-          <Link href="/blog/off-campus-placement-guide-for-engineering-students" className="rounded-xl border border-sky-200 bg-[#15233d] px-5 py-3 text-center text-sm font-semibold text-sky-700 hover:bg-sky-100">
-            Read Off-Campus Guide
+          <Link href="/practice-tests/ai-skills" className="rounded-xl border border-sky-200 bg-[#15233d] px-5 py-3 text-center text-sm font-semibold text-sky-700 hover:bg-sky-100">
+            Test Your AI Skills
           </Link>
         </div>
       </section>

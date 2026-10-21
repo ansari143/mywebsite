@@ -1,14 +1,7 @@
 import type { MetadataRoute } from "next";
-import { resourcePages } from "@/data/resourcePages";
 import { countryResourcesWithTopics, isCountryUsingDefaultTopics } from "@/data/countryResources";
-import {
-  practiceCategories,
-  govPracticeCategories,
-  practiceSets,
-  getEngineeringPracticeGroups,
-} from "@/data/practiceTests";
+import { practiceCategories, practiceSets } from "@/data/practiceTests";
 import { getIndexableBlogPosts } from "@/data/blogs";
-import { tests } from "@/data/tests";
 import { skillsPages } from "@/data/skillsPages";
 import { DAILY_EXAMS } from "@/lib/dailyPractice";
 import { COURSE, allCourseVideos } from "@/data/aiAgentsCourse";
@@ -25,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/resources",
     "/skills",
     "/skills/ai-roadmap",
-    "/tests",
+    "/ai-interview-questions",
     "/global-careers",
     "/study-abroad",
     "/international-students",
@@ -39,21 +32,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   const practiceRoutes = practiceCategories.map((cat) => `/practice-tests/${cat.slug}`);
-  const govSetRoutes = govPracticeCategories.flatMap((cat) =>
-    cat.sets.filter((set) => set.isLive).map((set) => `/practice-tests/${cat.slug}/${set.slug}`)
-  );
-
-  // Engineering set pages only render when their exam has a group; skip legacy sets that 404.
-  const engineeringExams = new Set(getEngineeringPracticeGroups().map((group) => group.examName));
   const practiceSetRoutes = practiceSets
-    .filter((set) => set.category !== "engineering-entrance" || engineeringExams.has(set.examType))
+    .filter((set) => set.isLive !== false)
     .map((set) => `/practice-tests/${set.category}/${set.slug}`);
 
   const dailyRoutes = ["/practice-tests/daily", ...DAILY_EXAMS.map((exam) => `/practice-tests/daily/${exam.slug}`)];
 
   const courseRoutes = [`/courses/${COURSE.slug}`, ...allCourseVideos().map(({ video }) => `/courses/${COURSE.slug}/${video.slug}`)];
 
-  const resourceRoutes = resourcePages.map((page) => `/resources/${page.slug}`);
   const countryRoutes = countryResourcesWithTopics.flatMap((country) => {
     const routes = isCountryUsingDefaultTopics(country.slug)
       ? []
@@ -65,13 +51,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   });
 
   const blogRoutes = getIndexableBlogPosts().map((post) => `/blog/${post.slug}`);
-  const testRoutes = tests.map((test) => `/tests/${test.slug}`);
   const skillRoutes = skillsPages.map((skill) => `/skills/${skill.slug}`);
 
   const routePriority = (route: string) => {
     if (route === "") return 1;
 
-    if (["/blog", "/resources", "/study-abroad", "/tests", "/skills", "/education"].includes(route)) {
+    if (["/blog", "/resources", "/study-abroad", "/practice-tests", "/skills", "/ai-interview-questions"].includes(route)) {
       return 0.9;
     }
 
@@ -88,10 +73,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       return depth >= 3 ? 0.6 : 0.7;
     }
 
-    if (route.startsWith("/tests/")) {
-      return 0.8;
-    }
-
     return 0.75;
   };
 
@@ -100,7 +81,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     if (route.startsWith("/blog") || route.startsWith("/resources")) return "weekly";
     if (route.startsWith("/study-") || route.startsWith("/skills")) return "monthly";
     if (route.startsWith("/practice-tests/daily")) return "daily";
-    if (route.startsWith("/practice-tests") || route.startsWith("/tests")) return "monthly";
+    if (route.startsWith("/practice-tests")) return "monthly";
     return "monthly";
   };
 
@@ -117,7 +98,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     return Number.isNaN(parsed.getTime()) ? undefined : parsed;
   };
 
-  return [...staticRoutes, ...resourceRoutes, ...countryRoutes, ...practiceRoutes, ...govSetRoutes, ...practiceSetRoutes, ...dailyRoutes, ...courseRoutes, ...blogRoutes, ...testRoutes, ...skillRoutes].map((route) => ({
+  return [...staticRoutes, ...countryRoutes, ...practiceRoutes, ...practiceSetRoutes, ...dailyRoutes, ...courseRoutes, ...blogRoutes, ...skillRoutes].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: lastModifiedFor(route),
     changeFrequency: routeFrequency(route),

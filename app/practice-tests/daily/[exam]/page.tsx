@@ -8,10 +8,10 @@ import {
   getDailyExam,
   getDailyPool,
   pickDailyQuestions,
-  todayInIndia,
+  todayUtc,
 } from "@/lib/dailyPractice";
 
-// Rebuilt at most hourly, so a new set appears within an hour of midnight IST.
+// Rebuilt at most hourly, so a new set appears within an hour of midnight UTC.
 export const revalidate = 3600;
 
 type Props = {
@@ -39,11 +39,11 @@ export default async function DailyPracticePage({ params }: Props) {
   const exam = getDailyExam((await params).exam);
   if (!exam) notFound();
 
-  const date = todayInIndia();
+  const date = todayUtc();
   const questions = pickDailyQuestions(getDailyPool(exam), exam.slug, date);
   if (questions.length === 0) notFound();
 
-  const displayDate = new Date(`${date}T00:00:00Z`).toLocaleDateString("en-IN", {
+  const displayDate = new Date(`${date}T00:00:00Z`).toLocaleDateString("en-GB", {
     day: "numeric",
     month: "long",
     year: "numeric",
@@ -60,7 +60,7 @@ export default async function DailyPracticePage({ params }: Props) {
           {exam.label} Daily Practice — {displayDate}
         </h1>
         <p className="mt-3 max-w-3xl leading-7 text-slate-600">
-          {DAILY_QUESTION_COUNT} {exam.name} questions, picked fresh every day at midnight (IST). Tap an option to see the
+          {DAILY_QUESTION_COUNT} {exam.name} questions, picked fresh every day at midnight (UTC). Tap an option to see the
           answer and explanation straight away. Finish all {DAILY_QUESTION_COUNT} to keep your streak going.
         </p>
         <div className="mt-4 flex flex-wrap gap-2">

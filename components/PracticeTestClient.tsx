@@ -539,31 +539,24 @@ export default function PracticeTestClient({ set }: Props) {
 
           <section className="rounded-3xl border border-blue-700 bg-[#0b1220] p-6 shadow-sm sm:p-8">
             <h3 className="text-2xl font-bold text-white">
-              Turn practice into career guidance
+              Keep going
             </h3>
 
             <p className="mt-3 max-w-3xl text-base leading-7 text-slate-300">
-              Practice tests help you improve performance, but career guidance helps
-              students choose the right direction. Use both together on Nishaglobal
-              Education.
+              Practice builds skill and confidence. Take another set, or use our guides to
+              plan your next step.
             </p>
 
             <div className="mt-6 flex flex-col gap-3 sm:flex-row">
               <Link
-                href={
-                  set.category === "engineering-entrance"
-                    ? "/tests/engineering"
-                    : "/study-abroad"
-                }
+                href={set.category === "ai-skills" ? "/ai-interview-questions" : "/study-abroad"}
                 className="site-btn-primary px-5 py-3 text-center"
               >
-                {set.category === "engineering-entrance"
-                  ? "Take Engineering Career Test"
-                  : "Explore Study Abroad Pages"}
+                {set.category === "ai-skills" ? "Read AI Interview Questions" : "Explore Study Abroad Guides"}
               </Link>
 
-              <Link href="/tests" className="site-btn-secondary px-5 py-3 text-center">
-                View All Career Tests
+              <Link href={`/practice-tests/${set.category}`} className="site-btn-secondary px-5 py-3 text-center">
+                More Practice Sets
               </Link>
             </div>
           </section>

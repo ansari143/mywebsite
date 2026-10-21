@@ -3,8 +3,8 @@ import Link from "next/link";
 import { DAILY_EXAMS, DAILY_QUESTION_COUNT } from "@/lib/dailyPractice";
 
 export const metadata: Metadata = {
-  title: "Daily Practice: SSC, Railway, CTET, NEET & JEE Questions",
-  description: `${DAILY_QUESTION_COUNT} new practice questions every day for SSC, Railway, CTET, NEET and engineering entrance, with answers, explanations and a daily streak.`,
+  title: "Daily Practice: IELTS, TOEFL, AI Skills & Aviation Questions",
+  description: `${DAILY_QUESTION_COUNT} new practice questions every day for IELTS, TOEFL, AI skills and aviation careers, with answers, explanations and a daily streak.`,
   alternates: { canonical: "https://www.nishaglobaleducation.com/practice-tests/daily" },
 };
 
@@ -15,7 +15,7 @@ export default function DailyPracticeHubPage() {
         <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Daily Practice</h1>
         <p className="mt-3 max-w-3xl leading-7 text-slate-600">
           Ten minutes a day beats one long session a week. Pick your exam and answer {DAILY_QUESTION_COUNT} new questions
-          every day. A new set appears at midnight (IST), and finishing each day builds your streak.
+          every day. A new set appears at midnight (UTC), and finishing each day builds your streak.
         </p>
       </section>
 

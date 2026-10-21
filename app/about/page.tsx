@@ -4,7 +4,7 @@ import { sectionClass } from "@/lib/theme";
 export const metadata = {
   title: "About Us | Nishaglobal Education",
   description:
-    "Learn about Nishaglobal Education, a global career guidance platform helping students with career tests, study abroad planning, educational resources, and future-ready skills.",
+    "Learn about Nishaglobal Education, a global platform helping students and professionals with IELTS and TOEFL practice, AI skills, and study abroad planning.",
   alternates: {
     canonical: "https://www.nishaglobaleducation.com/about",
   },
@@ -22,7 +22,7 @@ export default function AboutPage() {
     name: "About Nishaglobal Education",
     url: "https://www.nishaglobaleducation.com/about",
     description:
-      "Nishaglobal Education is an educational guidance platform for students worldwide, offering career tests, global career guidance, study abroad content, resources, and future-ready skills learning.",
+      "Nishaglobal Education is an educational platform for learners worldwide, offering IELTS and TOEFL practice, AI skills training, global career guidance and study abroad content.",
     mainEntity: {
       "@type": "EducationalOrganization",
       name: "Nishaglobal Education",
@@ -51,8 +51,8 @@ export default function AboutPage() {
 
           <p className="mt-4 text-base leading-8 text-white sm:text-lg">
             Nishaglobal Education is a student-focused guidance platform designed to make career planning easier,
-            clearer, and more practical. We aim to simplify confusing choices by offering accessible career tests,
-            educational resources, study abroad content, and future-ready skills guidance in a format students and families can understand.
+            clearer, and more practical. We offer free English test practice, AI skills training, study abroad content,
+            and global career guidance in a format students and professionals can understand.
           </p>
         </div>
       </section>
@@ -76,11 +76,11 @@ export default function AboutPage() {
         {[
           {
             title: "What we do",
-            desc: "We publish career tests, stream guidance, study abroad pages, educational resources, and skill-based learning content to support planning after school and beyond.",
+            desc: "We publish IELTS and TOEFL practice tests, AI skills quizzes and courses, AI interview preparation, study abroad pages and global career guides.",
           },
           {
             title: "Who this is for",
-            desc: "Students exploring engineering, medical, government jobs, teaching, aviation, nursing, business, AI, and other future-ready paths, along with parents seeking simple guidance.",
+            desc: "Students and professionals preparing for English tests, learning AI skills, planning to study or work abroad, or preparing for aviation and tech careers.",
           },
           {
             title: "Our approach",
@@ -98,10 +98,10 @@ export default function AboutPage() {
         <h2 className="text-2xl font-bold text-white">What you can find on this website</h2>
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           {[
-            "Free career tests and score-based guidance",
+            "Free IELTS, TOEFL and AI skills practice tests",
             "Global career planning and study abroad content",
             "Country guides for the USA, Canada, UK, Australia, and Europe",
-            "Resources covering eligibility, exams, and planning basics",
+            "AI interview questions and a free AI agents video course",
             "Skill-learning content for AI and future-ready careers",
             "Simple educational guidance designed for students and families",
           ].map((point) => (

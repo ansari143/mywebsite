@@ -69,7 +69,7 @@ export const countryGuides: CountryGuide[] = [
       "Preparing visa interview answers without a clear academic and career narrative.",
     ],
     eligibility: [
-      "After 12th for undergraduate programs at colleges and universities.",
+      "After high school for undergraduate programs at colleges and universities.",
       "After graduation for master's, MBA, and other postgraduate programs.",
       "Strong academic transcripts, statement of purpose, and supporting documents are commonly required.",
       "English-language proficiency is usually required unless a waiver applies.",
@@ -145,9 +145,9 @@ export const countryGuides: CountryGuide[] = [
     ],
     faqs: [
       {
-        question: "Can students study in the USA after 12th?",
+        question: "Can students study in the USA after high school?",
         answer:
-          "Yes. Students can apply to undergraduate programs after completing 12th grade, provided they meet academic and English-language requirements.",
+          "Yes. Students can apply to undergraduate programs after completing high school (Grade 12), provided they meet academic and English-language requirements.",
       },
       {
         question: "Is the USA expensive for international students?",
@@ -229,7 +229,7 @@ export const countryGuides: CountryGuide[] = [
       "Expecting part-time work income to fully cover tuition and living expenses.",
     ],
     eligibility: [
-      "After 12th for diploma and bachelor's options.",
+      "After high school for diploma and bachelor's options.",
       "After graduation for postgraduate diplomas, master's, and selected professional programs.",
       "Academic records, passport, financial documents, and statement of purpose are commonly needed.",
       "English-language proficiency is usually required, and some institutions may also accept other tests.",
@@ -301,9 +301,9 @@ export const countryGuides: CountryGuide[] = [
     ],
     faqs: [
       {
-        question: "Is Canada good after 12th for international students?",
+        question: "Is Canada good after high school for international students?",
         answer:
-          "Yes. Canada offers diploma, certificate, and degree options after 12th across many fields with strong student support systems.",
+          "Yes. Canada offers diploma, certificate, and degree options after high school across many fields with strong student support systems.",
       },
       {
         question: "Does Canada offer post-study work opportunities?",
@@ -379,7 +379,7 @@ export const countryGuides: CountryGuide[] = [
       "Treating one-year master's programs as easy instead of planning for high-intensity timelines.",
     ],
     eligibility: [
-      "After 12th for foundation, pathway, and undergraduate entry depending on the institution.",
+      "After high school for foundation, pathway, and undergraduate entry depending on the institution.",
       "After graduation for master's and professional study.",
       "Academic documents, references, and statement of purpose are commonly required.",
       "English proficiency proof is usually necessary.",
@@ -510,7 +510,7 @@ export const countryGuides: CountryGuide[] = [
       "Apply for the student visa and complete any biometrics, health, or supporting documentation steps if required.",
     ],
     eligibility: [
-      "After 12th for undergraduate programs and pathway options.",
+      "After high school for undergraduate programs and pathway options.",
       "After graduation for master's and postgraduate study.",
       "Institutions generally review academic history, English proficiency, and financial evidence.",
       "Some regulated programs may have added requirements.",
@@ -626,7 +626,7 @@ export const countryGuides: CountryGuide[] = [
       "Plan accommodation, finances, insurance, and travel after official approval steps are complete.",
     ],
     eligibility: [
-      "After 12th or graduation depending on country, institution, and program structure.",
+      "After high school or graduation depending on country, institution, and program structure.",
       "Admission documents often include transcripts, passport, SOP, CV, recommendations, and proof of funds.",
       "Some countries may require language proof in English or the local language.",
     ],

@@ -22,6 +22,43 @@ const removedSportsBlogSlugs = [
   "how-defensive-identity-builds-winning-nfl-teams",
 ];
 
+// India-specific sections (career tests, stream guides, CTET/SSC/Railway/NEET/engineering
+// practice) were removed in October 2026 to focus on global exams and AI skills.
+const removedResourceSlugs = [
+  "after-10th",
+  "science-vs-commerce-vs-arts",
+  "aviation-careers",
+  "best-stream-after-10th",
+  "diploma-after-10th",
+  "iti-after-10th",
+  "scholarships-for-students-in-india",
+  "entrance-exams-after-12th",
+  "career-options-after-12th-science",
+  "career-options-after-12th-commerce",
+  "career-options-after-12th-arts",
+  "career-planning-tips-for-students",
+  "engineering-careers",
+  "medical-careers",
+  "government-jobs-guide",
+  "teacher-careers",
+  "nursing-careers",
+  "bcom-careers",
+];
+
+const removedIndiaBlogSlugs = [
+  "list-of-engineering-entrance-exams-india",
+  "engineering-entrance-questions-with-answers",
+  "beginner-engineering-practice-math-physics-chemistry",
+  "how-to-prepare-for-campus-placement-during-engineering",
+  "off-campus-placement-guide-for-engineering-students",
+];
+
+const renamedBlogSlugs = {
+  "how-indian-students-can-study-in-usa-after-12th": "how-to-study-in-usa-after-high-school",
+  "top-scholarships-in-usa-for-indian-students-2026": "top-scholarships-in-usa-for-international-students-2026",
+  "career-roadmap-after-12th-for-confused-students": "career-roadmap-after-high-school-for-confused-students",
+};
+
 const nextConfig = {
   reactStrictMode: true,
   // Next.js streams <title>, description and canonical into <body> for clients it
@@ -42,6 +79,35 @@ const nextConfig = {
       ...removedSportsBlogSlugs.map((slug) => ({
         source: `/blog/${slug}`,
         destination: "/blog",
+        permanent: true,
+      })),
+      { source: "/tests/:path*", destination: "/practice-tests", permanent: true },
+      { source: "/result", destination: "/practice-tests", permanent: true },
+      { source: "/r/:path*", destination: "/practice-tests", permanent: true },
+      {
+        source: "/practice-tests/:category(engineering-entrance|ctet|ssc|railway|medical)/:path*",
+        destination: "/practice-tests",
+        permanent: true,
+      },
+      {
+        source: "/practice-tests/daily/:exam(ssc|railway|ctet|neet|engineering)",
+        destination: "/practice-tests/daily",
+        permanent: true,
+      },
+      { source: "/resources/country/india/:path*", destination: "/resources", permanent: true },
+      ...removedResourceSlugs.map((slug) => ({
+        source: `/resources/${slug}`,
+        destination: "/resources",
+        permanent: true,
+      })),
+      ...removedIndiaBlogSlugs.map((slug) => ({
+        source: `/blog/${slug}`,
+        destination: "/blog",
+        permanent: true,
+      })),
+      ...Object.entries(renamedBlogSlugs).map(([from, to]) => ({
+        source: `/blog/${from}`,
+        destination: `/blog/${to}`,
         permanent: true,
       })),
     ];

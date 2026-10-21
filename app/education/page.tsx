@@ -7,7 +7,7 @@ import SkillsRoadmapPreview from "@/components/SkillsRoadmapPreview";
 export const metadata: Metadata = {
   title: "Education & Career Hub | Nisha Global",
   description:
-    "Explore Nisha Global education and career content including career tests, practice tests, study abroad guidance, resources, blog articles, and AI skills roadmaps.",
+    "Explore Nisha Global education and career content including IELTS, TOEFL and AI skills practice, AI interview questions, study abroad guidance, resources and AI skills roadmaps.",
   alternates: {
     canonical: "https://www.nishaglobaleducation.com/education",
   },
@@ -15,14 +15,14 @@ export const metadata: Metadata = {
 
 const sections = [
   {
-    title: "Career Tests",
-    href: "/tests",
-    description: "Take free interest-based career tests and get practical direction for your next steps.",
-  },
-  {
     title: "Practice Tests",
     href: "/practice-tests",
-    description: "Practice IELTS, TOEFL, and engineering entrance-style sets with instant feedback.",
+    description: "Practise IELTS, TOEFL, AI skills and aviation career sets with instant feedback.",
+  },
+  {
+    title: "AI Interview Questions",
+    href: "/ai-interview-questions",
+    description: "Sample answers to the questions asked in AI engineer and ML engineer interviews.",
   },
   {
     title: "Global Careers",
@@ -37,7 +37,7 @@ const sections = [
   {
     title: "Resources",
     href: "/resources",
-    description: "Access country and stream resources curated for students and families worldwide.",
+    description: "Country guides on study options, visas, scholarships and work rules.",
   },
   {
     title: "Career & Education Blog",
@@ -62,8 +62,8 @@ export default function EducationPage() {
           Education and career guidance in one place
         </h1>
         <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-600 sm:text-base">
-          This hub connects the existing learning ecosystem on Nisha Global, including tests, practice tools,
-          study abroad content, blogs, and AI skills pathways. Use it as your starting dashboard.
+          This hub connects everything on Nisha Global: English test practice, AI skills, study abroad content,
+          blogs, and AI learning pathways. Use it as your starting dashboard.
         </p>
       </section>
 

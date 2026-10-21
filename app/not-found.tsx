@@ -11,8 +11,8 @@ export default function NotFound() {
           <Link href="/" className="site-btn-primary px-6 py-3">
             Go Home
           </Link>
-          <Link href="/tests" className="site-btn-secondary px-6 py-3">
-            Take a Career Test
+          <Link href="/practice-tests" className="site-btn-secondary px-6 py-3">
+            Browse Practice Tests
           </Link>
         </div>
       </section>

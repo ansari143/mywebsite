@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { resourcePages } from "@/data/resourcePages";
 import { countryResourcesWithTopics } from "@/data/countryResources";
 
 export const metadata = {
@@ -54,7 +53,7 @@ export default function ResourcesPage() {
         <p className="mt-5 max-w-4xl text-base leading-8 text-slate-300 sm:text-lg">
           Navigate international education and career opportunities with targeted resources organized
           by destination country. Explore study abroad options, scholarships, exams, job markets, and
-          practical decision guides across the USA, Canada, UK, Australia, Europe, Mexico, and more.
+          practical decision guides across the USA, Canada, the UK, Australia and Europe.
         </p>
 
         <div className="mt-6 grid gap-4 md:grid-cols-2">
@@ -137,28 +136,26 @@ export default function ResourcesPage() {
       </section>
 
       <section className="rounded-3xl border border-slate-700 bg-[#111827] p-6 shadow-sm sm:p-8">
-        <h2 className="text-2xl font-bold text-white">Specialized Topic Guides</h2>
+        <h2 className="text-2xl font-bold text-white">Prepare Alongside Your Research</h2>
         <p className="mt-2 text-slate-300">
-          Deep-dive resources covering career planning, academic success, exams, scholarships, and
-          international opportunities.
+          Most destinations ask for an English test score, and employers everywhere now look for AI skills.
         </p>
 
         <div className="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-          {resourcePages.map((item) => (
+          {[
+            ["/practice-tests/ielts", "IELTS Practice Tests", "Section-wise Listening, Reading, Writing and Speaking practice with explanations."],
+            ["/practice-tests/toefl", "TOEFL Practice Tests", "Reading, Listening, Speaking, Writing and integrated-skills practice for TOEFL iBT."],
+            ["/practice-tests/ai-skills", "AI Skills Practice Tests", "Check your knowledge of AI, prompting, LLMs, RAG and AI agents."],
+          ].map(([href, title, description]) => (
             <Link
-              key={item.slug}
-              href={`/resources/${item.slug}`}
+              key={href}
+              href={href}
               className="rounded-2xl border border-slate-700 bg-[#0b1220] p-5 transition hover:-translate-y-1 hover:border-blue-500"
             >
-              <span className="inline-flex rounded-xl border border-slate-700 bg-emerald-950/40 px-3 py-2 text-sm font-semibold text-slate-300">
-                Topic Guide
-              </span>
-
-              <h3 className="mt-4 text-lg font-semibold leading-7 text-white">{item.title}</h3>
-              <p className="mt-3 text-sm leading-7 text-slate-300">{item.description}</p>
-
+              <h3 className="text-lg font-semibold leading-7 text-white">{title}</h3>
+              <p className="mt-3 text-sm leading-7 text-slate-300">{description}</p>
               <span className="mt-5 inline-flex text-sm font-semibold text-blue-300">
-                Read guide →
+                Start practising →
               </span>
             </Link>
           ))}
@@ -171,7 +168,7 @@ export default function ResourcesPage() {
         <div className="mt-6 space-y-4">
           {[
             ["1", "Start with Your Target Country", "Choose 2–3 countries that match your academic profile and career goals, then explore specific requirements."],
-            ["2", "Cross-Reference with Topic Guides", "Use topic guides to understand entrance exams, scholarships, career planning, and skill development."],
+            ["2", "Check Each Topic", "Open the study options, visa, scholarship and work topics for each country to compare requirements side by side."],
             ["3", "Create a Personal Action Plan", "Document deadlines, requirements, and next steps for each country you are considering."],
           ].map(([step, title, desc]) => (
             <div key={step} className="rounded-2xl border border-slate-700 bg-slate-800/70 p-5">
@@ -209,16 +206,15 @@ export default function ResourcesPage() {
       <section className="rounded-3xl border border-amber-700 bg-amber-950/40 p-6 shadow-sm sm:p-8">
         <h2 className="text-2xl font-bold text-white">Ready to Start Your Research?</h2>
         <p className="mt-4 text-slate-300">
-          Choose your target country or explore a specific topic to begin building your international
-          education and career plan.
+          Choose your target country to begin building your international education and career plan.
         </p>
 
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
           <Link href="/study-abroad" className="site-btn-primary px-5 py-3 text-center">
             Explore Study Abroad Options
           </Link>
-          <Link href="/tests" className="site-btn-secondary px-5 py-3 text-center">
-            Take Career Assessment
+          <Link href="/practice-tests" className="site-btn-secondary px-5 py-3 text-center">
+            Practise for IELTS and TOEFL
           </Link>
         </div>
       </section>
@@ -229,8 +225,8 @@ export default function ResourcesPage() {
         <div className="mt-4 space-y-3 text-sm leading-7 text-slate-300">
           <p>
             Nishaglobal Education provides educational and informational content to help students and
-            parents understand career options, academic pathways, entrance exams, scholarships, stream
-            selection, global education planning, and practical next steps.
+            parents understand career options, academic pathways, English tests, scholarships, global
+            education planning, and practical next steps.
           </p>
           <p>
             Eligibility criteria, age limits, admission rules, scholarship availability, fee ranges,

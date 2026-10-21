@@ -146,8 +146,8 @@ export default async function CountryTopicPage({ params }: Props) {
           <Link href="/global-careers" className="rounded-full border border-blue-200 bg-[#15233d] px-4 py-2 text-blue-700 hover:bg-blue-100">
             Global careers
           </Link>
-          <Link href="/tests" className="rounded-full border border-blue-200 bg-[#15233d] px-4 py-2 text-blue-700 hover:bg-blue-100">
-            Free career tests
+          <Link href="/practice-tests/ielts" className="rounded-full border border-blue-200 bg-[#15233d] px-4 py-2 text-blue-700 hover:bg-blue-100">
+            IELTS practice tests
           </Link>
         </div>
       </section>

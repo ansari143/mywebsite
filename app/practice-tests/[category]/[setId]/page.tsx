@@ -2,18 +2,10 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import PracticeTestClient from "@/components/PracticeTestClient";
-import PracticeQuiz from "@/components/PracticeQuiz";
 import { DESCRIPTION_MAX, TITLE_MAX, fitText } from "@/lib/seo";
-import PracticeQuestionReview, {
-  fromGovQuestions,
-  fromPracticeQuestions,
-} from "@/components/PracticeQuestionReview";
+import PracticeQuestionReview, { fromPracticeQuestions } from "@/components/PracticeQuestionReview";
 import {
-  getGovPracticeSet,
-  getPracticeSetBySlug,
-  getGovPracticeCategoryBySlug,
-  getEngineeringExamRules,
-  getEngineeringPracticeGroups,
+  getPracticeSet,
   getIeltsPracticeGroups,
   getToeflPracticeGroups,
 } from "@/data/practiceTests";
@@ -22,57 +14,11 @@ type Props = {
   params: Promise<{ category: string; setId: string }>;
 };
 
-const GOV_EXAM_NAMES: Record<string, string> = {
-  ctet: "CTET",
-  ssc: "SSC",
-  railway: "Railway",
-  medical: "NEET",
-};
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { category, setId } = await params;
-  const set = getPracticeSetBySlug(setId);
-  const govSet = getGovPracticeSet(category, setId);
-
-  if (govSet) {
-    if (!govSet.isLive) {
-      return {
-        title: `${govSet.title} - Coming Soon`,
-        description: `Practice set for ${govSet.title} is under development.`,
-        robots: "noindex",
-      };
-    }
-    // Lead with the exam name ("SSC English Language Set 1") since that is what students search for.
-    const examName = GOV_EXAM_NAMES[category] ?? getGovPracticeCategoryBySlug(category)?.title.replace(/ Practice Tests$/, "") ?? "";
-    const setName = govSet.title.startsWith(examName) ? govSet.title : `${examName} ${govSet.title}`;
-    const languages = govSet.bilingual ? " in Hindi and English" : "";
-    const fullTitle = `${setName} – ${govSet.questionCount} MCQs with Answers`;
-    return {
-      title: fitText(fullTitle.length <= TITLE_MAX ? fullTitle : `${setName} – ${govSet.questionCount} MCQs`, TITLE_MAX),
-      // The set title keeps each description unique across numbered sets.
-      description: fitText(
-        `Free ${setName}: ${govSet.questionCount} MCQs with answers and explanations${languages}. Attempt online with instant scoring.`,
-        DESCRIPTION_MAX,
-      ),
-      alternates: {
-        canonical: `https://www.nishaglobaleducation.com/practice-tests/${category}/${setId}`,
-      },
-    };
-  }
+  const set = getPracticeSet(category, setId);
 
   if (set) {
-    if (category === "engineering-entrance") {
-      return {
-        title: fitText(`${set.title} – ${set.examType} Practice`, TITLE_MAX),
-        description: fitText(
-          `${set.title}: ${set.questionCount} ${set.examType}-style questions with answers and step-by-step solutions. Free, with instant scoring.`,
-          DESCRIPTION_MAX,
-        ),
-        alternates: {
-          canonical: `https://www.nishaglobaleducation.com/practice-tests/${category}/${setId}`,
-        },
-      };
-    }
     return {
       title: fitText(set.seoTitle, TITLE_MAX),
       // Numbered sets share an seoDescription; leading with the set title keeps each unique.
@@ -148,82 +94,9 @@ function StatCard({
 
 export default async function PracticeSetPage({ params }: Props) {
   const { category, setId } = await params;
-  const set = getPracticeSetBySlug(setId);
-  const govSet = getGovPracticeSet(category, setId);
-  const categoryData = getGovPracticeCategoryBySlug(category);
+  const set = getPracticeSet(category, setId);
 
-  if (!set && !govSet) return notFound();
-
-  if (category === "engineering-entrance" && set) {
-    const groups = getEngineeringPracticeGroups();
-    const group = groups.find((g) => g.examName === set.examType);
-    const rules = getEngineeringExamRules().find((r) => r.examName === set.examType);
-
-    if (!group) return notFound();
-
-    return (
-      <div className="site-page">
-        <HeroSection
-          badge={group.shortName}
-          title={set.title}
-          description={set.description}
-          tags={[set.examType]}
-        />
-
-        {rules && (
-          <section className="rounded-3xl border border-slate-700 bg-[#111827] p-6 shadow-sm sm:p-8">
-            <h2 className="text-xl font-bold text-white">Exam Pattern & Rules</h2>
-
-            <div className="mt-5 grid gap-3 sm:grid-cols-2">
-              <StatCard title="Total Questions" value={rules.totalQuestions} />
-              <StatCard title="Total Marks" value={rules.totalMarks} />
-              <StatCard title="Duration" value={rules.duration} />
-              <StatCard title="Marking" value={rules.marking} />
-            </div>
-
-            <div className="mt-5 rounded-2xl border border-slate-700 bg-[#0b1220] p-5 text-sm leading-7 text-slate-300">
-              <p>
-                <strong className="text-white">Negative Marking:</strong>{" "}
-                {rules.negativeMarking}
-              </p>
-              {rules.note && (
-                <p className="mt-2">
-                  <strong className="text-white">Note:</strong> {rules.note}
-                </p>
-              )}
-            </div>
-          </section>
-        )}
-
-        <section className="rounded-3xl border border-slate-700 bg-[#0b1220] p-6 shadow-sm sm:p-8">
-          <h2 className="text-xl font-bold text-white">Practice Set Details</h2>
-
-          <div className="mt-5 grid gap-3 sm:grid-cols-2">
-            <StatCard title="Questions" value={set.questionCount} />
-            <StatCard title="Estimated Time" value={`${set.estimatedMinutes} minutes`} />
-          </div>
-
-          <div className="mt-6 flex justify-center">
-            <Link
-              href={`/practice-tests/${category}/${setId}/start`}
-              className="site-btn-primary px-6 py-3 text-center"
-            >
-              Start Practice Test
-            </Link>
-          </div>
-        </section>
-
-        <PracticeQuestionReview title={set.title} questions={fromPracticeQuestions(set.questions)} />
-
-        {group.disclaimer && (
-          <section className="rounded-3xl border border-amber-700 bg-amber-950/40 p-5 text-sm leading-7 text-slate-300">
-            <span className="font-semibold text-white">Disclaimer:</span>{" "}
-            {group.disclaimer}
-          </section>
-        )}
-      </div>
-    );
-  }
+  if (!set) return notFound();
 
   if ((category === "ielts" || category === "toefl") && set) {
     const isIelts = category === "ielts";
@@ -321,140 +194,13 @@ export default async function PracticeSetPage({ params }: Props) {
     );
   }
 
-  if (govSet) {
-    if (!govSet.isLive) {
-      return (
-        <div className="site-page">
-          <section className="rounded-3xl border border-slate-700 bg-[#0b1220] p-6 text-center shadow-sm sm:p-8 lg:p-10">
-            <span className="inline-flex rounded-full border border-amber-500 bg-amber-950/60 px-3 py-1 text-sm font-semibold text-amber-200">
-              Coming Soon
-            </span>
+  return (
+    <div className="site-page">
+      <section className="rounded-3xl border border-slate-700 bg-[#111827] p-6 shadow-sm sm:p-8">
+        <PracticeTestClient set={set} />
+      </section>
 
-            <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-              {govSet.title}
-            </h1>
-
-            <p className="mt-2 text-slate-300">{govSet.titleHi}</p>
-
-            <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-slate-300">
-              This practice set is currently under development. The structure is ready,
-              but question bank is not added yet.
-            </p>
-
-            <Link
-              href={`/practice-tests/${category}`}
-              className="mt-6 inline-flex site-btn-primary px-6 py-3 text-center"
-            >
-              Back to {category} Practice
-            </Link>
-          </section>
-        </div>
-      );
-    }
-
-    if (category === "medical") {
-      const isFullMock = govSet.slug.includes("neet-ug-full-mock-");
-      const medicalRuleSummary = isFullMock
-        ? {
-            totalQuestions: 180,
-            totalMarks: 720,
-            duration: "180 minutes",
-            marking: "+4 for correct, -1 for incorrect, 0 for unattempted",
-            note: "Full mock follows NEET-style distribution: Physics 45, Chemistry 45, Biology 90.",
-          }
-        : {
-            totalQuestions: govSet.questionCount,
-            totalMarks: govSet.questionCount * 4,
-            duration: `${govSet.durationMin} minutes`,
-            marking: "+4 for correct, -1 for incorrect, 0 for unattempted",
-            note: `Subject-wise practice set focused on ${govSet.chapter}.`,
-          };
-
-      return (
-        <div className="site-page">
-          <HeroSection
-            badge="Medical NEET"
-            title={govSet.title}
-            description={`Practice ${govSet.questionCount} NEET questions in English with explanation-based learning and exam-style pacing.`}
-            tags={["English Only", govSet.chapter]}
-          />
-
-          <section className="rounded-3xl border border-slate-700 bg-[#111827] p-6 shadow-sm sm:p-8">
-            <h2 className="text-xl font-bold text-white">Exam Pattern & Rules</h2>
-
-            <div className="mt-5 grid gap-3 sm:grid-cols-2">
-              <StatCard title="Total Questions" value={medicalRuleSummary.totalQuestions} />
-              <StatCard title="Total Marks" value={medicalRuleSummary.totalMarks} />
-              <StatCard title="Duration" value={medicalRuleSummary.duration} />
-              <StatCard title="Marking" value={medicalRuleSummary.marking} />
-            </div>
-
-            <div className="mt-5 rounded-2xl border border-slate-700 bg-[#0b1220] p-5 text-sm leading-7 text-slate-300">
-              <p>
-                <strong className="text-white">Negative Marking:</strong> Included in the above pattern.
-              </p>
-              <p className="mt-2">
-                <strong className="text-white">Note:</strong> {medicalRuleSummary.note}
-              </p>
-            </div>
-          </section>
-
-          <section className="rounded-3xl border border-slate-700 bg-[#0b1220] p-6 shadow-sm sm:p-8">
-            <h2 className="text-xl font-bold text-white">Practice Set Details</h2>
-
-            <div className="mt-5 grid gap-3 sm:grid-cols-2">
-              <StatCard title="Questions" value={govSet.questionCount} />
-              <StatCard title="Estimated Time" value={`${govSet.durationMin} minutes`} />
-            </div>
-
-            <div className="mt-6 flex justify-center">
-              <Link
-                href={`/practice-tests/${category}/${setId}/start`}
-                className="site-btn-primary px-6 py-3 text-center"
-              >
-                Start Practice Test
-              </Link>
-            </div>
-          </section>
-
-          <PracticeQuestionReview title={govSet.title} questions={fromGovQuestions(govSet.questions ?? [])} />
-
-          <section className="rounded-3xl border border-amber-700 bg-amber-950/40 p-5 text-sm leading-7 text-slate-300">
-            <span className="font-semibold text-white">Disclaimer:</span> These are original
-            NEET-style practice questions for self-assessment and preparation support. They are not
-            official previous-year papers.
-          </section>
-        </div>
-      );
-    }
-
-    return (
-      <div className="site-page">
-        <section className="rounded-3xl border border-slate-700 bg-[#111827] p-6 shadow-sm sm:p-8">
-          <PracticeQuiz
-            categorySlug={category}
-            categoryTitle={category}
-            set={govSet}
-            categoryData={categoryData}
-          />
-        </section>
-
-        <PracticeQuestionReview title={govSet.title} questions={fromGovQuestions(govSet.questions ?? [])} />
-      </div>
-    );
-  }
-
-  if (set) {
-    return (
-      <div className="site-page">
-        <section className="rounded-3xl border border-slate-700 bg-[#111827] p-6 shadow-sm sm:p-8">
-          <PracticeTestClient set={set} />
-        </section>
-
-        <PracticeQuestionReview title={set.title} questions={fromPracticeQuestions(set.questions)} />
-      </div>
-    );
-  }
-
-  return notFound();
+      <PracticeQuestionReview title={set.title} questions={fromPracticeQuestions(set.questions)} />
+    </div>
+  );
 }

@@ -28,8 +28,8 @@ export default function Footer() {
           <div>
             <h3 className="text-lg font-semibold text-slate-900">Nishaglobal Education</h3>
             <p className="mt-3 text-sm leading-7 text-slate-600">
-              Free career tests, exam practice, and study abroad guidance for students after 10th and 12th,
-              with practical resources and future-ready skills.
+              Free IELTS and TOEFL practice, AI skills training, and study abroad guidance for
+              students and professionals worldwide.
             </p>
             <a
               href="mailto:nishaglobaleducation@gmail.com"
@@ -45,7 +45,7 @@ export default function Footer() {
               <Link href="/" className="hover:text-blue-700">Home</Link>
               <Link href="/practice-tests" className="hover:text-blue-700">Practice Tests</Link>
               <Link href="/education" className="hover:text-blue-700">Education</Link>
-              <Link href="/tests" className="hover:text-blue-700">Career Tests</Link>
+              <Link href="/ai-interview-questions" className="hover:text-blue-700">AI Interview Questions</Link>
               <Link href="/global-careers" className="hover:text-blue-700">Global Careers</Link>
               <Link href="/study-abroad" className="hover:text-blue-700">Study Abroad</Link>
               <Link href="/skills" className="hover:text-blue-700">Skills</Link>
@@ -67,8 +67,8 @@ export default function Footer() {
               <Link href="/blog?category=USA%20Careers" className="hover:text-blue-700">USA Careers</Link>
               <Link href="/blog?category=AI%20%26%20Tech%20Careers" className="hover:text-blue-700">AI Careers</Link>
               <Link href="/blog?category=Scholarships" className="hover:text-blue-700">Scholarships</Link>
-              <Link href="/tests" className="hover:text-blue-700">Career Tests</Link>
-              <Link href="/practice-tests" className="hover:text-blue-700">Practice Tests</Link>
+              <Link href="/practice-tests/ielts" className="hover:text-blue-700">IELTS Practice</Link>
+              <Link href="/practice-tests/ai-skills" className="hover:text-blue-700">AI Skills Practice</Link>
               <Link href="/editorial-policy" className="hover:text-blue-700">Editorial Policy</Link>
               <Link href="/privacy-policy" className="hover:text-blue-700">Privacy Policy</Link>
               <Link href="/terms-and-conditions" className="hover:text-blue-700">Terms</Link>
@@ -97,7 +97,7 @@ export default function Footer() {
         <div className="mt-8 rounded-2xl border border-slate-200 bg-slate-50 p-5">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <p className="font-semibold text-slate-900">Need help after taking a test?</p>
+              <p className="font-semibold text-slate-900">Need help with your next step?</p>
               <p className="mt-1 text-sm leading-6 text-slate-600">
                 Use the contact page to ask questions, explore resources, or continue with country guides and blogs.
               </p>

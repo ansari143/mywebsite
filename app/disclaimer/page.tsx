@@ -1,7 +1,7 @@
 export const metadata = {
   title: "Disclaimer | Nishaglobal Education",
   description:
-    "Disclaimer for Nishaglobal Education covering career tests, study abroad guidance, educational content, advertisements, and informational use for global users.",
+    "Disclaimer for Nishaglobal Education covering practice tests, study abroad guidance, educational content, advertisements, and informational use for global users.",
   robots: {
     index: false,
     follow: true,
@@ -24,7 +24,7 @@ export default function DisclaimerPage() {
     "@type": "WebPage",
     name: "Disclaimer",
     description:
-      "Disclaimer for Nishaglobal Education covering career tests, study abroad guidance, educational content, advertisements, and informational use for global users.",
+      "Disclaimer for Nishaglobal Education covering practice tests, study abroad guidance, educational content, advertisements, and informational use for global users.",
     url: "https://www.nishaglobaleducation.com/disclaimer",
     isPartOf: {
       "@type": "WebSite",
@@ -48,7 +48,7 @@ export default function DisclaimerPage() {
 
       <div className="mt-5 space-y-4 text-sm leading-7 text-white sm:text-base">
         <p>
-          The career tests, stream suggestions, quizzes, study abroad guides, global career content,
+          The practice tests, quizzes, interview answers, study abroad guides, global career content,
           educational resources, articles, and skill-based guidance published on Nishaglobal Education
           are provided for general informational and educational purposes only.
         </p>

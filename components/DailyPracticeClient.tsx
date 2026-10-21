@@ -107,7 +107,6 @@ export default function DailyPracticeClient({
                 <span className="mr-2 text-slate-500">Q{index + 1}.</span>
                 {q.text}
               </h2>
-              {q.hi && q.hi !== q.text && <p className="mt-1 leading-7 text-slate-600">{q.hi}</p>}
 
               <div className="mt-4 grid gap-2 sm:grid-cols-2">
                 {q.options.map((opt) => {

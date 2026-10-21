@@ -199,8 +199,8 @@ export default function TopCareersCanadaPage() {
           <Link href="/resources/country/canada" className="rounded-xl border border-slate-300 bg-[#15233d] px-5 py-3 text-center text-sm font-semibold text-white hover:bg-[#15233d]">
             Canada Career Resources
           </Link>
-          <Link href="/tests" className="rounded-xl border border-slate-300 bg-[#15233d] px-5 py-3 text-center text-sm font-semibold text-white hover:bg-[#15233d]">
-            Take Free Career Test
+          <Link href="/practice-tests" className="rounded-xl border border-slate-300 bg-[#15233d] px-5 py-3 text-center text-sm font-semibold text-white hover:bg-[#15233d]">
+            IELTS and TOEFL Practice
           </Link>
         </div>
       </section>

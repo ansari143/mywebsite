@@ -65,7 +65,7 @@ export const countryResources: CountryResource[] = [
           {
             title: "Popular Pathways",
             points: [
-              "After 12th, students usually explore bachelor's degrees, community college transfer routes, or selected diploma and certificate pathways depending on institution rules.",
+              "After high school, students usually explore bachelor's degrees, community college transfer routes, or selected diploma and certificate pathways depending on institution rules.",
               "After graduation, students often consider master's programs, STEM-focused programs, MBA options, or short professional certificates in high-demand areas.",
               "Some students prefer starting with lower-cost options and then transferring to a larger university later."
             ]
@@ -81,9 +81,9 @@ export const countryResources: CountryResource[] = [
         ],
         faq: [
           {
-            question: "Can students study in the USA after 12th?",
+            question: "Can students study in the USA after high school?",
             answer:
-              "Yes. Many students explore undergraduate programs in the USA after 12th, depending on academic profile, English proficiency, and financial planning."
+              "Yes. Many students explore undergraduate programs in the USA after high school, depending on academic profile, English proficiency, and financial planning."
           },
           {
             question: "Is community college a good option in the USA?",
@@ -240,7 +240,7 @@ export const countryResources: CountryResource[] = [
           {
             title: "Main Study Pathways",
             points: [
-              "Students after 12th usually compare bachelor's programs at universities with diploma or advanced diploma routes at colleges.",
+              "Students after high school usually compare bachelor's programs at universities with diploma or advanced diploma routes at colleges.",
               "Graduates often choose between master's programs and applied PG diplomas based on budget, profile strength, and job goals.",
               "Transfer routes can work well when students start in a cost-effective college and move to a university with clear articulation rules."
             ]
@@ -415,7 +415,7 @@ export const countryResources: CountryResource[] = [
           {
             title: "Popular UK Pathways",
             points: [
-              "Students after 12th commonly choose bachelor's degrees or foundation-to-degree routes depending on profile readiness.",
+              "Students after high school commonly choose bachelor's degrees or foundation-to-degree routes depending on profile readiness.",
               "Graduates often choose one-year taught master's programs, especially in business, data, management, and engineering tracks.",
               "Program accreditation and industry relevance should be checked before finalizing shortlists."
             ]
@@ -590,7 +590,7 @@ export const countryResources: CountryResource[] = [
           {
             title: "Main Academic Routes",
             points: [
-              "After 12th, students often choose bachelor's programs or pathway/foundation routes depending on profile and institution requirements.",
+              "After high school, students often choose bachelor's programs or pathway/foundation routes depending on profile and institution requirements.",
               "Graduates commonly compare master's programs with practical specializations in business, IT, engineering, and healthcare-related areas.",
               "Vocational and practical tracks can also be valuable for students targeting skill-focused outcomes."
             ]
@@ -900,181 +900,6 @@ export const countryResources: CountryResource[] = [
             question: "Can students work while studying in Europe?",
             answer:
               "Many countries offer student work options under official rules, but conditions differ by destination and should be verified carefully."
-          }
-        ]
-      }
-    ]
-  },
-  {
-    slug: "india",
-    name: "India",
-    flag: "🇮🇳",
-    heroTitle: "Study, Careers, and Competitive Planning in India",
-    description:
-      "Country-specific resources for India including stream selection, exams, scholarships, and career guidance after 10th and 12th.",
-    overview: [
-      "India remains an important focus for students who want strong local guidance after 10th and 12th, entrance exam direction, scholarship awareness, and practical course comparisons.",
-      "Students in India often need help balancing stream choice, exam pressure, affordability, college research, and long-term employability.",
-      "A strong India section should connect school choices with real career outcomes and skills."
-    ],
-    highlights: [
-      "Strong alignment with current student audience",
-      "Useful for stream selection and entrance planning",
-      "High relevance for scholarships and career tests",
-      "Supports both traditional and emerging career paths"
-    ],
-    popularTopics: [
-      { slug: "study-options", label: "Study Options", short: "Streams, degrees, diplomas, and career routes" },
-      { slug: "competitive-exams", label: "Competitive Exams", short: "Entrance awareness and planning" },
-      { slug: "scholarships", label: "Scholarships", short: "Funding and support options" },
-      { slug: "jobs-and-career-paths", label: "Jobs & Career Paths", short: "Career direction and practical next steps" }
-    ],
-    topics: [
-      {
-        slug: "study-options",
-        title: "Study Options in India",
-        description: "Compare streams, degrees, diploma routes, and practical choices in India.",
-        intro:
-          "Students in India need clear guidance after 10th and 12th because stream choice, budget, entrance preparation, and career awareness all affect long-term outcomes.",
-        sections: [
-          {
-            title: "After 10th and 12th",
-            points: [
-              "After 10th, students usually compare Science, Commerce, Arts, diploma, ITI, and other practical technical routes based on interest and future goals.",
-              "After 12th, students often compare degree programs, professional courses, entrance-exam pathways, and skill-based tracks.",
-              "The best route should connect subject strengths with affordability and real employability."
-            ]
-          },
-          {
-            title: "What Students Should Evaluate",
-            points: [
-              "Students should compare entrance requirements, fee ranges, college quality, local availability, and long-term salary direction.",
-              "Popular choices should not automatically replace personally suitable choices.",
-              "Parents and students should think in terms of fit, not social pressure."
-            ]
-          }
-        ],
-        faq: [
-          {
-            question: "Should students only choose traditional degrees in India?",
-            answer:
-              "No. Depending on the student's goals, diploma, vocational, skill-based, and emerging tech routes can also be valuable."
-          },
-          {
-            question: "Is stream selection important in India?",
-            answer:
-              "Yes. Stream selection often affects later eligibility, exam routes, and career planning."
-          }
-        ]
-      },
-      {
-        slug: "competitive-exams",
-        title: "Competitive Exams in India",
-        description: "Simple guidance on entrance and competitive exam planning in India.",
-        intro:
-          "Many Indian students need early awareness of entrance exams because preparation strategy often starts well before final applications.",
-        sections: [
-          {
-            title: "Exam Awareness",
-            points: [
-              "Different careers and colleges may require different entrance exams, so students should identify target pathways early.",
-              "Exam planning should include syllabus familiarity, timeline building, and realistic self-assessment.",
-              "Students should verify current patterns, eligibility, and schedules from official exam authorities."
-            ]
-          },
-          {
-            title: "Practical Planning",
-            points: [
-              "A good exam plan includes time management, concept revision, mock testing, and backup options.",
-              "Students should keep both ambition and practicality in balance.",
-              "Career testing and stream alignment can reduce random preparation."
-            ]
-          }
-        ],
-        faq: [
-          {
-            question: "Should students verify exam details from official websites?",
-            answer:
-              "Yes. Exam dates, patterns, and eligibility can change, so official sources should always be checked."
-          },
-          {
-            question: "Is backup planning important for competitive exams?",
-            answer:
-              "Yes. Students should keep alternative colleges or career routes in mind while preparing seriously."
-          }
-        ]
-      },
-      {
-        slug: "scholarships",
-        title: "Scholarships in India",
-        description: "Understand common scholarship directions and planning tips for Indian students.",
-        intro:
-          "Scholarships can support students from different backgrounds, but students should research eligibility, deadlines, and documentation carefully.",
-        sections: [
-          {
-            title: "Where Scholarships May Come From",
-            points: [
-              "Scholarships may come from government portals, state programs, institutions, private foundations, and category-specific support systems.",
-              "Students should gather documents early and avoid missing deadlines.",
-              "Eligibility can vary by marks, income, category, region, or course type."
-            ]
-          },
-          {
-            title: "Practical Tips",
-            points: [
-              "Keep academic records, identity documents, bank details, and certificates organized when applying.",
-              "Students should not assume one rejection means there are no funding options.",
-              "Always verify current criteria from official portals."
-            ]
-          }
-        ],
-        faq: [
-          {
-            question: "Are scholarships in India only for toppers?",
-            answer:
-              "No. Some scholarships are merit-based, while others may depend on income, category, region, or specific eligibility conditions."
-          },
-          {
-            question: "Should students track scholarship deadlines carefully?",
-            answer:
-              "Yes. Missing a deadline is one of the most common reasons students lose funding opportunities."
-          }
-        ]
-      },
-      {
-        slug: "jobs-and-career-paths",
-        title: "Jobs and Career Paths in India",
-        description: "Practical career planning for students in India across traditional and modern paths.",
-        intro:
-          "India offers both traditional and emerging career pathways, so students should evaluate their options based on real market demand and skill development, not just public perception.",
-        sections: [
-          {
-            title: "Popular Career Directions",
-            points: [
-              "Students often compare engineering, medical, teaching, government jobs, commerce careers, banking, design, data, digital work, and entrepreneurship pathways.",
-              "The right decision depends on aptitude, effort capacity, budget, and long-term interest.",
-              "Career tests can help narrow down broad confusion into practical next steps."
-            ]
-          },
-          {
-            title: "Skills Matter More Than Ever",
-            points: [
-              "Degrees remain valuable, but employers increasingly care about communication, digital literacy, real projects, and problem-solving ability.",
-              "Students should combine academic choices with skills that improve employability.",
-              "A resource platform should guide both education planning and job readiness."
-            ]
-          }
-        ],
-        faq: [
-          {
-            question: "Do skills matter along with degrees in India?",
-            answer:
-              "Yes. Many students improve outcomes by combining academic study with practical skills and project-based learning."
-          },
-          {
-            question: "Can career tests help students in India?",
-            answer:
-              "Yes. Career tests can help students understand their interests and strengths before choosing a stream or career direction."
           }
         ]
       }

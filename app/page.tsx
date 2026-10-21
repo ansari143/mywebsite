@@ -2,31 +2,40 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import BlogCard from "@/components/BlogCard";
 import { getLatestBlogs } from "@/data/blogs";
-import { tests } from "@/data/tests";
+import { practiceCategories, practiceSets } from "@/data/practiceTests";
 import { DAILY_EXAMS } from "@/lib/dailyPractice";
+import { aiInterviewQuestionCount } from "@/data/aiInterviewQuestions";
 import { COURSE, allCourseVideos, courseChapters } from "@/data/aiAgentsCourse";
 
 export const metadata: Metadata = {
-  title: "Free Career Tests & Exam Practice | Nishaglobal Education",
+  title: "Free IELTS, TOEFL & AI Skills Practice | Nishaglobal Education",
   description:
-    "Free career tests for students after 10th and 12th, daily practice for SSC, Railway, CTET, NEET and JEE, study abroad guides and AI skills roadmaps.",
+    "Free IELTS and TOEFL practice tests, AI skills quizzes, AI interview questions with answers, a free AI agents course, and study abroad guides.",
   alternates: {
     canonical: "https://www.nishaglobaleducation.com",
   },
 };
 
+const categoryIcons: Record<string, string> = {
+  ielts: "🎧",
+  toefl: "📖",
+  "ai-skills": "🤖",
+  aviation: "✈️",
+};
+
 const sections = [
-  { title: "Career Tests", text: "Find the stream that fits your strengths in about 25 minutes.", href: "/tests", icon: "🎯" },
-  { title: "Practice Tests", text: "2,000+ exam-style questions with answers and explanations.", href: "/practice-tests", icon: "📝" },
-  { title: "Resource Guides", text: "Career options after 10th and 12th, entrance exams and scholarships.", href: "/resources", icon: "📚" },
+  { title: "AI Interview Questions", text: `${aiInterviewQuestionCount} questions with sample answers for AI and ML roles.`, href: "/ai-interview-questions", icon: "💬" },
+  { title: "AI Skills Roadmaps", text: "Role-based learning paths for AI agents, LangChain, prompting and more.", href: "/skills", icon: "🧭" },
   { title: "Study Abroad", text: "Costs, visas and planning for the USA, UK, Canada, Australia and Europe.", href: "/study-abroad", icon: "🌍" },
-  { title: "AI Skills", text: "Role-based roadmaps for future-ready careers.", href: "/skills", icon: "🤖" },
   { title: "Global Careers", text: "High-paying and international career paths.", href: "/global-careers", icon: "💼" },
+  { title: "Country Resources", text: "Study options, visas, scholarships and work rules by country.", href: "/resources", icon: "📚" },
+  { title: "Blog", text: "Guides on English tests, AI careers, scholarships and studying abroad.", href: "/blog", icon: "📰" },
 ];
 
 export default function HomePage() {
   const latestPosts = getLatestBlogs(3);
   const courseVideoCount = allCourseVideos().length;
+  const setCount = (slug: string) => practiceSets.filter((set) => set.category === slug && set.isLive !== false).length;
 
   return (
     <div className="site-page">
@@ -34,59 +43,42 @@ export default function HomePage() {
         <div className="max-w-4xl">
           <p className="text-sm font-semibold uppercase tracking-[0.22em] text-cyan-100">Nishaglobal Education</p>
           <h1 className="mt-3 text-3xl font-bold tracking-tight text-white sm:text-5xl">
-            Find your stream. Practise for your exam. Plan your future.
+            Practise for IELTS and TOEFL. Learn AI skills. Build a global career.
           </h1>
           <p className="mt-5 max-w-3xl text-sm leading-7 text-slate-200 sm:text-base">
-            Free career tests for students after 10th and 12th, daily exam practice, and practical guides for careers
-            and study abroad. In English and Hindi, no sign-up needed.
+            Free practice tests with explanations, AI skills quizzes and interview questions, a free AI agents video
+            course, and practical guides for studying and working abroad. No sign-up needed.
           </p>
 
           <div className="mt-7 flex flex-wrap gap-3">
-            <Link href="/tests" className="rounded-xl bg-white px-5 py-3 text-sm font-semibold text-slate-900 hover:bg-slate-100 sm:text-base">
-              Take a Free Career Test →
+            <Link href="/practice-tests" className="rounded-xl bg-white px-5 py-3 text-sm font-semibold text-slate-900 hover:bg-slate-100 sm:text-base">
+              Start a Free Practice Test →
             </Link>
             <Link
-              href="/practice-tests/daily"
+              href="/ai-interview-questions"
               className="rounded-xl border border-slate-400/50 bg-transparent px-5 py-3 text-sm font-semibold text-white hover:bg-slate-700/30 sm:text-base"
             >
-              Today&apos;s Daily Practice →
+              AI Interview Questions →
             </Link>
           </div>
         </div>
       </section>
 
       <section className="site-section">
-        <h2 className="text-2xl font-bold text-slate-900">Career tests by stream</h2>
+        <h2 className="text-2xl font-bold text-slate-900">Practice tests</h2>
         <p className="mt-2 text-sm leading-7 text-slate-600 sm:text-base">
-          50 questions each, with a topic-wise result, backup streams, and a downloadable certificate.
+          Original questions with instant scoring and an explanation for every answer.
         </p>
         <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {tests.map((test) => (
+          {practiceCategories.map((category) => (
             <Link
-              key={test.slug}
-              href={`/tests/${test.slug}`}
+              key={category.slug}
+              href={`/practice-tests/${category.slug}`}
               className="rounded-2xl border border-slate-200 bg-white p-4 transition hover:border-blue-300 hover:bg-blue-50"
             >
-              <p className="text-2xl" aria-hidden="true">{test.icon}</p>
-              <p className="mt-2 font-semibold text-slate-900">{test.title}</p>
-              <p className="mt-1 text-sm leading-6 text-slate-600">{test.summary}</p>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className="site-section flex flex-col gap-4 border-emerald-200 bg-emerald-50 lg:flex-row lg:items-center lg:justify-between">
-        <div>
-          <p className="text-sm font-semibold uppercase tracking-wide text-emerald-700">New every day</p>
-          <h2 className="mt-1 text-2xl font-bold text-slate-900">10 daily practice questions</h2>
-          <p className="mt-2 text-sm leading-7 text-slate-700 sm:text-base">
-            Instant answers with explanations. Build a streak, one day at a time.
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          {DAILY_EXAMS.map((exam) => (
-            <Link key={exam.slug} href={`/practice-tests/daily/${exam.slug}`} className="site-btn-secondary">
-              {exam.label}
+              <p className="text-2xl" aria-hidden="true">{categoryIcons[category.slug]}</p>
+              <p className="mt-2 font-semibold text-slate-900">{category.shortTitle}</p>
+              <p className="mt-1 text-sm leading-6 text-slate-600">{setCount(category.slug)} practice sets</p>
             </Link>
           ))}
         </div>
@@ -104,6 +96,23 @@ export default function HomePage() {
         <Link href={`/courses/${COURSE.slug}`} className="site-btn-primary shrink-0 px-6 py-3">
           Watch the course →
         </Link>
+      </section>
+
+      <section className="site-section flex flex-col gap-4 border-emerald-200 bg-emerald-50 lg:flex-row lg:items-center lg:justify-between">
+        <div>
+          <p className="text-sm font-semibold uppercase tracking-wide text-emerald-700">New every day</p>
+          <h2 className="mt-1 text-2xl font-bold text-slate-900">10 daily practice questions</h2>
+          <p className="mt-2 text-sm leading-7 text-slate-700 sm:text-base">
+            Instant answers with explanations. Build a streak, one day at a time.
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {DAILY_EXAMS.map((exam) => (
+            <Link key={exam.slug} href={`/practice-tests/daily/${exam.slug}`} className="site-btn-secondary">
+              {exam.label}
+            </Link>
+          ))}
+        </div>
       </section>
 
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -133,9 +142,8 @@ export default function HomePage() {
       <section className="site-section-muted">
         <h2 className="text-2xl font-bold text-slate-900">About Nishaglobal Education</h2>
         <p className="mt-3 max-w-4xl text-sm leading-7 text-slate-600 sm:text-base">
-          Nishaglobal Education helps students and parents make better decisions after 10th and 12th. Take a career test
-          to see which stream fits, practise for competitive exams, explore study abroad options, and build future-ready
-          skills, all free and in one place.
+          Nishaglobal Education helps students and professionals prepare for international English tests, learn the AI
+          skills employers now ask for, and plan study or work abroad. Everything is free and in one place.
         </p>
       </section>
     </div>

@@ -69,8 +69,8 @@ export default function BlogIndexClient({
           <Link href="/practice-tests/daily" className="site-btn-secondary">
             Daily Practice
           </Link>
-          <Link href="/tests" className="site-btn-secondary">
-            Career Tests
+          <Link href="/practice-tests/ai-skills" className="site-btn-secondary">
+            AI Skills Practice
           </Link>
         </div>
       </section>
@@ -88,8 +88,8 @@ export default function BlogIndexClient({
                 <Link href={`/blog/${post.slug}`} className="site-btn-primary">
                   Read Featured Guide
                 </Link>
-                <Link href="/tests" className="site-btn-secondary">
-                  Take a Free Career Test
+                <Link href="/practice-tests" className="site-btn-secondary">
+                  Browse Practice Tests
                 </Link>
               </div>
             </div>

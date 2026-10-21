@@ -33,8 +33,8 @@ export default function EducationCareerBlogPage() {
           <Link href="/blog" className="site-btn-secondary">
             Back to All Blogs
           </Link>
-          <Link href="/tests" className="site-btn-primary">
-            Start Free Career Test
+          <Link href="/practice-tests" className="site-btn-primary">
+            Browse Practice Tests
           </Link>
         </div>
       </section>

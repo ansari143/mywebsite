@@ -6,12 +6,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: [
-          "/result",
-          "/tests/*/start",
-          "/tests/*/quiz",
-          "/practice-tests/*/*/start",
-        ],
+        disallow: ["/practice-tests/*/*/start"],
       },
     ],
     sitemap: "https://www.nishaglobaleducation.com/sitemap.xml",

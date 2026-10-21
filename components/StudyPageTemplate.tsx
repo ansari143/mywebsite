@@ -36,8 +36,8 @@ export default function StudyPageTemplate({ guide }: { guide: CountryGuide }) {
           <Link href="/global-careers" className="site-btn-primary px-5 py-3 text-center">
             Explore Global Careers
           </Link>
-          <Link href="/tests" className="site-btn-secondary px-5 py-3 text-center">
-            Take Free Career Test
+          <Link href="/practice-tests" className="site-btn-secondary px-5 py-3 text-center">
+            Practise for IELTS and TOEFL
           </Link>
         </div>
       </section>

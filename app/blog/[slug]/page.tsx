@@ -28,7 +28,7 @@ function getCategoryInternalLink(category: string) {
   }
 
   if (category === "USA Careers" || category === "Career Guidance") {
-    return "/tests";
+    return "/global-careers";
   }
 
   if (category === "Scholarships") {
@@ -344,9 +344,9 @@ export default async function BlogDetailPage({ params }: BlogPageParams) {
           title="Take your next step now"
           description="Use these actions to convert reading into progress. Every path below connects to practical tools and guides on Nishaglobal Education."
           links={[
-            { href: "/tests", label: "Take a Free Career Test" },
+            { href: "/skills", label: "Explore AI Skills" },
             { href: "/study-abroad", label: "Explore Study Abroad Guides" },
-            { href: "/practice-tests", label: "Practice Entrance Tests" },
+            { href: "/practice-tests", label: "Practise IELTS, TOEFL and AI Skills" },
             { href: "/blog", label: "Read More Career Blogs" },
           ]}
         />

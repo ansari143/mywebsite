@@ -107,11 +107,11 @@ export default function PrivacyPolicyPage() {
       </section>
 
       <section className="rounded-3xl border border-slate-700 bg-[#111827] p-6 shadow-sm sm:p-8">
-        <h2 className="text-2xl font-bold text-white">Career Tests and Educational Inputs</h2>
+        <h2 className="text-2xl font-bold text-white">Practice Tests and Educational Inputs</h2>
 
         <p className="mt-4 text-sm leading-7 text-slate-300 sm:text-base">
-          When you use career tests or tools on this website, your inputs are used only to generate
-          general guidance and recommendations. These results are for informational purposes only and
+          When you use practice tests or tools on this website, your inputs are used only to show
+          scores, explanations and general guidance. These results are for informational purposes only and
           do not represent professional advice, official evaluation, or guaranteed outcomes.
         </p>
       </section>

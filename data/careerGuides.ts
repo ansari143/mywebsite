@@ -38,7 +38,7 @@ export const careerGuides: CareerGuide[] = [
               "Healthcare & Medicine",
               "High - Aging populations worldwide",
               "Medical degrees, clinical certifications, patient communication",
-              "An Indian doctor practicing in Canada's NHS-equivalent system after passing local exams",
+              "An internationally trained doctor practicing in Canada's NHS-equivalent system after passing local exams",
               "Lengthy licensing processes, language barriers in patient care, immigration quotas"
             ],
             [
@@ -187,8 +187,8 @@ export const careerGuides: CareerGuide[] = [
             href: "/study-abroad"
           },
           secondary: {
-            text: "Take Career Readiness Assessment",
-            href: "/tests"
+            text: "Practise for IELTS and TOEFL",
+            href: "/practice-tests"
           }
         }
       }
@@ -380,8 +380,8 @@ export const careerGuides: CareerGuide[] = [
             href: "/global-careers"
           },
           secondary: {
-            text: "Assess Your Career Readiness",
-            href: "/tests"
+            text: "Test Your AI Skills",
+            href: "/practice-tests/ai-skills"
           }
         }
       }
@@ -497,7 +497,7 @@ export const careerGuides: CareerGuide[] = [
             step: "01",
             title: "Conduct Personal Readiness Assessment",
             description: "Evaluate your motivations, financial situation, academic goals, and support systems. Consider family circumstances, health conditions, and willingness to adapt to new cultures. Take online quizzes to assess your expatriate potential.",
-            example: "A student from India assessing whether they're ready for Canadian winters and individualistic culture versus preferring warmer, community-oriented environments."
+            example: "A student from a warm-climate country assessing whether they're ready for Canadian winters and individualistic culture versus preferring warmer, community-oriented environments."
           },
           {
             step: "02",
@@ -599,8 +599,8 @@ export const careerGuides: CareerGuide[] = [
             href: "/study-abroad"
           },
           secondary: {
-            text: "Take Study Readiness Assessment",
-            href: "/tests"
+            text: "Practise for IELTS and TOEFL",
+            href: "/practice-tests"
           }
         }
       }

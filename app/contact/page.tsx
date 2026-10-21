@@ -36,14 +36,14 @@ export default function ContactPage() {
         "@type": "ContactPoint",
         contactType: "customer support",
         email: "nishaglobaleducation@gmail.com",
-        availableLanguage: ["English", "Hindi"],
+        availableLanguage: ["English"],
         areaServed: "Worldwide",
       },
       {
         "@type": "ContactPoint",
         contactType: "sales",
         email: "nishaglobaleducation@gmail.com",
-        availableLanguage: ["English", "Hindi"],
+        availableLanguage: ["English"],
         areaServed: "Worldwide",
       },
     ],
@@ -69,10 +69,9 @@ export default function ContactPage() {
           <p className="mt-4 text-sm leading-7 text-slate-700 sm:text-base">
             Nishaglobal Education supports students, parents, and learners who
             are exploring career options worldwide. You can contact us for
-            stream selection after 10th or 12th, study abroad guidance, global
-            career pathways, skill learning, scholarships, admissions, aviation
-            careers, resource support, collaborations, and advertising
-            enquiries.
+            IELTS and TOEFL preparation, AI skills, study abroad guidance,
+            global career pathways, scholarships, admissions, aviation careers,
+            collaborations, and advertising enquiries.
           </p>
 
           <p className="mt-3 text-sm leading-7 text-slate-700 sm:text-base">
@@ -218,8 +217,8 @@ export default function ContactPage() {
                   Select a topic
                 </option>
                 <option value="Career Guidance">Career Guidance</option>
-                <option value="After 10th Guidance">After 10th Guidance</option>
-                <option value="After 12th Guidance">After 12th Guidance</option>
+                <option value="IELTS or TOEFL Preparation">IELTS or TOEFL Preparation</option>
+                <option value="AI Skills">AI Skills</option>
                 <option value="Study Abroad Guidance">Study Abroad Guidance</option>
                 <option value="Study in USA">Study in USA</option>
                 <option value="Study in Canada">Study in Canada</option>
@@ -306,11 +305,11 @@ export default function ContactPage() {
               What You Can Contact Us About
             </h2>
             <ul className="mt-3 space-y-2 text-sm leading-7 text-slate-700">
-              <li>• Stream selection after 10th or 12th</li>
+              <li>• IELTS and TOEFL preparation</li>
               <li>• Study abroad options by country</li>
               <li>• Scholarships and admission guidance</li>
               <li>• Global career paths and job direction</li>
-              <li>• Aviation, nursing, engineering, commerce, and more</li>
+              <li>• AI skills and AI job interview preparation</li>
               <li>• High-demand skills and future-ready learning</li>
               <li>• Partnerships, advertising, and collaboration</li>
             </ul>

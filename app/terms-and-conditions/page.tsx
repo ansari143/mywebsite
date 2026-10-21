@@ -56,7 +56,7 @@ export default function TermsAndConditionsPage() {
 
   <h2 className="font-semibold text-white">Purpose of the Website</h2>
   <p>
-    Nishaglobal Education is a global career guidance platform providing career tests,
+    Nishaglobal Education is a global education platform providing practice tests, AI skills content,
     study abroad information, educational resources, blog articles, and skill-based content.
     The platform is designed for informational and educational purposes only.
   </p>
@@ -70,7 +70,7 @@ export default function TermsAndConditionsPage() {
 
   <h2 className="font-semibold text-white">No Guarantee of Outcome</h2>
   <p>
-    All content including career tests, recommendations, country guides, eligibility criteria,
+    All content including practice tests, recommendations, country guides, eligibility criteria,
     fee estimates, salary examples, scholarships, and blog content is provided for guidance only.
   </p>
 
@@ -89,9 +89,9 @@ export default function TermsAndConditionsPage() {
     before making academic, financial, or career decisions.
   </p>
 
-  <h2 className="font-semibold text-white">Use of Career Tests and Content</h2>
+  <h2 className="font-semibold text-white">Use of Practice Tests and Content</h2>
   <p>
-    Career tests and recommendations are designed to provide general insights based on user input.
+    Practice tests and recommendations are designed to provide general insights based on user input.
     These results are not definitive evaluations and should not be treated as guaranteed outcomes.
   </p>
 
