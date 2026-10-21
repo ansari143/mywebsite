@@ -35,7 +35,18 @@ const sections = [
 
 export default function HomePage() {
   const latestPosts = getLatestBlogs(3);
-  const courseVideoCount = allCourseVideos().length;
+  const courseVideos = allCourseVideos();
+  const courseHref = `/courses/${COURSE.slug}`;
+  // Oldest first, so the server-rendered default (the last item) is the newest upload.
+  const featuredVideos: FeaturedVideo[] = [...courseVideos]
+    .sort((a, b) => new Date(a.video.uploadDate).getTime() - new Date(b.video.uploadDate).getTime())
+    .map(({ chapter, video, index }) => ({
+      slug: video.slug,
+      title: video.title,
+      videoId: video.videoId,
+      summary: video.summary,
+      label: `Chapter ${chapter.number}, Video ${index + 1}`,
+    }));
   const setCount = (slug: string) => practiceSets.filter((set) => set.category === slug && set.isLive !== false).length;
 
   return (
@@ -93,20 +104,6 @@ export default function HomePage() {
             </Link>
           ))}
         </div>
-      </section>
-
-      <section className="site-section flex flex-col gap-4 border-blue-200 bg-blue-50 lg:flex-row lg:items-center lg:justify-between">
-        <div>
-          <p className="text-sm font-semibold uppercase tracking-wide text-blue-700">Free video course</p>
-          <h2 className="mt-1 text-2xl font-bold text-slate-900">{COURSE.title}</h2>
-          <p className="mt-2 text-sm leading-7 text-slate-700 sm:text-base">
-            {courseChapters.length} chapters, from AI basics to production multi-agent systems. {courseVideoCount} video
-            {courseVideoCount === 1 ? "" : "s"} out now, with more lessons coming chapter by chapter.
-          </p>
-        </div>
-        <Link href={`/courses/${COURSE.slug}`} className="site-btn-primary shrink-0 px-6 py-3">
-          Watch the course →
-        </Link>
       </section>
 
       <section className="site-section flex flex-col gap-4 border-emerald-200 bg-emerald-50 lg:flex-row lg:items-center lg:justify-between">
