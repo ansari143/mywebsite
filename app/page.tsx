@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import BlogCard from "@/components/BlogCard";
+import HomeFeaturedVideo, { type FeaturedVideo } from "@/components/HomeFeaturedVideo";
 import { getLatestBlogs } from "@/data/blogs";
 import { practiceCategories, practiceSets } from "@/data/practiceTests";
 import { DAILY_EXAMS } from "@/lib/dailyPractice";
@@ -63,6 +64,16 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {featuredVideos.length > 0 && (
+        <section className="site-section border-blue-200 bg-blue-50">
+          <HomeFeaturedVideo videos={featuredVideos} courseHref={courseHref} firstHref={`${courseHref}/${courseVideos[0].video.slug}`} />
+          <p className="mt-5 text-sm text-slate-600">
+            {COURSE.title}: {courseChapters.length} chapters, {courseVideos.length} video
+            {courseVideos.length === 1 ? "" : "s"} out now, with more lessons coming chapter by chapter.
+          </p>
+        </section>
+      )}
 
       <section className="site-section">
         <h2 className="text-2xl font-bold text-slate-900">Practice tests</h2>
