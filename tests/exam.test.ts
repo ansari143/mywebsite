@@ -28,7 +28,13 @@ describe("official-format tests", () => {
       const where = `${set.slug} Q${number}`;
       expect(question.prompt.trim(), `${where}: prompt`).not.toBe("");
       expect(question.explanation.trim(), `${where}: explanation`).not.toBe("");
-      if (group.type === "completion") {
+      if (group.type === "words") {
+        const [missing, full] = acceptedAnswers(question);
+        const shown = question.prompt.replace(/_+$/, "");
+        expect(shown + missing, `${where}: word parts`).toBe(full);
+        expect(question.prompt.length - shown.length, `${where}: gap length`).toBe(missing.length);
+        expect(group.text, `${where}: gap missing from paragraph`).toContain(`{{${question.id}}}`);
+      } else if (group.type === "completion") {
         expect(group.wordLimit, `${where}: word limit`).toBeGreaterThan(0);
         for (const answer of acceptedAnswers(question)) {
           expect(wordCount(answer), `${where}: "${answer}" over limit`).toBeLessThanOrEqual(group.wordLimit!);
@@ -72,6 +78,33 @@ describe("official-format tests", () => {
         }
       }
     }
+  });
+
+  it("cover the TOEFL 2026 task types", () => {
+    const toefl = examSets.filter((s) => s.category === "toefl");
+    expect(toefl.filter((s) => s.practiceGroup === "toefl-reading").length).toBeGreaterThanOrEqual(2);
+    expect(toefl.filter((s) => s.practiceGroup === "toefl-listening").length).toBeGreaterThanOrEqual(2);
+    for (const set of toefl) {
+      expect(set.exam!.scoring).toBe("toefl");
+      const titles = set.exam!.sections.map((section) => section.title).join(" ");
+      if (set.practiceGroup === "toefl-reading") {
+        for (const task of ["Complete the Words", "Daily Life", "Academic Passage"]) expect(titles).toContain(task);
+      } else {
+        for (const task of ["Responses", "Conversation", "Announcement", "Academic Talk"]) expect(titles).toContain(task);
+        expect(set.exam!.audioFlow).toBe("per-section");
+      }
+    }
+  });
+
+  it("spread correct answers across A-D in TOEFL choice questions", () => {
+    const counts: Record<string, number> = { A: 0, B: 0, C: 0, D: 0 };
+    for (const set of examSets.filter((s) => s.category === "toefl")) {
+      for (const { group, question } of numberedQuestions(set.exam!)) {
+        if (group.type === "mcq") counts[acceptedAnswers(question)[0]] += 1;
+      }
+    }
+    const total = Object.values(counts).reduce((a, b) => a + b, 0);
+    for (const letter of "ABCD") expect(counts[letter] / total, `share of ${letter}`).toBeGreaterThan(0.15);
   });
 
   it("label maps only with spots that are drawn", () => {
@@ -124,6 +157,12 @@ describe("band estimate", () => {
   it("is stricter for General Training Reading", () => {
     expect(estimateBand("ielts-general-reading", 30, 40)).toBe(6);
     expect(estimateBand("ielts-general-reading", 34, 40)).toBe(7);
+  });
+
+  it("gives a rough TOEFL 1-6 band", () => {
+    expect(estimateBand("toefl", 40, 40)).toBe(6);
+    expect(estimateBand("toefl", 30, 40)).toBe(4.5);
+    expect(estimateBand("toefl", 0, 40)).toBe(1);
   });
 
   it("is not given for non-IELTS sets", () => {

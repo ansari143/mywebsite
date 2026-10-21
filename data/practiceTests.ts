@@ -2,6 +2,7 @@
 import type { ExamTest } from "@/lib/exam";
 import { ieltsReadingTests } from "@/data/ieltsReading";
 import { ieltsListeningTests } from "@/data/ieltsListening";
+import { toeflTests } from "@/data/toefl2026";
 
 export type PracticeCategory = "ielts" | "toefl" | "ai-skills" | "aviation";
 
@@ -49,13 +50,6 @@ type IeltsPracticeGroupKey =
   | "ielts-general-reading"
   | "ielts-writing"
   | "ielts-speaking";
-
-type ToeflPracticeGroupKey =
-  | "toefl-reading"
-  | "toefl-listening"
-  | "toefl-speaking"
-  | "toefl-writing"
-  | "toefl-integrated";
 
 export type PracticeCategoryMeta = {
   slug: PracticeCategory;
@@ -136,71 +130,33 @@ const ieltsPracticeGroupMeta = [
   },
 ];
 
+
 const toeflPracticeGroupMeta = [
   {
     key: "toefl-reading" as const,
-    title: "TOEFL Reading Practice",
+    title: "TOEFL Reading (2026 format)",
     shortName: "Reading",
     description:
-      "TOEFL iBT reading practice focused on passage logic, inference, vocabulary in context, and evidence-based answer choice.",
-    duration: "About 35 minutes in the TOEFL iBT Reading section.",
-    format: "20 questions from 2 academic passages (practice-style)",
+      "Reading in the format used since January 2026: Complete the Words, Read in Daily Life and Read an Academic Passage.",
+    duration: "About 30 minutes in the real TOEFL iBT Reading section.",
+    format: "About 50 questions in two modules in the real test; 40 questions in two modules here",
     bestFor:
-      "Students preparing for university-focused English tests and needing stronger academic reading speed and accuracy.",
+      "Students applying to universities that accept TOEFL iBT, and anyone preparing for the new task types.",
     note:
-      "These are original practice sets designed to improve skill readiness. Always verify current ETS format before exam booking.",
+      "In the real test, Reading is adaptive: the second module gets easier or harder depending on how you do in the first. These practice tests use two fixed modules. Results show a rough 1–6 band.",
   },
   {
     key: "toefl-listening" as const,
-    title: "TOEFL Listening Practice",
+    title: "TOEFL Listening (2026 format)",
     shortName: "Listening",
     description:
-      "TOEFL-style listening practice for lectures and campus conversations, with detail tracking and speaker-intent questions.",
-    duration: "About 36 minutes in the TOEFL iBT Listening section.",
-    format: "28 questions from lectures and conversations (practice-style)",
+      "Listening in the format used since January 2026, with audio: Listen and Choose a Response, conversations, announcements and academic talks.",
+    duration: "About 29 minutes in the real TOEFL iBT Listening section.",
+    format: "About 47 questions in two modules in the real test; 36 questions in two modules here",
     bestFor:
-      "Learners who miss detail while listening, confuse speaker purpose, or struggle with note-based answering under time pressure.",
+      "Students who need practice with campus conversations, short responses and academic talks in different English accents.",
     note:
-      "This set uses transcript-style prompts for focused comprehension training and answer strategy improvement.",
-  },
-  {
-    key: "toefl-speaking" as const,
-    title: "TOEFL Speaking Practice",
-    shortName: "Speaking",
-    description:
-      "TOEFL speaking strategy practice for independent and integrated tasks with structure, clarity, and timed response flow.",
-    duration: "About 16 minutes in the TOEFL iBT Speaking section.",
-    format: "4 speaking tasks in the real test; objective strategy practice here",
-    bestFor:
-      "Students who need stronger speaking structure, concise delivery, and better integration of reading/listening points in responses.",
-    note:
-      "Use these sets with voice recording to improve content quality, fluency control, and response organization.",
-  },
-  {
-    key: "toefl-writing" as const,
-    title: "TOEFL Writing Practice",
-    shortName: "Writing",
-    description:
-      "TOEFL writing strategy practice for integrated and academic discussion tasks, coherence, support quality, and grammar accuracy.",
-    duration: "About 29 minutes in the TOEFL iBT Writing section.",
-    format: "2 writing tasks in the real test; objective strategy practice here",
-    bestFor:
-      "Candidates who write generic answers, miss evidence usage, or need clearer organization and argument support.",
-    note:
-      "These questions train writing decisions and structure awareness before full written response evaluation.",
-  },
-  {
-    key: "toefl-integrated" as const,
-    title: "TOEFL Integrated Skills Practice",
-    shortName: "Integrated Skills",
-    description:
-      "Cross-skill TOEFL practice combining reading, listening, speaking, and writing decision logic in exam-like scenarios.",
-    duration: "Varies by task; built for mixed timed strategy practice.",
-    format: "Integrated scenario questions across multiple TOEFL task types",
-    bestFor:
-      "Students targeting balanced score improvement across all sections, especially integrated task performance.",
-    note:
-      "Integrated skill quality strongly affects score consistency, so regular mixed-task practice is essential.",
+      "Audio uses your browser's built-in voices. In timed mode each recording plays once and its questions appear when it ends, as in the real test. Listening is adaptive in the real test; these use fixed modules.",
   },
 ];
 
@@ -477,454 +433,6 @@ function createIeltsPracticeSet(
   };
 }
 
-function createToeflReadingQuestions(setNumber: number): PracticeQuestion[] {
-  const topics = [
-    {
-      skill: "main idea",
-      best: "Identify the passage's central claim before checking details",
-      weak: "Choose the first familiar sentence",
-      keyword: "overall argument",
-    },
-    {
-      skill: "inference",
-      best: "Choose the option best supported by the passage evidence",
-      weak: "Use outside personal knowledge",
-      keyword: "evidence-based inference",
-    },
-    {
-      skill: "vocabulary in context",
-      best: "Use surrounding sentence meaning to infer the target word",
-      weak: "Pick the shortest option quickly",
-      keyword: "context clues",
-    },
-    {
-      skill: "reference questions",
-      best: "Find the exact noun phrase that pronouns refer to",
-      weak: "Guess from general topic only",
-      keyword: "pronoun tracking",
-    },
-    {
-      skill: "paragraph purpose",
-      best: "Ask why this paragraph exists in the argument structure",
-      weak: "Memorize one line without purpose",
-      keyword: "text function",
-    },
-  ] as const;
-
-  return topics.flatMap((topic, round) => {
-    const seed = setNumber * 710 + round * 10;
-    return [
-      createGeneratedQuestion(
-        `toefl-reading-${setNumber}-${round + 1}`,
-        `In TOEFL Reading, what is the best approach for ${topic.skill} questions?`,
-        topic.best,
-        [topic.weak, "Skip the passage and read options only", "Answer before checking evidence"],
-        `For ${topic.skill}, the strongest method is to focus on ${topic.keyword}.`,
-        "reading strategy",
-        "easy",
-        seed + 1
-      ),
-      createGeneratedQuestion(
-        `toefl-reading-${setNumber}-${round + 11}`,
-        `Which mistake most often lowers accuracy in ${topic.skill} questions?`,
-        topic.weak,
-        [topic.best, "Marking key evidence lines", "Re-checking final choice against text"],
-        `${topic.weak} commonly reduces score consistency in TOEFL reading.`,
-        "reading error control",
-        "medium",
-        seed + 2
-      ),
-    ];
-  });
-}
-
-function createToeflListeningQuestions(setNumber: number): PracticeQuestion[] {
-  const topics = [
-    {
-      skill: "lecture detail",
-      best: "Note speaker transitions and supporting examples",
-      weak: "Write every word without structure",
-      keyword: "organized note-taking",
-    },
-    {
-      skill: "speaker purpose",
-      best: "Track why the speaker says each key point",
-      weak: "Focus only on isolated vocabulary",
-      keyword: "intent recognition",
-    },
-    {
-      skill: "conversation problem-solution",
-      best: "Identify the student's problem and recommended next step",
-      weak: "Ignore solution details",
-      keyword: "problem-solution mapping",
-    },
-    {
-      skill: "attitude and tone",
-      best: "Use word choice and emphasis to infer attitude",
-      weak: "Assume neutral tone always",
-      keyword: "tone inference",
-    },
-    {
-      skill: "listening recall",
-      best: "Review notes mentally before selecting answers",
-      weak: "Guess immediately without checking notes",
-      keyword: "recall verification",
-    },
-  ] as const;
-
-  return topics.flatMap((topic, round) => {
-    const seed = setNumber * 720 + round * 10;
-    return [
-      createGeneratedQuestion(
-        `toefl-listening-${setNumber}-${round + 1}`,
-        `What is the strongest listening habit for TOEFL ${topic.skill} tasks?`,
-        topic.best,
-        [topic.weak, "Pause frequently and lose context", "Ignore signpost words"],
-        `Better TOEFL listening comes from ${topic.keyword} and active structure tracking.`,
-        "listening strategy",
-        "easy",
-        seed + 1
-      ),
-      createGeneratedQuestion(
-        `toefl-listening-${setNumber}-${round + 11}`,
-        `Which error most often weakens ${topic.skill} performance?`,
-        topic.weak,
-        [topic.best, "Checking notes before final answer", "Separating main points from examples"],
-        `${topic.weak} increases careless mistakes in listening sections.`,
-        "listening error control",
-        "medium",
-        seed + 2
-      ),
-    ];
-  });
-}
-
-function createToeflSpeakingQuestions(setNumber: number): PracticeQuestion[] {
-  const topics = [
-    {
-      task: "independent speaking",
-      best: "State your position quickly, then support it with one clear example",
-      weak: "Spend all time on background without answering directly",
-      keyword: "direct response",
-    },
-    {
-      task: "integrated speaking",
-      best: "Summarize both sources accurately before giving conclusion",
-      weak: "Ignore one source and give personal opinion only",
-      keyword: "source integration",
-    },
-    {
-      task: "timed speaking",
-      best: "Use a short template: point, reason, example, close",
-      weak: "Start speaking without any structure",
-      keyword: "response structure",
-    },
-    {
-      task: "delivery",
-      best: "Keep pace steady and pronunciation clear",
-      weak: "Rush every line with unclear stress",
-      keyword: "speech clarity",
-    },
-    {
-      task: "content quality",
-      best: "Use relevant detail instead of generic statements",
-      weak: "Repeat the same line in different words",
-      keyword: "content development",
-    },
-  ] as const;
-
-  return topics.flatMap((topic, round) => {
-    const seed = setNumber * 730 + round * 10;
-    return [
-      createGeneratedQuestion(
-        `toefl-speaking-${setNumber}-${round + 1}`,
-        `For TOEFL ${topic.task}, what is the strongest answer strategy?`,
-        topic.best,
-        [topic.weak, "Memorize one answer for all prompts", "Use complex words without control"],
-        `Higher speaking scores rely on ${topic.keyword} and relevant support.`,
-        "speaking strategy",
-        "easy",
-        seed + 1
-      ),
-      createGeneratedQuestion(
-        `toefl-speaking-${setNumber}-${round + 11}`,
-        `Which issue most often lowers score in ${topic.task}?`,
-        topic.weak,
-        [topic.best, "Planning keywords before speaking", "Reviewing recording after mock"],
-        `${topic.weak} usually reduces clarity and score reliability.`,
-        "speaking mistakes",
-        "medium",
-        seed + 2
-      ),
-    ];
-  });
-}
-
-function createToeflWritingQuestions(setNumber: number): PracticeQuestion[] {
-  const topics = [
-    {
-      task: "integrated writing",
-      best: "Present how listening points challenge or support reading points",
-      weak: "Copy full reading lines without synthesis",
-      keyword: "comparison mapping",
-    },
-    {
-      task: "academic discussion task",
-      best: "Take one clear stance and support it with specific reasoning",
-      weak: "Give vague agreement without support",
-      keyword: "clear argument",
-    },
-    {
-      task: "coherence",
-      best: "Use logical sequencing and paragraph separation",
-      weak: "Jump between unrelated ideas",
-      keyword: "logical organization",
-    },
-    {
-      task: "evidence use",
-      best: "Use concrete support instead of generic claims",
-      weak: "State opinion repeatedly without proof",
-      keyword: "supported claims",
-    },
-    {
-      task: "language accuracy",
-      best: "Prioritize correct grammar and precise vocabulary",
-      weak: "Force advanced words incorrectly",
-      keyword: "accuracy first",
-    },
-  ] as const;
-
-  return topics.flatMap((topic, round) => {
-    const seed = setNumber * 740 + round * 10;
-    return [
-      createGeneratedQuestion(
-        `toefl-writing-${setNumber}-${round + 1}`,
-        `In TOEFL ${topic.task}, what should be prioritized first?`,
-        topic.best,
-        [topic.weak, "Write as long as possible without planning", "Avoid paragraph breaks"],
-        `Better writing scores come from ${topic.keyword} and direct task response.`,
-        "writing strategy",
-        "easy",
-        seed + 1
-      ),
-      createGeneratedQuestion(
-        `toefl-writing-${setNumber}-${round + 11}`,
-        `Which mistake most often harms ${topic.task} quality?`,
-        topic.weak,
-        [topic.best, "Checking task requirement before finishing", "Using clear transitions"],
-        `${topic.weak} commonly lowers writing clarity and coherence.`,
-        "writing error control",
-        "medium",
-        seed + 2
-      ),
-    ];
-  });
-}
-
-function createToeflIntegratedSkillQuestions(setNumber: number): PracticeQuestion[] {
-  const topics = [
-    {
-      area: "read-listen synthesis",
-      best: "Track agreements and contradictions between sources",
-      weak: "Treat each source separately without linkage",
-      keyword: "cross-source linking",
-    },
-    {
-      area: "note-to-answer conversion",
-      best: "Convert notes into structured points before answering",
-      weak: "Read notes randomly while speaking",
-      keyword: "structured recall",
-    },
-    {
-      area: "time management",
-      best: "Allocate prep, response, and review time deliberately",
-      weak: "Use most time on one early question",
-      keyword: "time balance",
-    },
-    {
-      area: "accuracy under pressure",
-      best: "Confirm claim-source match before final answer",
-      weak: "Guess when evidence is available",
-      keyword: "evidence check",
-    },
-    {
-      area: "score consistency",
-      best: "Practice mixed tasks in one session weekly",
-      weak: "Practice only one easy task type repeatedly",
-      keyword: "mixed-task routine",
-    },
-  ] as const;
-
-  return topics.flatMap((topic, round) => {
-    const seed = setNumber * 750 + round * 10;
-    return [
-      createGeneratedQuestion(
-        `toefl-integrated-${setNumber}-${round + 1}`,
-        `For TOEFL ${topic.area}, which strategy gives the strongest outcome?`,
-        topic.best,
-        [topic.weak, "Ignore timing and focus only on one skill", "Use one fixed template for all tasks"],
-        `${topic.keyword} is essential for stable integrated-task performance.`,
-        "integrated strategy",
-        "easy",
-        seed + 1
-      ),
-      createGeneratedQuestion(
-        `toefl-integrated-${setNumber}-${round + 11}`,
-        `What is the most common score-limiting mistake in ${topic.area}?`,
-        topic.weak,
-        [topic.best, "Linking evidence to claim clearly", "Reviewing weak integrated tasks after mock"],
-        `${topic.weak} weakens response quality in integrated TOEFL tasks.`,
-        "integrated mistakes",
-        "medium",
-        seed + 2
-      ),
-    ];
-  });
-}
-
-function createToeflPracticeSet(
-  key: ToeflPracticeGroupKey,
-  setNumber: number
-): PracticeSet {
-  const baseMeta: Record<
-    ToeflPracticeGroupKey,
-    {
-      title: string;
-      slug: string;
-      description: string;
-      minutes: number;
-      level: "beginner" | "intermediate" | "advanced";
-      intro: string;
-      sectionLabel: string;
-      keywords: string[];
-    }
-  > = {
-    "toefl-reading": {
-      title: `TOEFL Reading Practice Test - Set ${setNumber}`,
-      slug: `toefl-reading-practice-test-${setNumber}`,
-      description:
-        "TOEFL reading practice with passage logic, inference, vocabulary in context, and evidence-based answer selection.",
-      minutes: 30,
-      level: "beginner",
-      intro:
-        "Use this set to strengthen academic reading speed and answer-justification quality for TOEFL preparation.",
-      sectionLabel: "Reading Practice",
-      keywords: [
-        "TOEFL reading practice",
-        "TOEFL iBT reading questions",
-        "TOEFL passage strategy",
-        "TOEFL reading answers",
-        `TOEFL reading set ${setNumber}`,
-      ],
-    },
-    "toefl-listening": {
-      title: `TOEFL Listening Practice Test - Set ${setNumber}`,
-      slug: `toefl-listening-practice-test-${setNumber}`,
-      description:
-        "TOEFL listening practice for lecture and conversation questions with note-based decision training.",
-      minutes: 30,
-      level: "beginner",
-      intro:
-        "Use this set to improve listening focus, note quality, and answer confidence under timed conditions.",
-      sectionLabel: "Listening Practice",
-      keywords: [
-        "TOEFL listening practice",
-        "TOEFL iBT listening questions",
-        "TOEFL listening mock",
-        "TOEFL note taking",
-        `TOEFL listening set ${setNumber}`,
-      ],
-    },
-    "toefl-speaking": {
-      title: `TOEFL Speaking Practice Test - Set ${setNumber}`,
-      slug: `toefl-speaking-practice-test-${setNumber}`,
-      description:
-        "TOEFL speaking strategy practice for independent and integrated response quality, structure, and delivery.",
-      minutes: 20,
-      level: "intermediate",
-      intro:
-        "Use this set to improve response structure, clarity, and timing before live speaking recording rounds.",
-      sectionLabel: "Speaking Practice",
-      keywords: [
-        "TOEFL speaking practice",
-        "TOEFL speaking strategy",
-        "TOEFL integrated speaking",
-        "TOEFL speaking answers",
-        `TOEFL speaking set ${setNumber}`,
-      ],
-    },
-    "toefl-writing": {
-      title: `TOEFL Writing Practice Test - Set ${setNumber}`,
-      slug: `toefl-writing-practice-test-${setNumber}`,
-      description:
-        "TOEFL writing strategy practice for integrated writing and academic discussion response quality.",
-      minutes: 25,
-      level: "intermediate",
-      intro:
-        "Use this set to improve task response, coherence, evidence usage, and grammar control in TOEFL writing tasks.",
-      sectionLabel: "Writing Practice",
-      keywords: [
-        "TOEFL writing practice",
-        "TOEFL integrated writing",
-        "TOEFL writing strategy",
-        "TOEFL writing answers",
-        `TOEFL writing set ${setNumber}`,
-      ],
-    },
-    "toefl-integrated": {
-      title: `TOEFL Integrated Skills Practice Test - Set ${setNumber}`,
-      slug: `toefl-integrated-skills-practice-test-${setNumber}`,
-      description:
-        "TOEFL integrated-skills practice combining reading, listening, speaking, and writing strategy decisions.",
-      minutes: 28,
-      level: "intermediate",
-      intro:
-        "Use this set to build score consistency across mixed TOEFL task types, especially integrated prompts.",
-      sectionLabel: "Integrated Skills Practice",
-      keywords: [
-        "TOEFL integrated skills",
-        "TOEFL mixed practice",
-        "TOEFL iBT integrated tasks",
-        "TOEFL preparation online",
-        `TOEFL integrated set ${setNumber}`,
-      ],
-    },
-  };
-
-  const config = baseMeta[key];
-  const questions =
-    key === "toefl-reading"
-      ? createToeflReadingQuestions(setNumber)
-      : key === "toefl-listening"
-        ? createToeflListeningQuestions(setNumber)
-        : key === "toefl-speaking"
-          ? createToeflSpeakingQuestions(setNumber)
-          : key === "toefl-writing"
-            ? createToeflWritingQuestions(setNumber)
-            : createToeflIntegratedSkillQuestions(setNumber);
-
-  return {
-    id: `${key}-set-${setNumber}`,
-    slug: config.slug,
-    category: "toefl",
-    practiceGroup: key,
-    title: config.title,
-    description: config.description,
-    examType: "TOEFL iBT",
-    sectionLabel: config.sectionLabel,
-    level: config.level,
-    questionCount: questions.length,
-    estimatedMinutes: config.minutes,
-    seoTitle: `${config.title} | Nishaglobal Education`,
-    seoDescription: `${config.description} Practice with explanation-based guidance for stronger TOEFL readiness.`,
-    keywords: config.keywords,
-    intro: config.intro,
-    isOriginal: true,
-    isLive: true,
-    questions,
-  };
-}
-
 export const practiceCategories: PracticeCategoryMeta[] = [
   {
     slug: "ielts",
@@ -943,10 +451,10 @@ export const practiceCategories: PracticeCategoryMeta[] = [
     title: "TOEFL Practice Tests",
     shortTitle: "TOEFL",
     description:
-      "Free TOEFL iBT practice tests for Reading, Listening, Speaking, Writing, and Integrated Skills with explanation-based guidance and section-focused preparation.",
+      "Free TOEFL iBT practice tests in the January 2026 format: Reading (Complete the Words, Read in Daily Life, Academic Passage) and Listening with audio, with a 1–6 band estimate.",
     heroTitle: "TOEFL Practice Tests with Answers and Explanations",
     heroText:
-      "Use these English-only TOEFL practice tests to prepare for study abroad admission goals with section-based practice and integrated task strategy.",
+      "Practise the new TOEFL iBT task types with timed tests, audio and explanations for every answer.",
     ctaHref: "/study-abroad",
     ctaLabel: "Explore Study Abroad Guidance",
   },
@@ -975,6 +483,34 @@ export const practiceCategories: PracticeCategoryMeta[] = [
     ctaLabel: "Start Aviation Practice",
   },
 ];
+
+const toeflPracticeSets: PracticeSet[] = toeflTests.map((item) => ({
+  id: `toefl-${item.section}-2026-${item.number}`,
+  slug: `toefl-${item.section}-practice-test-${item.number}`,
+  category: "toefl",
+  practiceGroup: `toefl-${item.section}`,
+  title: item.title,
+  description: item.description,
+  examType: "TOEFL iBT",
+  sectionLabel: item.section === "reading" ? "Reading (2026 format)" : "Listening (2026 format)",
+  level: "intermediate",
+  questionCount: item.test.sections.reduce((n, section) => n + section.groups.reduce((m, group) => m + group.questions.length, 0), 0),
+  estimatedMinutes: item.test.durationMinutes,
+  seoTitle: `${item.title} with Answers`,
+  seoDescription: `${item.description} Free, with explanations and a rough 1–6 band estimate.`,
+  keywords: [
+    `TOEFL ${item.section} practice test 2026`,
+    item.section === "reading" ? "TOEFL complete the words practice" : "TOEFL listen and choose a response practice",
+    "new TOEFL format 2026",
+    "TOEFL 1-6 band score",
+    ...item.topics,
+  ],
+  intro: item.description,
+  isOriginal: true,
+  isLive: true,
+  questions: [],
+  exam: item.test,
+}));
 
 const ieltsListeningPracticeSets: PracticeSet[] = ieltsListeningTests.map((item) => ({
   id: `ielts-listening-${item.number}`,
@@ -5116,6 +4652,7 @@ export const practiceSets: PracticeSet[] = [
     ],
   },
   ...ieltsListeningPracticeSets,
+  ...toeflPracticeSets,
   ...ieltsReadingPracticeSets,
   createIeltsPracticeSet("ielts-writing", 1),
   createIeltsPracticeSet("ielts-writing", 2),
@@ -5127,46 +4664,6 @@ export const practiceSets: PracticeSet[] = [
   createIeltsPracticeSet("ielts-speaking", 3),
   createIeltsPracticeSet("ielts-speaking", 4),
   createIeltsPracticeSet("ielts-speaking", 5),
-  createToeflPracticeSet("toefl-reading", 1),
-  createToeflPracticeSet("toefl-reading", 2),
-  createToeflPracticeSet("toefl-reading", 3),
-  createToeflPracticeSet("toefl-reading", 4),
-  createToeflPracticeSet("toefl-reading", 5),
-  createToeflPracticeSet("toefl-reading", 6),
-  createToeflPracticeSet("toefl-reading", 7),
-  createToeflPracticeSet("toefl-reading", 8),
-  createToeflPracticeSet("toefl-listening", 1),
-  createToeflPracticeSet("toefl-listening", 2),
-  createToeflPracticeSet("toefl-listening", 3),
-  createToeflPracticeSet("toefl-listening", 4),
-  createToeflPracticeSet("toefl-listening", 5),
-  createToeflPracticeSet("toefl-listening", 6),
-  createToeflPracticeSet("toefl-listening", 7),
-  createToeflPracticeSet("toefl-listening", 8),
-  createToeflPracticeSet("toefl-speaking", 1),
-  createToeflPracticeSet("toefl-speaking", 2),
-  createToeflPracticeSet("toefl-speaking", 3),
-  createToeflPracticeSet("toefl-speaking", 4),
-  createToeflPracticeSet("toefl-speaking", 5),
-  createToeflPracticeSet("toefl-speaking", 6),
-  createToeflPracticeSet("toefl-speaking", 7),
-  createToeflPracticeSet("toefl-speaking", 8),
-  createToeflPracticeSet("toefl-writing", 1),
-  createToeflPracticeSet("toefl-writing", 2),
-  createToeflPracticeSet("toefl-writing", 3),
-  createToeflPracticeSet("toefl-writing", 4),
-  createToeflPracticeSet("toefl-writing", 5),
-  createToeflPracticeSet("toefl-writing", 6),
-  createToeflPracticeSet("toefl-writing", 7),
-  createToeflPracticeSet("toefl-writing", 8),
-  createToeflPracticeSet("toefl-integrated", 1),
-  createToeflPracticeSet("toefl-integrated", 2),
-  createToeflPracticeSet("toefl-integrated", 3),
-  createToeflPracticeSet("toefl-integrated", 4),
-  createToeflPracticeSet("toefl-integrated", 5),
-  createToeflPracticeSet("toefl-integrated", 6),
-  createToeflPracticeSet("toefl-integrated", 7),
-  createToeflPracticeSet("toefl-integrated", 8),
 ];
 
 export function getPracticeCategory(slug: string) {

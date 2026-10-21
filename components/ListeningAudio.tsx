@@ -21,6 +21,10 @@ export function useListeningPlayer(sections: ExamSection[], onSectionStart: (ind
   const [progress, setProgress] = useState(0);
   const [waiting, setWaiting] = useState(0);
   const [rate, setRate] = useState(0.95);
+  // Sections whose recording has started / played to the end at least once.
+  const [started, setStarted] = useState<number[]>([]);
+  const [finished, setFinished] = useState<number[]>([]);
+  const markFinished = (index: number) => setFinished((prev) => (prev.includes(index) ? prev : [...prev, index]));
 
   const queue = useRef<QueueItem[]>([]);
   const position = useRef(0);
@@ -72,6 +76,7 @@ export function useListeningPlayer(sections: ExamSection[], onSectionStart: (ind
       if (run !== token.current) return;
       const items = queue.current;
       if (index >= items.length) {
+        if (items.length) markFinished(items[items.length - 1].sectionIndex);
         setStatus("ended");
         setWaiting(0);
         return;
@@ -81,6 +86,8 @@ export function useListeningPlayer(sections: ExamSection[], onSectionStart: (ind
       const sectionItems = items.filter((entry) => entry.sectionIndex === item.sectionIndex);
       setProgress(Math.round((sectionItems.indexOf(item) / sectionItems.length) * 100));
       if (index === 0 || items[index - 1].sectionIndex !== item.sectionIndex) {
+        if (index > 0) markFinished(items[index - 1].sectionIndex);
+        setStarted((prev) => (prev.includes(item.sectionIndex) ? prev : [...prev, item.sectionIndex]));
         setPlayingSection(item.sectionIndex);
         onSection.current(item.sectionIndex);
       }
@@ -168,7 +175,12 @@ export function useListeningPlayer(sections: ExamSection[], onSectionStart: (ind
     later(() => speakFrom(position.current + 1, run), 50);
   };
 
-  return { status, supported, playingSection, progress, waiting, rate, setRate, play, pause, resume, stop, skipWait };
+  const reset = useCallback(() => {
+    setStarted([]);
+    setFinished([]);
+  }, []);
+
+  return { status, supported, playingSection, progress, waiting, rate, setRate, play, pause, resume, stop, skipWait, started, finished, reset };
 }
 
 export type ListeningPlayer = ReturnType<typeof useListeningPlayer>;
@@ -179,15 +191,22 @@ export function AudioPanel({
   player,
   examMode,
   done,
+  perSection = false,
 }: {
   section: ExamSection;
   sectionIndex: number;
   player: ListeningPlayer;
   examMode: boolean;
   done: boolean;
+  perSection?: boolean;
 }) {
   const [showTranscript, setShowTranscript] = useState(false);
   const here = player.playingSection === sectionIndex;
+  const finishedHere = player.finished.includes(sectionIndex);
+  // Exam mode: IELTS starts one continuous recording; TOEFL plays each section's recording once.
+  const canStartExamAudio = perSection
+    ? !player.started.includes(sectionIndex) && player.status !== "playing"
+    : player.status === "idle";
   const transcript = (section.audio?.script ?? []).filter(isSpoken);
 
   return (
@@ -204,9 +223,11 @@ export function AudioPanel({
                   : `Playing… ${player.progress}%`
                 : here && player.status === "paused"
                   ? "Paused"
-                  : player.status === "ended" && (examMode || here)
-                    ? "Recording finished. Check your answers."
-                    : examMode && player.status === "playing"
+                  : finishedHere || (!perSection && examMode && player.status === "ended")
+                    ? perSection
+                      ? "Recording finished. Answer the questions below."
+                      : "Recording finished. Check your answers."
+                    : !perSection && examMode && player.status === "playing"
                       ? `Now playing ${player.playingSection !== null ? `Part ${player.playingSection + 1}` : ""}`
                       : "Ready to play"}
           </p>
@@ -215,8 +236,12 @@ export function AudioPanel({
         {player.supported && !done && (
           <div className="flex flex-wrap items-center gap-2">
             {examMode ? (
-              player.status === "idle" && (
-                <button type="button" onClick={() => player.play(0, true)} className="site-btn-primary px-4 py-2">
+              canStartExamAudio && (
+                <button
+                  type="button"
+                  onClick={() => (perSection ? player.play(sectionIndex, false) : player.play(0, true))}
+                  className="site-btn-primary px-4 py-2"
+                >
                   ▶ Play recording
                 </button>
               )
@@ -273,7 +298,9 @@ export function AudioPanel({
 
       {examMode && !done && (
         <p className="mt-3 text-xs leading-5 text-slate-500">
-          As in the real test, the recording plays once, straight through all four parts. Answer as you listen.
+          {perSection
+            ? "As in the real test, each recording plays once, and its questions appear when it ends."
+            : "As in the real test, the recording plays once, straight through all four parts. Answer as you listen."}
         </p>
       )}
 

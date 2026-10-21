@@ -141,24 +141,24 @@ export default async function PracticeCategoryPage({ params }: Props) {
 
   const toeflFaqs = [
     {
-      q: "Which TOEFL section should I improve first if my score is stuck?",
-      a: "Start with your weakest section from your latest mock result. For many students, Listening and Speaking improvement gives the fastest overall score gain because those sections affect both direct and integrated task performance.",
+      q: "What changed in the TOEFL iBT in January 2026?",
+      a: "ETS introduced new task types in every section, made Reading and Listening adaptive, shortened the test to about two hours, and moved to a 1–6 band scale (with a comparable 0–120 score reported during a transition period). The old integrated speaking and writing tasks were replaced.",
     },
     {
-      q: "How should I practice TOEFL integrated tasks effectively?",
-      a: "Use a three-step method: capture key points from each source, map how they connect (support/challenge), then respond with structure. Do not copy text; summarize relationships clearly in your own words.",
+      q: "What is Complete the Words?",
+      a: "A paragraph in which some words are missing their final letters. You type the missing letters. It tests vocabulary, spelling and how well you use context and grammar to work out each word.",
     },
     {
-      q: "Are these TOEFL sets official ETS questions?",
-      a: "No. These are original, exam-pattern-based practice sets for learning and self-assessment. Always verify current TOEFL iBT format and official score-use rules from ETS before test booking.",
+      q: "How is the 1–6 band on this page calculated?",
+      a: "ETS does not publish a raw-score conversion for the new scale, so the band shown here is a rough guide based on the share of questions you answer correctly. Use it to track progress, not to predict an official score.",
     },
     {
-      q: "How many TOEFL practice sessions should I run weekly?",
-      a: "A practical plan is 4 to 6 sessions per week: two section-focused sessions, one integrated-task session, one full timed mini-mock, and one review-focused correction session.",
+      q: "Are these official ETS questions?",
+      a: "No. These are original practice tests written in the 2026 format for self-assessment. Always check the current format and score requirements on the official ETS website before booking.",
     },
     {
-      q: "What is a practical readiness benchmark before exam booking?",
-      a: "Aim for consistent mock performance near your target score range across multiple attempts, not one isolated high score. Stability in Reading, Listening, Speaking, and Writing together is the best readiness signal.",
+      q: "Where are Writing and Speaking?",
+      a: "Writing (Build a Sentence, Write an Email, Academic Discussion) and Speaking (Listen and Repeat, Take an Interview) practice tasks are being added next.",
     },
   ];
 
@@ -326,12 +326,12 @@ export default async function PracticeCategoryPage({ params }: Props) {
         {isToefl && (
           <div className="mt-5 max-w-4xl space-y-3 text-sm leading-7 text-slate-300">
             <p>
-              This TOEFL page is organized section-wise for students targeting university admissions where academic English performance matters.
-              You can practice Reading, Listening, Speaking, Writing, and integrated tasks in a structured path instead of random question solving.
+              These tests follow the TOEFL iBT format introduced in January 2026, with the new task types in each
+              section. Reading and Listening are split into two modules, as in the real test.
             </p>
             <p>
-              Start with your weakest section first, then move to integrated-skill practice. Each set is designed for attempt-review-repeat learning
-              so score stability improves across all TOEFL iBT task types.
+              Take a test timed for the real experience, or practise without a timer. Every answer has an explanation, and
+              your result includes a rough 1–6 band estimate.
             </p>
           </div>
         )}
@@ -415,19 +415,18 @@ export default async function PracticeCategoryPage({ params }: Props) {
           <div className="rounded-3xl border border-emerald-700 bg-slate-800/60 p-6">
             <h2 className="text-xl font-bold text-slate-300">Who should choose this</h2>
             <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-7 text-slate-300">
-              <li>Students applying to universities that accept TOEFL iBT for English proficiency proof.</li>
-              <li>Learners needing structured section practice in Reading, Listening, Speaking, and Writing.</li>
-              <li>Candidates struggling with integrated tasks where multi-source response quality is tested.</li>
-              <li>Students who want explanation-based practice before taking full timed mock simulations.</li>
+              <li>Students applying to universities that accept TOEFL iBT.</li>
+              <li>Anyone whose test date is in 2026 or later and who needs to learn the new task types.</li>
+              <li>Learners who want timed practice with audio and explanations for every answer.</li>
+              <li>Students who took the old TOEFL and want to see what has changed.</li>
             </ul>
           </div>
           <div className="rounded-3xl border border-rose-700 bg-rose-950/30 p-6">
-            <h2 className="text-xl font-bold text-slate-300">Who should avoid this format</h2>
+            <h2 className="text-xl font-bold text-slate-300">Who should look elsewhere</h2>
             <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-7 text-slate-300">
-              <li>Candidates who want only official ETS content and no original practice material.</li>
-              <li>Learners expecting speaking and writing score evaluation without human review.</li>
-              <li>Users who skip post-test analysis and focus only on one-time raw scores.</li>
-              <li>Students not yet clear whether target universities prefer TOEFL, IELTS, or both.</li>
+              <li>Candidates who want only official ETS practice material.</li>
+              <li>Anyone taking a test before January 2026, which used the older format.</li>
+              <li>Learners who need an exact official score prediction.</li>
             </ul>
           </div>
         </section>
@@ -470,30 +469,17 @@ export default async function PracticeCategoryPage({ params }: Props) {
         <section className="rounded-3xl border border-slate-700 bg-[#0b1220] p-6 shadow-sm">
           <h2 className="text-2xl font-bold text-white">Step-by-step TOEFL practice roadmap</h2>
           <div className="mt-4 grid gap-4 md:grid-cols-2">
-            <div className="rounded-2xl border border-slate-700 bg-slate-800/70 p-4">
-              <p className="text-sm font-semibold text-white">Step 1: Set your target score and timeline</p>
-              <p className="mt-2 text-sm leading-7 text-slate-300">
-                Start with your university requirement and build a weekly practice plan based on time left before test date.
-              </p>
-            </div>
-            <div className="rounded-2xl border border-slate-700 bg-slate-800/70 p-4">
-              <p className="text-sm font-semibold text-white">Step 2: Fix section weaknesses first</p>
-              <p className="mt-2 text-sm leading-7 text-slate-300">
-                Use section-specific sets to improve weak areas before jumping to full integrated-task rounds.
-              </p>
-            </div>
-            <div className="rounded-2xl border border-slate-700 bg-slate-800/70 p-4">
-              <p className="text-sm font-semibold text-white">Step 3: Add integrated-skill simulations</p>
-              <p className="mt-2 text-sm leading-7 text-slate-300">
-                Practice read-listen-speak and read-listen-write combinations to build real TOEFL response readiness.
-              </p>
-            </div>
-            <div className="rounded-2xl border border-slate-700 bg-slate-800/70 p-4">
-              <p className="text-sm font-semibold text-white">Step 4: Review by error pattern</p>
-              <p className="mt-2 text-sm leading-7 text-slate-300">
-                Classify mistakes into comprehension gaps, structure gaps, and timing issues to improve faster.
-              </p>
-            </div>
+            {[
+              ["Step 1: Learn the new task types", "Try each test untimed first so you understand Complete the Words, Read in Daily Life and Listen and Choose a Response before the clock matters."],
+              ["Step 2: Take a timed test", "Use timed mode: recordings play once, and questions appear after each recording, as in the real test."],
+              ["Step 3: Review by task type", "The results screen lists your score by task type, weakest first. Spend your next sessions there."],
+              ["Step 4: Retest and compare", "Take the second test a week later and compare your rough band. Look for consistent results, not one high score."],
+            ].map(([title, text]) => (
+              <div key={title} className="rounded-2xl border border-slate-700 bg-slate-800/70 p-4">
+                <p className="text-sm font-semibold text-white">{title}</p>
+                <p className="mt-2 text-sm leading-7 text-slate-300">{text}</p>
+              </div>
+            ))}
           </div>
         </section>
       )}
@@ -543,35 +529,30 @@ export default async function PracticeCategoryPage({ params }: Props) {
       {isToefl && (
         <section className="rounded-3xl border border-slate-700 bg-[#111827] p-6 shadow-sm sm:p-8">
           <div className="inline-flex rounded-full border border-blue-500 bg-blue-950/60 px-3 py-1 text-sm font-semibold text-blue-200">
-            TOEFL iBT Format At A Glance
+            TOEFL iBT Format (from January 2026)
           </div>
-          <h2 className="mt-4 text-2xl font-bold text-white">How these TOEFL practice tests map to real exam needs</h2>
+          <h2 className="mt-4 text-2xl font-bold text-white">The four sections of the new TOEFL iBT</h2>
           <p className="mt-3 max-w-4xl text-base leading-7 text-slate-300">
-            TOEFL iBT evaluates academic English through Reading, Listening, Speaking, and Writing, with strong emphasis on integrated skills.
-            This page separates those practice tracks so students can improve section scores while also building cross-skill response quality.
+            The test takes about two hours. Reading and Listening are adaptive, and each section is scored on a 1–6 band
+            scale. The overall score is the average of the four sections.
           </p>
-          <div className="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-5">
-            <div className="rounded-2xl border border-slate-700 bg-slate-800/70 p-4">
-              <p className="text-sm font-semibold text-white">Reading</p>
-              <p className="mt-2 text-sm leading-7 text-slate-300">Academic passage logic, inference quality, and evidence-based answer accuracy.</p>
-            </div>
-            <div className="rounded-2xl border border-slate-700 bg-slate-800/70 p-4">
-              <p className="text-sm font-semibold text-white">Listening</p>
-              <p className="mt-2 text-sm leading-7 text-slate-300">Lecture and conversation comprehension with note-based decision control.</p>
-            </div>
-            <div className="rounded-2xl border border-slate-700 bg-slate-800/70 p-4">
-              <p className="text-sm font-semibold text-white">Speaking</p>
-              <p className="mt-2 text-sm leading-7 text-slate-300">Independent and integrated response structure under strict time limits.</p>
-            </div>
-            <div className="rounded-2xl border border-slate-700 bg-slate-800/70 p-4">
-              <p className="text-sm font-semibold text-white">Writing</p>
-              <p className="mt-2 text-sm leading-7 text-slate-300">Integrated writing and academic discussion strategy with coherence focus.</p>
-            </div>
-            <div className="rounded-2xl border border-slate-700 bg-slate-800/70 p-4">
-              <p className="text-sm font-semibold text-white">Integrated Skills</p>
-              <p className="mt-2 text-sm leading-7 text-slate-300">Read-listen-speak and read-listen-write performance for score stability.</p>
-            </div>
+          <div className="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            {[
+              ["Reading · about 30 min", "Complete the Words, Read in Daily Life, Read an Academic Passage."],
+              ["Listening · about 29 min", "Listen and Choose a Response, Conversation, Announcement, Academic Talk."],
+              ["Writing · about 23 min", "Build a Sentence, Write an Email, Write for an Academic Discussion."],
+              ["Speaking · about 8 min", "Listen and Repeat, Take an Interview."],
+            ].map(([title, text]) => (
+              <div key={title} className="rounded-2xl border border-slate-700 bg-slate-800/70 p-4">
+                <p className="text-sm font-semibold text-white">{title}</p>
+                <p className="mt-2 text-sm leading-7 text-slate-300">{text}</p>
+              </div>
+            ))}
           </div>
+          <p className="mt-4 text-sm leading-7 text-slate-300">
+            Source: ETS TOEFL iBT test content page. Reading and Listening practice tests are available now; Writing and
+            Speaking tasks are coming next.
+          </p>
         </section>
       )}
 
@@ -1171,13 +1152,14 @@ export default async function PracticeCategoryPage({ params }: Props) {
           <h2 className="text-xl font-bold text-white">Content trust and update policy</h2>
           <div className="mt-3 space-y-2 text-sm leading-7 text-slate-300">
             <p>
-              TOEFL practice questions on this page are original and created for educational self-assessment. They are not official ETS materials.
+              TOEFL practice questions on this page are original and written for self-assessment. They are not official ETS materials.
             </p>
             <p>
-              Section-wise and integrated-task sets are designed for realistic skill building, but speaking and writing score quality still benefits from human feedback.
+              The format follows the TOEFL iBT changes that took effect in January 2026. The real Reading and Listening sections are
+              adaptive; these practice tests use two fixed modules. The 1–6 band shown is a rough estimate, not an ETS conversion.
             </p>
             <p>
-              Last reviewed: April 2026. Candidates should verify the latest TOEFL iBT format, scoring guidance, and score-use policies from ETS before booking the exam.
+              Last reviewed: October 2026. Always check the latest format and score requirements with ETS before booking.
             </p>
           </div>
         </section>

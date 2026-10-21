@@ -7,6 +7,7 @@ import { AudioPanel, useListeningPlayer } from "@/components/ListeningAudio";
 import {
   GROUP_TYPE_LABELS,
   WORD_LIMIT_TEXT,
+  acceptedAnswers,
   answerText,
   estimateBand,
   isCorrect,
@@ -43,6 +44,7 @@ export default function ExamRunner({ test, title, examLabel }: { test: ExamTest;
   const [confirming, setConfirming] = useState(false);
   const topRef = useRef<HTMLDivElement>(null);
   const hasAudio = test.sections.some((section) => section.audio);
+  const perSection = test.audioFlow === "per-section";
   const player = useListeningPlayer(test.sections, setSectionIndex);
   const stopAudio = player.stop;
 
@@ -109,14 +111,31 @@ export default function ExamRunner({ test, title, examLabel }: { test: ExamTest;
     setSecondsLeft(test.durationMinutes * 60);
     setStartedAt(Date.now());
     setPhase("running");
-    // Like the real test, the recording starts with the timer and plays straight through.
-    if (hasAudio && withTimer) player.play(0, true);
+    player.reset();
+    // Like the real test, the recording starts with the timer. IELTS plays straight
+    // through every part; TOEFL plays each section's recording when you reach it.
+    if (hasAudio && withTimer) player.play(0, !perSection);
     topRef.current?.scrollIntoView({ block: "start" });
+  };
+
+  // In TOEFL exam mode, arriving at a section starts its recording (once).
+  const changeSection = (index: number) => {
+    setSectionIndex(index);
+    if (
+      phase === "running" &&
+      timed &&
+      perSection &&
+      test.sections[index].audio &&
+      !player.started.includes(index) &&
+      player.status !== "playing"
+    ) {
+      player.play(index, false);
+    }
   };
 
   const goTo = (number: number) => {
     const item = all[number - 1];
-    setSectionIndex(item.sectionIndex);
+    changeSection(item.sectionIndex);
     setMobilePane("questions");
     // Wait for the section to render before scrolling to the question.
     window.setTimeout(() => {
@@ -126,6 +145,14 @@ export default function ExamRunner({ test, title, examLabel }: { test: ExamTest;
 
   const section = test.sections[sectionIndex];
   const done = phase === "finished";
+  // TOEFL: in timed mode, questions stay hidden until the section's recording has played.
+  const questionsHidden =
+    !done &&
+    timed &&
+    !!section.questionsAfterAudio &&
+    player.supported &&
+    !player.finished.includes(sectionIndex) &&
+    !(player.started.includes(sectionIndex) && player.playingSection !== sectionIndex);
   const unanswered = total - answeredCount;
 
   if (phase === "intro") {
@@ -196,7 +223,11 @@ export default function ExamRunner({ test, title, examLabel }: { test: ExamTest;
               <div className="rounded-2xl border border-blue-200 bg-blue-50 p-4">
                 <p className="text-xs font-semibold uppercase tracking-wide text-blue-700">Estimated band</p>
                 <p className="mt-1 text-2xl font-bold text-slate-900">{results.band.toFixed(1)}</p>
-                <p className="text-sm text-slate-600">From the published IELTS raw-score guide</p>
+                <p className="text-sm text-slate-600">
+                  {test.scoring === "toefl"
+                    ? "TOEFL 1–6 scale. A rough guide only: ETS does not publish a raw-score conversion."
+                    : "From the published IELTS raw-score guide"}
+                </p>
               </div>
             )}
             <div className="rounded-2xl border border-slate-200 p-4">
@@ -246,7 +277,7 @@ export default function ExamRunner({ test, title, examLabel }: { test: ExamTest;
               <button
                 key={item.id}
                 type="button"
-                onClick={() => setSectionIndex(index)}
+                onClick={() => changeSection(index)}
                 aria-current={index === sectionIndex}
                 className={`rounded-xl px-3 py-2 text-sm font-semibold ${
                   index === sectionIndex ? "bg-blue-600 text-white" : "border border-slate-200 text-slate-700 hover:border-blue-300"
@@ -308,7 +339,7 @@ export default function ExamRunner({ test, title, examLabel }: { test: ExamTest;
       )}
 
       {section.audio && (
-        <AudioPanel section={section} sectionIndex={sectionIndex} player={player} examMode={timed} done={done} />
+        <AudioPanel section={section} sectionIndex={sectionIndex} player={player} examMode={timed} done={done} perSection={perSection} />
       )}
 
       <div className={section.passage ? "grid gap-4 lg:grid-cols-2" : ""}>
@@ -335,7 +366,12 @@ export default function ExamRunner({ test, title, examLabel }: { test: ExamTest;
             section.passage ? "lg:max-h-[calc(100vh-170px)] lg:overflow-y-auto lg:pr-1" : ""
           }`}
         >
-          {section.groups.map((group, groupIndex) => {
+          {questionsHidden && (
+            <section className="rounded-3xl border border-dashed border-slate-300 bg-white p-6 text-center text-sm text-slate-600">
+              The questions for this section appear when the recording ends.
+            </section>
+          )}
+          {!questionsHidden && section.groups.map((group, groupIndex) => {
             const first = numberOf.get(group.questions[0].id)!;
             const last = numberOf.get(group.questions[group.questions.length - 1].id)!;
             return (
@@ -361,6 +397,15 @@ export default function ExamRunner({ test, title, examLabel }: { test: ExamTest;
                   </ul>
                 )}
                 {group.title && <p className="mt-3 font-semibold text-slate-900">{group.title}</p>}
+                {group.type === "words" ? (
+                  <WordsParagraph
+                    group={group}
+                    numberOf={numberOf}
+                    answers={answers}
+                    done={done}
+                    onChange={(id, value) => setAnswers((prev) => ({ ...prev, [id]: value }))}
+                  />
+                ) : (
                 <ol className="mt-3 space-y-4">
                   {group.questions.map((question) => (
                     <QuestionItem
@@ -376,6 +421,7 @@ export default function ExamRunner({ test, title, examLabel }: { test: ExamTest;
                     />
                   ))}
                 </ol>
+                )}
               </section>
             );
           })}
@@ -385,7 +431,7 @@ export default function ExamRunner({ test, title, examLabel }: { test: ExamTest;
               <button
                 type="button"
                 disabled={sectionIndex === 0}
-                onClick={() => setSectionIndex(sectionIndex - 1)}
+                onClick={() => changeSection(sectionIndex - 1)}
                 className="site-btn-secondary px-4 py-2 disabled:opacity-40"
               >
                 ← Previous part
@@ -393,7 +439,7 @@ export default function ExamRunner({ test, title, examLabel }: { test: ExamTest;
               <button
                 type="button"
                 disabled={sectionIndex === test.sections.length - 1}
-                onClick={() => setSectionIndex(sectionIndex + 1)}
+                onClick={() => changeSection(sectionIndex + 1)}
                 className="site-btn-secondary px-4 py-2 disabled:opacity-40"
               >
                 Next part →
@@ -449,6 +495,59 @@ export default function ExamRunner({ test, title, examLabel }: { test: ExamTest;
         </div>
       </nav>
     </div>
+  );
+}
+
+// TOEFL "Complete the Words": the paragraph with an inline box for each missing ending.
+function WordsParagraph({
+  group,
+  numberOf,
+  answers,
+  done,
+  onChange,
+}: {
+  group: ExamGroup;
+  numberOf: Map<string, number>;
+  answers: Record<string, string>;
+  done: boolean;
+  onChange: (id: string, value: string) => void;
+}) {
+  const parts = (group.text ?? "").split(/(\{\{[^}]+\}\})/);
+  return (
+    <p className="mt-4 text-[15px] leading-[2.6] text-slate-900">
+      {parts.map((part, index) => {
+        const match = part.match(/^\{\{([^}]+)\}\}$/);
+        if (!match) return <span key={index}>{part}</span>;
+        const question = group.questions.find((item) => item.id === match[1]);
+        if (!question) return null;
+        const number = numberOf.get(question.id)!;
+        const prefix = question.prompt.replace(/_+$/, "");
+        const missing = acceptedAnswers(question)[0];
+        const value = answers[question.id] ?? "";
+        const right = done && isCorrect(group, question, value);
+        return (
+          <span key={index} id={`q-${question.id}`} className="scroll-mt-40 whitespace-nowrap">
+            <sup className="mr-0.5 text-[10px] font-semibold text-slate-400">{number}</sup>
+            {prefix}
+            <input
+              type="text"
+              value={value}
+              disabled={done}
+              autoComplete="off"
+              autoCapitalize="off"
+              spellCheck={false}
+              aria-label={`Question ${number}: complete the word beginning ${prefix}`}
+              onChange={(event) => onChange(question.id, event.target.value)}
+              style={{ width: `${missing.length + 1.5}ch` }}
+              className={`mx-0.5 rounded border-b-2 bg-slate-50 px-1 font-mono text-[15px] focus:outline-none focus:ring-2 focus:ring-blue-200 ${
+                done ? (right ? "border-emerald-500 bg-emerald-50" : "border-rose-500 bg-rose-50") : "border-slate-400 focus:border-blue-600"
+              }`}
+            />
+            {done && !right && <span className="ml-1 text-sm font-semibold text-emerald-700">({answerText(group, question)})</span>}
+          </span>
+        );
+      })}
+    </p>
   );
 }
 

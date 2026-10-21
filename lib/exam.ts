@@ -20,7 +20,8 @@ export type ExamGroupType =
   | "tfng" // TRUE / FALSE / NOT GIVEN
   | "ynng" // YES / NO / NOT GIVEN
   | "matching" // one shared option list (headings, paragraphs, people, endings)
-  | "completion"; // typed answer with a word limit
+  | "completion" // typed answer with a word limit
+  | "words"; // TOEFL Complete the Words: missing letters typed inline in a paragraph
 
 // A simple plan for map-labelling questions: fixed landmarks plus lettered spots.
 export type ExamMap = {
@@ -39,6 +40,8 @@ export type ExamGroup = {
   wordLimit?: number; // for "completion"
   limitText?: string; // overrides the default word-limit wording
   map?: ExamMap; // plan shown above map-labelling questions
+  // "words" groups: paragraph with {{questionId}} where each gap goes.
+  text?: string;
   questions: ExamQuestion[];
 };
 
@@ -64,15 +67,20 @@ export type ExamSection = {
   title: string;
   passage?: ExamPassage;
   audio?: ExamAudio;
+  // TOEFL: questions are shown only after the recording has played (in timed mode).
+  questionsAfterAudio?: boolean;
   groups: ExamGroup[];
 };
 
-export type ExamScoring = "ielts-academic-reading" | "ielts-general-reading" | "ielts-listening" | "percent";
+export type ExamScoring = "ielts-academic-reading" | "ielts-general-reading" | "ielts-listening" | "toefl" | "percent";
 
 export type ExamTest = {
   durationMinutes: number;
   scoring: ExamScoring;
   sections: ExamSection[];
+  // "continuous": one recording runs through every section (IELTS).
+  // "per-section": each section's recording plays when you reach it (TOEFL).
+  audioFlow?: "continuous" | "per-section";
 };
 
 export const GROUP_TYPE_LABELS: Record<ExamGroupType, string> = {
@@ -81,6 +89,7 @@ export const GROUP_TYPE_LABELS: Record<ExamGroupType, string> = {
   ynng: "Yes / No / Not Given",
   matching: "Matching",
   completion: "Completion",
+  words: "Complete the Words",
 };
 
 export const TFNG_OPTIONS: ExamOption[] = [
@@ -133,6 +142,10 @@ export function acceptedAnswers(question: ExamQuestion): string[] {
 
 export function isCorrect(group: ExamGroup, question: ExamQuestion, given: string | undefined): boolean {
   if (!given) return false;
+  if (group.type === "words") {
+    const value = normalizeAnswer(given);
+    return acceptedAnswers(question).some((accepted) => normalizeAnswer(accepted) === value);
+  }
   if (group.type === "completion") {
     // As in the real test, an answer over the word limit is marked wrong.
     if (group.wordLimit && wordCount(given) > group.wordLimit) return false;
@@ -145,6 +158,8 @@ export function isCorrect(group: ExamGroup, question: ExamQuestion, given: strin
 // Text of the correct answer for display.
 export function answerText(group: ExamGroup, question: ExamQuestion): string {
   if (group.type === "completion") return acceptedAnswers(question).join(" / ");
+  // Accepted answers are [missing letters, full word]; show the full word.
+  if (group.type === "words") return acceptedAnswers(question).at(-1)!;
   const id = acceptedAnswers(question)[0];
   const option = optionsFor(group, question).find((item) => item.id === id);
   if (!option || option.text === id) return id;
@@ -159,15 +174,24 @@ export const WORD_LIMIT_TEXT: Record<number, string> = {
 
 // IELTS publishes these raw-score-to-band tables as an approximate guide; they vary
 // slightly between test versions, so results are shown as an estimate.
-const BAND_TABLES: Record<Exclude<ExamScoring, "percent">, [number, number][]> = {
+const BAND_TABLES: Record<Exclude<ExamScoring, "percent" | "toefl">, [number, number][]> = {
   "ielts-academic-reading": [[39, 9], [37, 8.5], [35, 8], [33, 7.5], [30, 7], [27, 6.5], [23, 6], [19, 5.5], [15, 5], [13, 4.5], [10, 4], [8, 3.5], [6, 3], [4, 2.5]],
   "ielts-general-reading": [[40, 9], [39, 8.5], [37, 8], [36, 7.5], [34, 7], [32, 6.5], [30, 6], [27, 5.5], [23, 5], [19, 4.5], [15, 4], [12, 3.5], [9, 3], [6, 2.5]],
   "ielts-listening": [[39, 9], [37, 8.5], [35, 8], [32, 7.5], [30, 7], [26, 6.5], [23, 6], [18, 5.5], [16, 5], [13, 4.5], [10, 4], [8, 3.5], [6, 3], [4, 2.5]],
 };
 
 // Estimated band for a raw score out of 40, or null when the test is not banded.
+// ETS does not publish a raw-score conversion for the 1-6 scale, so TOEFL results use
+// this rough guide based on the share of questions answered correctly.
+const TOEFL_GUIDE: [number, number][] = [[95, 6], [88, 5.5], [80, 5], [70, 4.5], [60, 4], [50, 3.5], [40, 3], [30, 2.5], [20, 2], [10, 1.5]];
+
 export function estimateBand(scoring: ExamScoring, correct: number, total: number): number | null {
   if (scoring === "percent") return null;
+  if (scoring === "toefl") {
+    const percent = total ? (correct / total) * 100 : 0;
+    for (const [min, band] of TOEFL_GUIDE) if (percent >= min) return band;
+    return 1;
+  }
   // Tables are for 40 questions; scale shorter tests so partial sets still get an estimate.
   const raw = total === 40 ? correct : Math.round((correct / total) * 40);
   for (const [min, band] of BAND_TABLES[scoring]) if (raw >= min) return band;

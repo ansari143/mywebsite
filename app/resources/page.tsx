@@ -144,7 +144,7 @@ export default function ResourcesPage() {
         <div className="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {[
             ["/practice-tests/ielts", "IELTS Practice Tests", "Section-wise Listening, Reading, Writing and Speaking practice with explanations."],
-            ["/practice-tests/toefl", "TOEFL Practice Tests", "Reading, Listening, Speaking, Writing and integrated-skills practice for TOEFL iBT."],
+            ["/practice-tests/toefl", "TOEFL Practice Tests", "Reading and Listening practice with audio in the new January 2026 TOEFL iBT format."],
             ["/practice-tests/ai-skills", "AI Skills Practice Tests", "Check your knowledge of AI, prompting, LLMs, RAG and AI agents."],
           ].map(([href, title, description]) => (
             <Link

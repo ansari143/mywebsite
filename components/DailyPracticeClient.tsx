@@ -103,6 +103,16 @@ export default function DailyPracticeClient({
           const chosen = answers[q.id];
           return (
             <li key={q.id} className="site-section">
+              {q.context && (
+                <details className="mb-4 rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm leading-7 text-slate-700" open>
+                  <summary className="cursor-pointer font-semibold text-slate-900">{q.context.title}</summary>
+                  {q.context.paragraphs.map((paragraph, i) => (
+                    <p key={i} className="mt-2">
+                      {paragraph}
+                    </p>
+                  ))}
+                </details>
+              )}
               <h2 className="text-lg font-semibold leading-7 text-slate-900">
                 <span className="mr-2 text-slate-500">Q{index + 1}.</span>
                 {q.text}

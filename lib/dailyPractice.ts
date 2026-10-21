@@ -1,4 +1,5 @@
 import { practiceSets } from "@/data/practiceTests";
+import { numberedQuestions, optionsFor } from "@/lib/exam";
 
 export type DailyQuestion = {
   id: string;
@@ -7,7 +8,12 @@ export type DailyQuestion = {
   correct: string;
   explanation: string;
   source: { title: string; href: string };
+  // Short reading text the question is about (official-format tests).
+  context?: { title: string; paragraphs: string[] };
 };
+
+// Daily questions must stand alone, so only short texts are used as context.
+const MAX_CONTEXT_WORDS = 300;
 
 export const DAILY_QUESTION_COUNT = 10;
 
@@ -26,9 +32,36 @@ export function getDailyExam(slug: string): DailyExam | undefined {
 
 // Every question that could appear in an exam's daily set, with a link back to its full set.
 export function getDailyPool(exam: DailyExam): DailyQuestion[] {
-  return practiceSets
-    .filter((set) => set.category === exam.category && set.isLive !== false)
-    .flatMap((set) =>
+  const sets = practiceSets.filter((set) => set.category === exam.category && set.isLive !== false);
+
+  // Choice questions about short reading texts from official-format tests.
+  const fromExams = sets.flatMap((set) =>
+    set.exam
+      ? numberedQuestions(set.exam)
+          .filter(({ group, sectionIndex }) => {
+            const passage = set.exam!.sections[sectionIndex].passage;
+            if (!passage || !(group.type === "mcq" || group.type === "tfng" || group.type === "ynng")) return false;
+            const words = passage.paragraphs.reduce((n, p) => n + p.text.split(/\s+/).length, 0);
+            return words <= MAX_CONTEXT_WORDS;
+          })
+          .map(({ group, question, sectionIndex }) => {
+            const passage = set.exam!.sections[sectionIndex].passage!;
+            return {
+              id: question.id,
+              text: question.prompt,
+              options: optionsFor(group, question),
+              correct: Array.isArray(question.answer) ? question.answer[0] : question.answer,
+              explanation: question.explanation,
+              source: { title: set.title, href: `/practice-tests/${set.category}/${set.slug}` },
+              context: { title: passage.title, paragraphs: passage.paragraphs.map((p) => p.text) },
+            };
+          })
+      : [],
+  );
+
+  return [
+    ...fromExams,
+    ...sets.flatMap((set) =>
       set.questions.map((q) => ({
         id: q.id,
         text: q.question,
@@ -37,7 +70,8 @@ export function getDailyPool(exam: DailyExam): DailyQuestion[] {
         explanation: q.explanation,
         source: { title: set.title, href: `/practice-tests/${set.category}/${set.slug}` },
       })),
-    );
+    ),
+  ];
 }
 
 // Visitors are spread across time zones, so the "day" rolls over at midnight UTC.

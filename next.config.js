@@ -95,6 +95,17 @@ const nextConfig = {
         permanent: true,
       },
       { source: "/resources/country/india/:path*", destination: "/resources", permanent: true },
+      // TOEFL strategy sets described the pre-2026 test; replaced by 2026-format tests.
+      {
+        source: "/practice-tests/toefl/toefl-:kind(reading|listening)-practice-test-:n(3|4|5|6|7|8)/:path*",
+        destination: "/practice-tests/toefl",
+        permanent: true,
+      },
+      {
+        source: "/practice-tests/toefl/toefl-:kind(speaking|writing|integrated-skills)-practice-test-:n/:path*",
+        destination: "/practice-tests/toefl",
+        permanent: true,
+      },
       // IELTS Listening sets 3-5 were transcript drills; replaced by full tests with audio.
       {
         source: "/practice-tests/ielts/ielts-listening-mock-test-:n(3|4|5)/:path*",

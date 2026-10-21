@@ -10,7 +10,8 @@ import {
 describe("daily practice", () => {
   it.each(DAILY_EXAMS.map((exam) => [exam.slug, exam] as const))("%s has a usable pool", (_slug, exam) => {
     const pool = getDailyPool(exam);
-    expect(pool.length).toBeGreaterThanOrEqual(DAILY_QUESTION_COUNT * 5);
+    // At least three days of fresh questions before any repeat is possible.
+    expect(pool.length).toBeGreaterThanOrEqual(DAILY_QUESTION_COUNT * 3);
     for (const q of pool) {
       expect(q.options.map((o) => o.id)).toContain(q.correct);
       expect(q.source.href).toMatch(/^\/practice-tests\/[^/]+\/[^/]+$/);

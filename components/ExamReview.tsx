@@ -1,5 +1,5 @@
 import ExamMapView from "@/components/ExamMapView";
-import { answerText, numberedQuestions, optionsFor, type ExamTest } from "@/lib/exam";
+import { acceptedAnswers, answerText, numberedQuestions, optionsFor, type ExamTest } from "@/lib/exam";
 import { isSpoken } from "@/lib/speech";
 
 // Server-rendered copy of every passage and question in a test. The interactive
@@ -73,6 +73,15 @@ export default function ExamReview({ title, test }: { title: string; test: ExamT
             <div key={groupIndex} className="mt-4">
               <p className="text-sm font-semibold text-slate-700">{group.instructions}</p>
               {group.map && <ExamMapView map={group.map} title={group.title} />}
+              {group.type === "words" && group.text && (
+                <p className="mt-2 rounded-2xl bg-slate-50 p-4 text-sm leading-7 text-slate-800">
+                  {group.text.replace(/\{\{([^}]+)\}\}/g, (_, id: string) => {
+                    const question = group.questions.find((item) => item.id === id);
+                    if (!question) return "";
+                    return question.prompt.replace(/_+$/, "") + "_".repeat(acceptedAnswers(question)[0].length);
+                  })}
+                </p>
+              )}
               {group.type === "matching" && group.options && !group.map && (
                 <ul className="mt-2 text-sm leading-6 text-slate-600">
                   {group.options.map((option) => (
