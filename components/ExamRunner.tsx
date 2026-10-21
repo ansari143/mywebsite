@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { track } from "@vercel/analytics";
+import ExamMapView from "@/components/ExamMapView";
+import { AudioPanel, useListeningPlayer } from "@/components/ListeningAudio";
 import {
   GROUP_TYPE_LABELS,
   WORD_LIMIT_TEXT,
@@ -40,15 +42,19 @@ export default function ExamRunner({ test, title, examLabel }: { test: ExamTest;
   const [mobilePane, setMobilePane] = useState<"passage" | "questions">("passage");
   const [confirming, setConfirming] = useState(false);
   const topRef = useRef<HTMLDivElement>(null);
+  const hasAudio = test.sections.some((section) => section.audio);
+  const player = useListeningPlayer(test.sections, setSectionIndex);
+  const stopAudio = player.stop;
 
   const answeredCount = all.filter((item) => answers[item.question.id]?.trim()).length;
 
   const finish = useCallback(() => {
+    stopAudio();
     setPhase("finished");
     setConfirming(false);
     setElapsed(Math.round((Date.now() - startedAt) / 1000));
     topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-  }, [startedAt]);
+  }, [startedAt, stopAudio]);
 
   // Countdown; the test submits itself when time runs out, as in the real exam.
   useEffect(() => {
@@ -103,6 +109,8 @@ export default function ExamRunner({ test, title, examLabel }: { test: ExamTest;
     setSecondsLeft(test.durationMinutes * 60);
     setStartedAt(Date.now());
     setPhase("running");
+    // Like the real test, the recording starts with the timer and plays straight through.
+    if (hasAudio && withTimer) player.play(0, true);
     topRef.current?.scrollIntoView({ block: "start" });
   };
 
@@ -144,7 +152,14 @@ export default function ExamRunner({ test, title, examLabel }: { test: ExamTest;
           </div>
         </dl>
         <ul className="mt-5 list-disc space-y-1 pl-5 text-sm leading-7 text-slate-700">
-          <li>The timer starts when you press Start. When it reaches zero, your answers are submitted automatically.</li>
+          {hasAudio ? (
+            <li>
+              Timed mode plays the recording once, straight through all {test.sections.length} parts, as in the real test.
+              Practice mode lets you play, pause and replay each part. Turn your sound on.
+            </li>
+          ) : (
+            <li>The timer starts when you press Start. When it reaches zero, your answers are submitted automatically.</li>
+          )}
           <li>Use the numbered navigator to move between questions, and flag any you want to come back to.</li>
           <li>For typed answers, keep within the word limit. Answers over the limit are marked wrong, as in the real test.</li>
           <li>You can submit early. Your score, the correct answers and explanations appear straight away.</li>
@@ -209,7 +224,14 @@ export default function ExamRunner({ test, title, examLabel }: { test: ExamTest;
             Review each question below: correct answers are green, and every question has an explanation.
           </p>
           <div className="mt-4 flex flex-wrap gap-3">
-            <button type="button" onClick={() => setPhase("intro")} className="site-btn-primary px-5 py-3">
+            <button
+              type="button"
+              onClick={() => {
+                player.stop();
+                setPhase("intro");
+              }}
+              className="site-btn-primary px-5 py-3"
+            >
               Try again
             </button>
           </div>
@@ -285,6 +307,10 @@ export default function ExamRunner({ test, title, examLabel }: { test: ExamTest;
         </div>
       )}
 
+      {section.audio && (
+        <AudioPanel section={section} sectionIndex={sectionIndex} player={player} examMode={timed} done={done} />
+      )}
+
       <div className={section.passage ? "grid gap-4 lg:grid-cols-2" : ""}>
         {section.passage && (
           <article
@@ -320,10 +346,11 @@ export default function ExamRunner({ test, title, examLabel }: { test: ExamTest;
                 <p className="mt-1 text-sm leading-6 text-slate-700">{group.instructions}</p>
                 {group.type === "completion" && group.wordLimit && (
                   <p className="mt-1 text-sm font-semibold text-slate-900">
-                    Write {WORD_LIMIT_TEXT[group.wordLimit] ?? `NO MORE THAN ${group.wordLimit} WORDS`} for each answer.
+                    Write {group.limitText ?? WORD_LIMIT_TEXT[group.wordLimit] ?? `NO MORE THAN ${group.wordLimit} WORDS`} for each answer.
                   </p>
                 )}
-                {group.type === "matching" && group.options && (
+                {group.map && <ExamMapView map={group.map} title={group.title} />}
+                {group.type === "matching" && group.options && !group.map && (
                   <ul className="mt-3 space-y-1 rounded-2xl bg-slate-50 p-3 text-sm leading-6">
                     {group.options.map((option) => (
                       <li key={option.id}>

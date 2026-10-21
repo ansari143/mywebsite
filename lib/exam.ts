@@ -22,12 +22,23 @@ export type ExamGroupType =
   | "matching" // one shared option list (headings, paragraphs, people, endings)
   | "completion"; // typed answer with a word limit
 
+// A simple plan for map-labelling questions: fixed landmarks plus lettered spots.
+export type ExamMap = {
+  width: number;
+  height: number;
+  features: { label: string; x: number; y: number; w: number; h: number; shape?: "rect" | "ellipse" | "path" }[];
+  spots: { id: string; x: number; y: number }[];
+  compass?: boolean;
+};
+
 export type ExamGroup = {
   type: ExamGroupType;
   instructions: string;
   title?: string; // e.g. a summary or table heading
   options?: ExamOption[]; // shared options for "matching"
   wordLimit?: number; // for "completion"
+  limitText?: string; // overrides the default word-limit wording
+  map?: ExamMap; // plan shown above map-labelling questions
   questions: ExamQuestion[];
 };
 
@@ -37,10 +48,22 @@ export type ExamPassage = {
   paragraphs: { label?: string; text: string }[];
 };
 
+export type ExamVoice = { gender: "female" | "male"; accent: "en-GB" | "en-US" | "en-AU" };
+
+// Listening recordings are read aloud by the browser, one line per utterance.
+// `pause` lines give the official reading/checking time between parts of a recording.
+export type ExamAudioLine = { speaker: string; text: string } | { pause: number };
+
+export type ExamAudio = {
+  voices: Record<string, ExamVoice>;
+  script: ExamAudioLine[];
+};
+
 export type ExamSection = {
   id: string;
   title: string;
   passage?: ExamPassage;
+  audio?: ExamAudio;
   groups: ExamGroup[];
 };
 

@@ -1,4 +1,6 @@
+import ExamMapView from "@/components/ExamMapView";
 import { answerText, numberedQuestions, optionsFor, type ExamTest } from "@/lib/exam";
+import { isSpoken } from "@/lib/speech";
 
 // Server-rendered copy of every passage and question in a test. The interactive
 // runner only renders after hydration, so without this the content never reaches
@@ -32,8 +34,7 @@ export default function ExamReview({ title, test }: { title: string; test: ExamT
         {title}: all {all.length} questions with answers
       </h2>
       <p className="mt-2 text-sm leading-7 text-slate-600">
-        Prefer to work through the test on paper? Read each passage, answer the questions, then open &ldquo;Show
-        answer&rdquo; to check.
+        Prefer to work through the test on paper? Answer the questions, then open &ldquo;Show answer&rdquo; to check.
       </p>
 
       {test.sections.map((section, sectionIndex) => (
@@ -54,10 +55,25 @@ export default function ExamReview({ title, test }: { title: string; test: ExamT
             </details>
           )}
 
+          {section.audio && (
+            <details className="rounded-2xl border border-slate-200 p-4">
+              <summary className="cursor-pointer font-semibold text-slate-900">{section.title}: transcript</summary>
+              <div className="mt-3 space-y-2 text-sm leading-7">
+                {section.audio.script.filter(isSpoken).map((line, index) => (
+                  <p key={index}>
+                    <strong className="mr-1">{line.speaker}:</strong>
+                    {line.text}
+                  </p>
+                ))}
+              </div>
+            </details>
+          )}
+
           {section.groups.map((group, groupIndex) => (
             <div key={groupIndex} className="mt-4">
               <p className="text-sm font-semibold text-slate-700">{group.instructions}</p>
-              {group.type === "matching" && group.options && (
+              {group.map && <ExamMapView map={group.map} title={group.title} />}
+              {group.type === "matching" && group.options && !group.map && (
                 <ul className="mt-2 text-sm leading-6 text-slate-600">
                   {group.options.map((option) => (
                     <li key={option.id}>

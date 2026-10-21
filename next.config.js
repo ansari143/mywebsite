@@ -95,6 +95,12 @@ const nextConfig = {
         permanent: true,
       },
       { source: "/resources/country/india/:path*", destination: "/resources", permanent: true },
+      // IELTS Listening sets 3-5 were transcript drills; replaced by full tests with audio.
+      {
+        source: "/practice-tests/ielts/ielts-listening-mock-test-:n(3|4|5)/:path*",
+        destination: "/practice-tests/ielts",
+        permanent: true,
+      },
       // IELTS Reading sets 3-5 were snippet drills; replaced by full official-format tests.
       {
         source: "/practice-tests/ielts/:set(ielts-academic-reading-practice-test|ielts-general-training-reading-practice-test)-:n(3|4|5)/:path*",

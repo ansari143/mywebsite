@@ -40,6 +40,49 @@ describe("official-format tests", () => {
     }
   });
 
+  it("have typed answers that appear in the passage or recording", () => {
+    // Letters spelled out ("K, O, W...") and punctuation are ignored when comparing.
+    const squash = (text: string) => text.toLowerCase().replace(/[^a-z0-9]/g, "");
+    for (const set of examSets) {
+      for (const { group, question, number, sectionIndex } of numberedQuestions(set.exam!)) {
+        if (group.type !== "completion") continue;
+        const section = set.exam!.sections[sectionIndex];
+        const source = squash(
+          [
+            ...(section.passage?.paragraphs.map((p) => p.text) ?? []),
+            ...(section.audio?.script.map((line) => ("text" in line ? line.text : "")) ?? []),
+          ].join(" "),
+        );
+        const found = acceptedAnswers(question).some((answer) => source.includes(squash(answer)));
+        expect(found, `${set.slug} Q${number}: answer not found in source`).toBe(true);
+      }
+    }
+  });
+
+  it("give listening parts ten questions, audio and a voice for every speaker", () => {
+    const listening = examSets.filter((s) => s.practiceGroup === "ielts-listening");
+    expect(listening.length).toBeGreaterThanOrEqual(2);
+    for (const set of listening) {
+      expect(set.exam!.sections.length).toBe(4);
+      for (const section of set.exam!.sections) {
+        expect(section.groups.reduce((n, g) => n + g.questions.length, 0), `${set.slug} ${section.title}`).toBe(10);
+        expect(section.audio, `${set.slug} ${section.title}: audio`).toBeDefined();
+        for (const line of section.audio!.script) {
+          if ("speaker" in line) expect(section.audio!.voices[line.speaker], `${set.slug}: no voice for ${line.speaker}`).toBeDefined();
+        }
+      }
+    }
+  });
+
+  it("label maps only with spots that are drawn", () => {
+    for (const set of examSets) {
+      for (const { group, question } of numberedQuestions(set.exam!)) {
+        if (!group.map) continue;
+        expect(group.map.spots.map((spot) => spot.id)).toContain(acceptedAnswers(question)[0]);
+      }
+    }
+  });
+
   it("use every option in True/False/Not Given and Yes/No/Not Given groups", () => {
     for (const set of examSets) {
       const answers = new Set(
@@ -47,7 +90,7 @@ describe("official-format tests", () => {
           .filter(({ group }) => group.type === "tfng" || group.type === "ynng")
           .map(({ question }) => acceptedAnswers(question)[0]),
       );
-      expect(answers.has("NOT GIVEN"), `${set.slug}: no NOT GIVEN answer`).toBe(true);
+      if (answers.size > 0) expect(answers.has("NOT GIVEN"), `${set.slug}: no NOT GIVEN answer`).toBe(true);
     }
   });
 });
