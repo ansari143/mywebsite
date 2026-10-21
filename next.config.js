@@ -95,6 +95,12 @@ const nextConfig = {
         permanent: true,
       },
       { source: "/resources/country/india/:path*", destination: "/resources", permanent: true },
+      // IELTS Reading sets 3-5 were snippet drills; replaced by full official-format tests.
+      {
+        source: "/practice-tests/ielts/:set(ielts-academic-reading-practice-test|ielts-general-training-reading-practice-test)-:n(3|4|5)/:path*",
+        destination: "/practice-tests/ielts",
+        permanent: true,
+      },
       ...removedResourceSlugs.map((slug) => ({
         source: `/resources/${slug}`,
         destination: "/resources",

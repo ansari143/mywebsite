@@ -1,9 +1,9 @@
-import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import PracticeTestClient from "@/components/PracticeTestClient";
+import ExamRunner from "@/components/ExamRunner";
+import ExamReview from "@/components/ExamReview";
+import { examFor } from "@/lib/exam";
 import { DESCRIPTION_MAX, TITLE_MAX, fitText } from "@/lib/seo";
-import PracticeQuestionReview, { fromPracticeQuestions } from "@/components/PracticeQuestionReview";
 import {
   getPracticeSet,
   getIeltsPracticeGroups,
@@ -164,30 +164,14 @@ export default async function PracticeSetPage({ params }: Props) {
           </div>
         </section>
 
-        <section className="rounded-3xl border border-slate-700 bg-[#111827] p-6 shadow-sm sm:p-8">
-          <h2 className="text-xl font-bold text-white">Practice set details</h2>
+        <ExamRunner test={examFor(set)} title={set.title} examLabel={set.sectionLabel ?? examLabel} />
 
-          <div className="mt-5 grid gap-3 sm:grid-cols-2">
-            <StatCard title="Questions" value={set.questionCount} />
-            <StatCard title="Estimated Time" value={`${set.estimatedMinutes} minutes`} />
-          </div>
-
-          <div className="mt-6 flex justify-center">
-            <Link
-              href={`/practice-tests/${category}/${setId}/start`}
-              className="site-btn-primary px-6 py-3 text-center"
-            >
-              Start Practice Test
-            </Link>
-          </div>
-        </section>
-
-        <PracticeQuestionReview title={set.title} questions={fromPracticeQuestions(set.questions)} />
+        <ExamReview title={set.title} test={examFor(set)} />
 
         <section className="rounded-3xl border border-amber-700 bg-amber-950/40 p-5 text-sm leading-7 text-slate-300">
           <span className="font-semibold text-white">Important note:</span>{" "}
           {isIelts
-            ? "These are original IELTS-style practice questions for self-assessment. They are not official IELTS materials. Writing and speaking improvement still benefits from teacher review, examiner-style feedback, or recorded practice."
+            ? "These are original IELTS-style practice questions for self-assessment. They are not official IELTS or Cambridge materials, and the band shown is an estimate from the published raw-score guide. Writing and speaking improvement still benefits from teacher review, examiner-style feedback, or recorded practice."
             : "These are original TOEFL-style practice questions for self-assessment. They are not official ETS materials. Speaking and writing improvement still benefits from mentor feedback, rubric-based review, or recorded response analysis."}
         </section>
       </div>
@@ -196,11 +180,11 @@ export default async function PracticeSetPage({ params }: Props) {
 
   return (
     <div className="site-page">
-      <section className="rounded-3xl border border-slate-700 bg-[#111827] p-6 shadow-sm sm:p-8">
-        <PracticeTestClient set={set} />
-      </section>
+      <HeroSection badge={set.sectionLabel ?? set.examType} title={set.title} description={set.description} tags={[set.level]} />
 
-      <PracticeQuestionReview title={set.title} questions={fromPracticeQuestions(set.questions)} />
+      <ExamRunner test={examFor(set)} title={set.title} examLabel={set.examType} />
+
+      <ExamReview title={set.title} test={examFor(set)} />
     </div>
   );
 }

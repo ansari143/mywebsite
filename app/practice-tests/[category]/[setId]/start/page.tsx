@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import PracticeTestClient from "@/components/PracticeTestClient";
+import ExamRunner from "@/components/ExamRunner";
+import { examFor } from "@/lib/exam";
 import { getPracticeSet } from "@/data/practiceTests";
 
 type Props = {
@@ -54,9 +55,7 @@ export default async function PracticeSetStartPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="rounded-3xl border border-slate-700 bg-[#111827] p-6 shadow-sm sm:p-8">
-        <PracticeTestClient set={set} />
-      </section>
+      <ExamRunner test={examFor(set)} title={set.title} examLabel={set.examType} />
     </div>
   );
 }

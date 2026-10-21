@@ -1,0 +1,105 @@
+import { answerText, numberedQuestions, optionsFor, type ExamTest } from "@/lib/exam";
+
+// Server-rendered copy of every passage and question in a test. The interactive
+// runner only renders after hydration, so without this the content never reaches
+// the HTML that search engines index. Answers stay collapsed so students can self-test.
+export default function ExamReview({ title, test }: { title: string; test: ExamTest }) {
+  const all = numberedQuestions(test);
+  if (all.length === 0) return null;
+
+  // schema.org Quiz markup; capped so long tests don't double the page weight.
+  const quizSchema = {
+    "@context": "https://schema.org",
+    "@type": "Quiz",
+    name: title,
+    educationalLevel: "Exam preparation",
+    hasPart: all.slice(0, 50).map(({ group, question }) => ({
+      "@type": "Question",
+      eduQuestionType: group.type === "completion" ? "Fill in the blank" : "Multiple choice",
+      text: question.prompt,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: answerText(group, question),
+        answerExplanation: { "@type": "Comment", text: question.explanation },
+      },
+    })),
+  };
+
+  return (
+    <section className="rounded-3xl border border-slate-200 bg-white p-6 text-slate-800 shadow-sm sm:p-8">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(quizSchema).replace(/</g, "\\u003c") }} />
+      <h2 className="text-xl font-bold text-slate-900">
+        {title}: all {all.length} questions with answers
+      </h2>
+      <p className="mt-2 text-sm leading-7 text-slate-600">
+        Prefer to work through the test on paper? Read each passage, answer the questions, then open &ldquo;Show
+        answer&rdquo; to check.
+      </p>
+
+      {test.sections.map((section, sectionIndex) => (
+        <div key={section.id} className="mt-8">
+          {section.passage && (
+            <details className="rounded-2xl border border-slate-200 p-4">
+              <summary className="cursor-pointer font-semibold text-slate-900">
+                {section.title}: {section.passage.title}
+              </summary>
+              <div className="mt-3 space-y-3 text-sm leading-7">
+                {section.passage.paragraphs.map((paragraph, index) => (
+                  <p key={index}>
+                    {paragraph.label && <strong className="mr-2">{paragraph.label}</strong>}
+                    {paragraph.text}
+                  </p>
+                ))}
+              </div>
+            </details>
+          )}
+
+          {section.groups.map((group, groupIndex) => (
+            <div key={groupIndex} className="mt-4">
+              <p className="text-sm font-semibold text-slate-700">{group.instructions}</p>
+              {group.type === "matching" && group.options && (
+                <ul className="mt-2 text-sm leading-6 text-slate-600">
+                  {group.options.map((option) => (
+                    <li key={option.id}>
+                      <strong className="mr-2">{option.id}</strong>
+                      {option.text}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <ol className="mt-3 space-y-3">
+                {all
+                  .filter((item) => item.sectionIndex === sectionIndex && item.group === group)
+                  .map(({ number, question }) => (
+                    <li key={question.id} className="rounded-2xl border border-slate-200 p-4">
+                      <h3 className="font-semibold leading-7 text-slate-900">
+                        <span className="mr-2 text-slate-500">Q{number}.</span>
+                        {question.prompt}
+                      </h3>
+                      {group.type === "mcq" && (
+                        <ul className="mt-2 grid gap-1 text-sm leading-6 text-slate-700 sm:grid-cols-2">
+                          {optionsFor(group, question).map((option) => (
+                            <li key={option.id}>
+                              <strong className="mr-1">{option.id}.</strong>
+                              {option.text}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      <details className="mt-3 rounded-xl border border-slate-200 p-3 text-sm leading-7">
+                        <summary className="cursor-pointer font-semibold text-blue-700">Show answer</summary>
+                        <p className="mt-2 text-slate-900">
+                          <strong>Answer: {answerText(group, question)}</strong>
+                        </p>
+                        <p className="mt-1 text-slate-600">{question.explanation}</p>
+                      </details>
+                    </li>
+                  ))}
+              </ol>
+            </div>
+          ))}
+        </div>
+      ))}
+    </section>
+  );
+}

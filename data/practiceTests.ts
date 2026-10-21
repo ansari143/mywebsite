@@ -1,4 +1,6 @@
 ﻿import { aiSkillsPracticeSets } from "@/data/aiSkillsPractice";
+import type { ExamTest } from "@/lib/exam";
+import { ieltsReadingTests } from "@/data/ieltsReading";
 
 export type PracticeCategory = "ielts" | "toefl" | "ai-skills" | "aviation";
 
@@ -36,6 +38,8 @@ export type PracticeSet = {
   questions: PracticeQuestion[];
   isOriginal?: boolean;
   isLive?: boolean;
+  // Official-format test (passages, question groups). When set, `questions` is empty.
+  exam?: ExamTest;
 };
 
 type IeltsPracticeGroupKey =
@@ -88,7 +92,7 @@ const ieltsPracticeGroupMeta = [
     bestFor:
       "Students preparing for study abroad applications, pathway programs, and academic admissions.",
     note:
-      "This site uses objective question types to strengthen skimming, scanning, vocabulary in context, and evidence-based answer selection.",
+      "Full tests in the official format: three long passages and the real question types, including True/False/Not Given, matching headings and sentence completion, with an estimated band score.",
   },
   {
     key: "ielts-general-reading" as const,
@@ -101,7 +105,7 @@ const ieltsPracticeGroupMeta = [
     bestFor:
       "Employees, job-seekers, and migration applicants preparing for IELTS General Training.",
     note:
-      "Use these sets to improve fast information retrieval, instruction-reading, and practical English accuracy in work and migration contexts.",
+      "Full tests in the official format: short everyday texts, workplace texts and one longer article, with the real question types and an estimated band score.",
   },
   {
     key: "ielts-writing" as const,
@@ -329,143 +333,6 @@ function createIeltsListeningQuestions(setNumber: number): PracticeQuestion[] {
   });
 }
 
-function createIeltsAcademicReadingQuestions(setNumber: number): PracticeQuestion[] {
-  const topics = [
-    { subject: "urban farming", benefit: "local food supply", caution: "high setup cost", keyword: "sustainable", synonym: "long-term" },
-    { subject: "sleep research", benefit: "memory consolidation", caution: "screen exposure", keyword: "restore", synonym: "renew" },
-    { subject: "museum education", benefit: "visual learning", caution: "limited context", keyword: "engage", synonym: "involve" },
-    { subject: "remote teamwork", benefit: "location flexibility", caution: "communication gaps", keyword: "collaborative", synonym: "cooperative" },
-    { subject: "public transport planning", benefit: "reduced congestion", caution: "funding delays", keyword: "efficient", synonym: "productive" },
-    { subject: "marine conservation", benefit: "biodiversity protection", caution: "illegal fishing", keyword: "fragile", synonym: "delicate" },
-    { subject: "language immersion", benefit: "faster fluency", caution: "initial discomfort", keyword: "acquire", synonym: "gain" },
-    { subject: "solar energy use", benefit: "lower emissions", caution: "weather dependence", keyword: "generate", synonym: "produce" },
-    { subject: "workplace mentoring", benefit: "skill transfer", caution: "time pressure", keyword: "guidance", synonym: "support" },
-    { subject: "student budgeting", benefit: "better control of spending", caution: "unplanned purchases", keyword: "allocate", synonym: "distribute" },
-  ] as const;
-
-  return topics.flatMap((topic, round) => {
-    const seed = setNumber * 300 + round * 10;
-    const sampleSize = 80 + setNumber * 20 + round * 10;
-    const improvement = 10 + setNumber * 3 + round;
-
-    return [
-      createGeneratedQuestion(
-        `ielts-academic-reading-${setNumber}-${round + 1}`,
-        `Passage: 'A recent study on ${topic.subject} found that one major advantage is ${topic.benefit}. However, researchers still warn about ${topic.caution}.' What is the main benefit mentioned?`,
-        topic.benefit,
-        [topic.caution, `${topic.subject} publicity`, "longer holidays"],
-        `The passage directly identifies ${topic.benefit} as the main advantage.`,
-        "academic reading main idea",
-        "easy",
-        seed + 1
-      ),
-      createGeneratedQuestion(
-        `ielts-academic-reading-${setNumber}-${round + 11}`,
-        `In the passage, the word '${topic.keyword}' is closest in meaning to:`,
-        topic.synonym,
-        ["delay", "ignore", "replace"],
-        `In this context, '${topic.keyword}' is closest in meaning to '${topic.synonym}'.`,
-        "academic reading vocabulary",
-        "medium",
-        seed + 2
-      ),
-      createGeneratedQuestion(
-        `ielts-academic-reading-${setNumber}-${round + 21}`,
-        `Passage detail: 'The researchers surveyed ${sampleSize} participants, and ${improvement}% reported a positive change after the intervention.' How many participants were surveyed?`,
-        `${sampleSize}`,
-        [`${sampleSize - 10}`, `${sampleSize + 10}`, `${improvement}`],
-        `The passage clearly says the researchers surveyed ${sampleSize} participants.`,
-        "academic reading detail",
-        "easy",
-        seed + 3
-      ),
-      createGeneratedQuestion(
-        `ielts-academic-reading-${setNumber}-${round + 31}`,
-        `Based on the passage, what is the writer most likely recommending?`,
-        `Use ${topic.subject} carefully while monitoring ${topic.caution}`,
-        [
-          `Avoid ${topic.subject} completely`,
-          `Focus only on advertising ${topic.subject}`,
-          "Ignore any limitations in the research",
-        ],
-        `The passage presents a benefit but also a caution, so the balanced recommendation is to use ${topic.subject} while monitoring ${topic.caution}.`,
-        "academic reading inference",
-        "hard",
-        seed + 4
-      ),
-    ];
-  });
-}
-
-function createIeltsGeneralReadingQuestions(setNumber: number): PracticeQuestion[] {
-  const notices = [
-    { textType: "job advert", action: "submit a CV", condition: "two references", place: "HR desk", keyword: "closing date" },
-    { textType: "tenant notice", action: "report repairs online", condition: "include flat number", place: "housing portal", keyword: "urgent issue" },
-    { textType: "staff memo", action: "book leave early", condition: "manager approval", place: "internal system", keyword: "peak period" },
-    { textType: "community notice", action: "register children in advance", condition: "bring proof of age", place: "reception office", keyword: "limited seats" },
-    { textType: "bank message", action: "update address details", condition: "show photo ID", place: "local branch", keyword: "security check" },
-    { textType: "travel leaflet", action: "arrive before boarding", condition: "carry printed ticket", place: "platform gate", keyword: "late arrivals" },
-    { textType: "training email", action: "confirm attendance", condition: "reply by Friday", place: "course inbox", keyword: "waiting list" },
-    { textType: "college notice", action: "renew ID card", condition: "pay the replacement fee", place: "student office", keyword: "lost card" },
-    { textType: "clinic reminder", action: "fast before the test", condition: "drink only water", place: "test center", keyword: "morning appointment" },
-    { textType: "warehouse instruction", action: "wear safety boots", condition: "sign the shift log", place: "entry station", keyword: "site rules" },
-  ] as const;
-
-  return notices.flatMap((notice, round) => {
-    const seed = setNumber * 400 + round * 10;
-    const dayOptions = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"] as const;
-    const correctDay = dayOptions[(round + setNumber) % dayOptions.length];
-    const fee = 15 + setNumber * 4 + round * 2;
-
-    return [
-      createGeneratedQuestion(
-        `ielts-general-reading-${setNumber}-${round + 1}`,
-        `Notice: 'In this ${notice.textType}, applicants must ${notice.action} and provide ${notice.condition}.' What must the reader do?`,
-        notice.action,
-        [notice.condition, "wait for a phone call only", "bring a family member"],
-        `The notice directly tells the reader to ${notice.action}.`,
-        "general reading instruction",
-        "easy",
-        seed + 1
-      ),
-      createGeneratedQuestion(
-        `ielts-general-reading-${setNumber}-${round + 11}`,
-        `Notice: 'If you need help, visit the ${notice.place}. Staff are available every ${correctDay} afternoon.' When are staff available?`,
-        `${correctDay} afternoon`,
-        ["Monday morning", `${correctDay} morning`, "Saturday afternoon"],
-        `The notice states that staff are available every ${correctDay} afternoon.`,
-        "general reading detail",
-        "easy",
-        seed + 2
-      ),
-      createGeneratedQuestion(
-        `ielts-general-reading-${setNumber}-${round + 21}`,
-        `Notice: 'A fee of $${fee} applies, especially in cases involving ${notice.keyword}.' What fee is mentioned?`,
-        `$${fee}`,
-        [`$${fee - 5}`, `$${fee + 5}`, `$${fee + 10}`],
-        `The notice clearly mentions a fee of $${fee}.`,
-        "general reading scanning",
-        "medium",
-        seed + 3
-      ),
-      createGeneratedQuestion(
-        `ielts-general-reading-${setNumber}-${round + 31}`,
-        `What is the main purpose of this ${notice.textType}?`,
-        `To explain how readers should respond and what condition they must meet`,
-        [
-          "To tell readers to ignore deadlines",
-          "To advertise entertainment options",
-          "To compare several unrelated services",
-        ],
-        `The purpose is practical instruction: it explains the action required and the condition readers must meet.`,
-        "general reading purpose",
-        "medium",
-        seed + 4
-      ),
-    ];
-  });
-}
-
 function createIeltsWritingStrategyQuestions(setNumber: number): PracticeQuestion[] {
   const topics = [
     { focus: "Task 1 overview", rule: "summarize the main trend", mistake: "listing every number", keyword: "overview" },
@@ -592,12 +459,14 @@ function createIeltsSpeakingQuestions(setNumber: number): PracticeQuestion[] {
   });
 }
 
+type IeltsGeneratedGroupKey = Exclude<IeltsPracticeGroupKey, "ielts-academic-reading" | "ielts-general-reading">;
+
 function createIeltsPracticeSet(
-  key: IeltsPracticeGroupKey,
+  key: IeltsGeneratedGroupKey,
   setNumber: number
 ): PracticeSet {
   const baseMeta: Record<
-    IeltsPracticeGroupKey,
+    IeltsGeneratedGroupKey,
     {
       title: string;
       slug: string;
@@ -625,42 +494,6 @@ function createIeltsPracticeSet(
         "IELTS listening answers",
         "IELTS practice for students and immigrants",
         `IELTS listening set ${setNumber}`,
-      ],
-    },
-    "ielts-academic-reading": {
-      title: `IELTS Academic Reading Practice Test - Set ${setNumber}`,
-      slug: `ielts-academic-reading-practice-test-${setNumber}`,
-      description:
-        "Academic reading practice with 40 questions for passage analysis, vocabulary in context, inference, and detail tracking under IELTS-style timing.",
-      minutes: 60,
-      level: setNumber === 1 ? "beginner" : "intermediate",
-      intro:
-        "Use this set if you need stronger academic reading control for university-focused IELTS preparation.",
-      sectionLabel: "Academic Reading Mock Test",
-      keywords: [
-        "IELTS academic reading practice",
-        "IELTS reading mock",
-        "IELTS study abroad reading",
-        "IELTS academic reading answers",
-        `IELTS academic reading set ${setNumber}`,
-      ],
-    },
-    "ielts-general-reading": {
-      title: `IELTS General Training Reading Practice Test - Set ${setNumber}`,
-      slug: `ielts-general-training-reading-practice-test-${setNumber}`,
-      description:
-        "General Training reading practice with 40 questions based on notices, emails, work messages, and practical English situations.",
-      minutes: 60,
-      level: setNumber === 1 ? "beginner" : "intermediate",
-      intro:
-        "Use this set if you are preparing for work, migration, or general English use cases through IELTS General Training.",
-      sectionLabel: "General Training Reading Mock Test",
-      keywords: [
-        "IELTS general reading practice",
-        "IELTS migration reading",
-        "IELTS general training mock",
-        "IELTS work visa English practice",
-        `IELTS general reading set ${setNumber}`,
       ],
     },
     "ielts-writing": {
@@ -705,13 +538,9 @@ function createIeltsPracticeSet(
   const questions =
     key === "ielts-listening"
       ? createIeltsListeningQuestions(setNumber)
-      : key === "ielts-academic-reading"
-        ? createIeltsAcademicReadingQuestions(setNumber)
-        : key === "ielts-general-reading"
-          ? createIeltsGeneralReadingQuestions(setNumber)
-          : key === "ielts-writing"
-            ? createIeltsWritingStrategyQuestions(setNumber)
-            : createIeltsSpeakingQuestions(setNumber);
+      : key === "ielts-writing"
+        ? createIeltsWritingStrategyQuestions(setNumber)
+        : createIeltsSpeakingQuestions(setNumber);
 
   return {
     id: `${key}-set-${setNumber}`,
@@ -1233,6 +1062,39 @@ export const practiceCategories: PracticeCategoryMeta[] = [
     ctaLabel: "Start Aviation Practice",
   },
 ];
+
+const ieltsReadingPracticeSets: PracticeSet[] = ieltsReadingTests.map((item) => {
+  const academic = item.track === "academic";
+  return {
+    id: `ielts-${item.track}-reading-${item.number}`,
+    slug: academic
+      ? `ielts-academic-reading-practice-test-${item.number}`
+      : `ielts-general-training-reading-practice-test-${item.number}`,
+    category: "ielts",
+    practiceGroup: academic ? "ielts-academic-reading" : "ielts-general-reading",
+    title: item.title,
+    description: item.description,
+    examType: "IELTS",
+    sectionLabel: academic ? "Academic Reading" : "General Training Reading",
+    level: "intermediate",
+    questionCount: 40,
+    estimatedMinutes: 60,
+    seoTitle: `${item.title} with Answers`,
+    seoDescription: `${item.description} Free, with answers, explanations and an estimated band score.`,
+    keywords: [
+      academic ? "IELTS Academic Reading practice test" : "IELTS General Training Reading practice test",
+      "IELTS reading true false not given",
+      "IELTS matching headings practice",
+      "IELTS reading band score",
+      ...item.topics,
+    ],
+    intro: item.description,
+    isOriginal: true,
+    isLive: true,
+    questions: [],
+    exam: item.test,
+  };
+});
 
 export const practiceSets: PracticeSet[] = [
   ...aiSkillsPracticeSets,
@@ -5323,16 +5185,7 @@ export const practiceSets: PracticeSet[] = [
   createIeltsPracticeSet("ielts-listening", 3),
   createIeltsPracticeSet("ielts-listening", 4),
   createIeltsPracticeSet("ielts-listening", 5),
-  createIeltsPracticeSet("ielts-academic-reading", 1),
-  createIeltsPracticeSet("ielts-academic-reading", 2),
-  createIeltsPracticeSet("ielts-academic-reading", 3),
-  createIeltsPracticeSet("ielts-academic-reading", 4),
-  createIeltsPracticeSet("ielts-academic-reading", 5),
-  createIeltsPracticeSet("ielts-general-reading", 1),
-  createIeltsPracticeSet("ielts-general-reading", 2),
-  createIeltsPracticeSet("ielts-general-reading", 3),
-  createIeltsPracticeSet("ielts-general-reading", 4),
-  createIeltsPracticeSet("ielts-general-reading", 5),
+  ...ieltsReadingPracticeSets,
   createIeltsPracticeSet("ielts-writing", 1),
   createIeltsPracticeSet("ielts-writing", 2),
   createIeltsPracticeSet("ielts-writing", 3),
