@@ -79,3 +79,17 @@ describe("content pages", () => {
     expect(duplicates(skillsPages.map((p) => p.slug))).toEqual([]);
   });
 });
+
+describe("course links", () => {
+  it("point at specific course pages, not search results", async () => {
+    const { readFileSync } = await import("node:fs");
+    for (const file of ["data/aiCareerRoadmaps.ts", "app/skills/ai-roadmap/page.tsx"]) {
+      const text = readFileSync(file, "utf8");
+      expect(text, `${file}: search link`).not.toMatch(/udemy\.com\/courses\/search/);
+      const links = text.match(/https:\/\/www\.(udemy\.com|linkedin\.com)\/[^"]+/g) ?? [];
+      for (const link of links) {
+        expect(link, `${file}: ${link}`).toMatch(/^https:\/\/www\.(udemy\.com\/course\/[a-z0-9-]+\/|linkedin\.com\/learning\/[a-z0-9-]+)$/);
+      }
+    }
+  });
+});
