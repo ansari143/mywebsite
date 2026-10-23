@@ -714,6 +714,348 @@ const general2: ExamTest = {
   ],
 };
 
+// ─── Academic Test 3 ────────────────────────────────────────────────────────
+
+const academic3: ExamTest = {
+  durationMinutes: 60,
+  scoring: "ielts-academic-reading",
+  sections: [
+    {
+      id: "passage-1",
+      title: "Passage 1",
+      passage: {
+        title: "The Return of the Night Train",
+        paragraphs: [
+          { label: "A", text: "For much of the twentieth century, overnight trains were a familiar way to travel across Europe. Passengers boarded in the evening, slept in a small cabin or a reclining seat, and woke up hundreds of kilometres away. From the 1990s, however, the network shrank rapidly. Low-cost airlines offered cheap, fast flights between major cities, high-speed rail lines cut daytime journey times, and many state railway companies concluded that sleeper services, with their expensive staff and old carriages, were not worth the cost." },
+          { label: "B", text: "In the last decade the trend has begun to reverse. In 2016, the Austrian national railway took over several routes that Germany's operator had abandoned and began expanding its night network under the brand Nightjet. Other operators followed, and new private companies have launched services linking cities such as Amsterdam, Berlin, Brussels and Prague." },
+          { label: "C", text: "Environmental concern is the most frequently cited reason for the revival. A journey by electric train generally produces far lower carbon emissions per passenger than the same journey by air, and a growing number of travellers say they are willing to spend more time travelling to reduce their impact. Night trains also have a practical advantage over daytime rail on longer routes: the journey takes place while passengers sleep, so a ten-hour trip costs them no working hours and saves the price of a hotel." },
+          { label: "D", text: "Running night trains profitably remains difficult, however. A sleeping car carries far fewer passengers than a daytime carriage of the same length, yet it requires staff throughout the night. Track access charges, the fees operators pay to use the rail network, vary widely from country to country and can make up a large share of a ticket's price. Many routes also cross several borders, which means dealing with different technical systems and regulations." },
+          { label: "E", text: "Rolling stock is another obstacle. Few new sleeper carriages were built during the years of decline, so operators have relied on refurbished vehicles, some more than forty years old. New trains are now being delivered, featuring compact private 'mini cabins' for single travellers, but they are expensive and take years to design and approve." },
+          { label: "F", text: "Supporters argue that governments should treat night trains like other public infrastructure. Some countries have begun offering subsidies or reducing track access charges for night services. Whether demand will remain strong once the novelty wears off is uncertain, but for now many popular routes are fully booked weeks in advance during the summer." },
+        ],
+      },
+      groups: [
+        tfng([
+          q("a3-1", "Night trains were a common way to travel across Europe for most of the twentieth century.", "TRUE", "Paragraph A: 'For much of the twentieth century, overnight trains were a familiar way to travel across Europe.'"),
+          q("a3-2", "The Austrian railway expanded its night network partly by taking over routes from another operator.", "TRUE", "Paragraph B: it 'took over several routes that Germany's operator had abandoned'."),
+          q("a3-3", "Travelling by electric train usually produces more carbon emissions per passenger than flying.", "FALSE", "Paragraph C: it 'generally produces far lower carbon emissions per passenger'."),
+          q("a3-4", "Most night train passengers are travelling for business.", "NOT GIVEN", "The passage does not say why passengers travel."),
+          q("a3-5", "A sleeping car can carry as many passengers as a daytime carriage of the same length.", "FALSE", "Paragraph D: a sleeping car 'carries far fewer passengers'."),
+          q("a3-6", "Some sleeper carriages in use today are more than forty years old.", "TRUE", "Paragraph E: 'refurbished vehicles, some more than forty years old'."),
+        ]),
+        {
+          type: "completion",
+          instructions: "Complete the summary below. Choose ONE WORD ONLY from the passage for each answer.",
+          title: "Night trains: advantages and challenges",
+          wordLimit: 1,
+          questions: [
+            q("a3-7", "Because passengers sleep on board, night trains save them the cost of a ______.", ["hotel"], "Paragraph C: it 'saves the price of a hotel'."),
+            q("a3-8", "Sleeping cars need ______ throughout the night.", ["staff"], "Paragraph D: 'it requires staff throughout the night'."),
+            q("a3-9", "Track access ______ are the fees paid to use the rail network.", ["charges"], "Paragraph D: 'Track access charges, the fees operators pay to use the rail network'."),
+            q("a3-10", "Routes that cross several ______ involve different systems and regulations.", ["borders"], "Paragraph D: 'Many routes also cross several borders'."),
+            q("a3-11", "Operators have relied on ______ vehicles because few new carriages were built.", ["refurbished"], "Paragraph E: 'operators have relied on refurbished vehicles'."),
+            q("a3-12", "New trains include 'mini cabins' for ______ travellers.", ["single"], "Paragraph E: 'compact private mini cabins for single travellers'."),
+            q("a3-13", "Some countries now offer ______ for night services.", ["subsidies"], "Paragraph F: 'Some countries have begun offering subsidies'."),
+          ],
+        },
+      ],
+    },
+    {
+      id: "passage-2",
+      title: "Passage 2",
+      passage: {
+        title: "Why We Laugh",
+        paragraphs: [
+          { label: "A", text: "Laughter is one of the most universal human behaviours. Babies begin to laugh at around three to four months old, long before they can speak, and children who are born deaf and blind laugh in much the same way as other children, which suggests that laughter is not simply learned by imitation." },
+          { label: "B", text: "Scientists who study laughter have found that most of it has little to do with jokes. The psychologist Robert Provine spent years recording conversations in public places and found that the majority of laughs followed ordinary remarks such as 'See you later' rather than anything particularly funny. In his view, laughter is primarily a social signal that shows friendliness and shared understanding." },
+          { label: "C", text: "Support for this view comes from the observation that people are around thirty times more likely to laugh when they are with others than when they are alone. When we do laugh alone, it is often in response to something social, such as a television programme or a message from a friend." },
+          { label: "D", text: "Laughter is not unique to humans. The neuroscientist Jaak Panksepp showed that rats make high-pitched sounds, too high for human ears to hear, when they are tickled, and that they seek out the hand that tickles them. Apes such as chimpanzees produce a breathy panting sound during play that many researchers consider an early form of laughter. Human laughter, by contrast, is produced while breathing out in a series of short bursts, which allows the more controlled 'ha-ha-ha' sound." },
+          { label: "E", text: "Laughter may also benefit health, although the evidence is more mixed than popular claims suggest. Studies by the psychologist Robin Dunbar found that people who had just laughed together tolerated more pain than those who had watched a neutral film, possibly because laughter triggers the release of endorphins, the body's natural painkillers. Dunbar has also argued that laughter helped early humans maintain social bonds in groups that were too large for grooming alone." },
+          { label: "F", text: "Not all laughter is the same. Research by the cognitive neuroscientist Sophie Scott has shown that listeners can usually tell genuine, spontaneous laughter from deliberate, 'posed' laughter, and that the two are produced by partly different systems in the brain. Spontaneous laughter tends to be longer and higher in pitch." },
+          { label: "G", text: "Laughter can also spread from person to person. This is one reason why recorded laughter has been added to television comedies for decades: audiences tend to laugh more, and rate jokes as funnier, when they hear others laughing." },
+        ],
+      },
+      groups: [
+        {
+          type: "matching",
+          instructions: "The passage has seven paragraphs, A–G. Which paragraph contains the following information? You may use any letter more than once.",
+          options: paragraphOptions("ABCDEFG"),
+          questions: [
+            q("a3-14", "examples of laughter in animals", "D", "Paragraph D describes tickled rats and playing chimpanzees."),
+            q("a3-15", "evidence that laughter is not only learned by copying others", "A", "Paragraph A: children born deaf and blind laugh like other children."),
+            q("a3-16", "a reason why recorded laughter is added to television programmes", "G", "Paragraph G: audiences laugh more when they hear others laughing."),
+            q("a3-17", "a comparison between laughing alone and laughing with others", "C", "Paragraph C: people are about thirty times more likely to laugh with others."),
+            q("a3-18", "a claim that laughter can reduce physical discomfort", "E", "Paragraph E: people who had laughed together tolerated more pain."),
+          ],
+        },
+        {
+          type: "matching",
+          instructions: "Match each finding or claim with the correct researcher, A–D.",
+          options: [
+            { id: "A", text: "Robert Provine" },
+            { id: "B", text: "Jaak Panksepp" },
+            { id: "C", text: "Robin Dunbar" },
+            { id: "D", text: "Sophie Scott" },
+          ],
+          questions: [
+            q("a3-19", "Laughter may have helped early humans keep large groups together.", "C", "Dunbar argued laughter helped maintain bonds in groups too large for grooming alone."),
+            q("a3-20", "Most laughter does not follow anything funny.", "A", "Provine found most laughs followed ordinary remarks."),
+            q("a3-21", "People can usually tell real laughter from forced laughter.", "D", "Scott found listeners can tell spontaneous from posed laughter."),
+            q("a3-22", "Animals that are tickled appear to want more.", "B", "Panksepp's rats 'seek out the hand that tickles them'."),
+          ],
+        },
+        {
+          type: "completion",
+          instructions: "Complete the summary below. Choose ONE WORD ONLY from the passage for each answer.",
+          title: "Facts about laughter",
+          wordLimit: 1,
+          questions: [
+            q("a3-23", "Babies start to laugh at around three to four ______ old.", ["months"], "Paragraph A: 'at around three to four months old'."),
+            q("a3-24", "Human laughter is produced while breathing ______.", ["out"], "Paragraph D: 'produced while breathing out in a series of short bursts'."),
+            q("a3-25", "After laughing together, people could tolerate more ______.", ["pain"], "Paragraph E: they 'tolerated more pain'."),
+            q("a3-26", "Spontaneous laughter is usually longer and higher in ______.", ["pitch"], "Paragraph F: 'longer and higher in pitch'."),
+          ],
+        },
+      ],
+    },
+    {
+      id: "passage-3",
+      title: "Passage 3",
+      passage: {
+        title: "Should Museums Return Their Treasures?",
+        paragraphs: [
+          { text: "Walk through almost any major museum in Europe or North America and you will find objects that were taken from other parts of the world during periods of colonial rule or war. Some were bought, and some were given as gifts, but many were removed without the consent of the people who made or owned them. In recent years, calls for these objects to be returned have grown louder, and a number of museums have begun to respond." },
+          { text: "In 2022, Germany returned more than twenty bronze sculptures to Nigeria. They were part of a collection known as the Benin Bronzes, which British soldiers looted from the Kingdom of Benin in 1897 and which were later sold to museums around the world. Several other European institutions have made similar decisions. Such returns would have seemed unthinkable twenty years ago, when most museum directors argued that their collections belonged to all of humanity and were best displayed together." },
+          { text: "That argument, often described as the 'universal museum' idea, still has supporters. They point out that a visitor to a large museum can compare objects from many civilisations in a single afternoon, and that some objects have been better protected in museums than they might have been elsewhere. I find the first point reasonable but the second unconvincing. The fact that an object was well cared for does not change how it was obtained, and many countries now have museums fully capable of preserving their own heritage." },
+          { text: "Critics of return also warn that if museums begin returning objects, they will face an endless series of claims and their collections will be emptied. In my view, this fear is exaggerated. Most claims concern a relatively small number of objects with clearly documented histories of looting, and each can be considered on its own evidence. Museums already research the history of objects before acquiring them; the same research can be applied to objects already in their collections." },
+          { text: "Return need not mean the end of international exchange. Some museums have arranged long-term loans, in which an object goes back to its country of origin and is later lent for exhibitions elsewhere. Digital technology also allows high-quality 3D scans to be shared, though I would not suggest that a digital copy is an adequate substitute for the original object." },
+          { text: "Ultimately, the question is less about where objects are displayed than about who has the right to decide. For too long, that decision was made only by the institutions that held the objects. A fairer process would give the communities from which they came a genuine voice, even when the outcome is not a full return." },
+        ],
+      },
+      groups: [
+        choose([
+          mcq("a3-27", "What does the writer say about how museum objects were obtained?", ["All of them were stolen.", "Some were bought or given, but many were taken without consent.", "Most of them were gifts.", "They were mostly made in Europe."], "B", "Paragraph 1: 'Some were bought, and some were given as gifts, but many were removed without the consent...'."),
+          mcq("a3-28", "The writer mentions Germany's return of bronze sculptures as an example of", ["a change in museums' attitudes.", "a failed agreement between countries.", "the universal museum idea.", "a short-term loan."], "A", "Paragraph 2: such returns 'would have seemed unthinkable twenty years ago'."),
+          mcq("a3-29", "According to the 'universal museum' idea, collections", ["should be returned to their countries of origin.", "belong to all of humanity and are best displayed together.", "should be digitised and shared online.", "should be free to visit."], "B", "Paragraph 2: directors argued collections 'belonged to all of humanity and were best displayed together'."),
+          mcq("a3-30", "How, according to the writer, can museums assess claims for return?", ["By refusing all claims", "By using the same research they carry out before acquiring objects", "By holding public votes", "By asking other museums for advice"], "B", "Paragraph 4: 'the same research can be applied to objects already in their collections'."),
+        ]),
+        ynng([
+          q("a3-31", "Being able to compare objects from many civilisations in one place is a reasonable argument.", "YES", "Paragraph 3: 'I find the first point reasonable'."),
+          q("a3-32", "Objects that were well looked after in museums should therefore stay there.", "NO", "Paragraph 3: good care 'does not change how it was obtained'."),
+          q("a3-33", "Returning objects will inevitably empty museum collections.", "NO", "Paragraph 4: 'this fear is exaggerated'."),
+          q("a3-34", "Long-term loans attract more visitors than permanent displays.", "NOT GIVEN", "The writer mentions loans but does not compare visitor numbers."),
+          q("a3-35", "Many countries of origin can now look after their own heritage.", "YES", "Paragraph 3: 'many countries now have museums fully capable of preserving their own heritage'."),
+        ]),
+        {
+          type: "matching",
+          instructions: "Complete each sentence with the correct ending, A–G.",
+          options: [
+            { id: "A", text: "would receive an endless series of claims." },
+            { id: "B", text: "give communities of origin a real voice." },
+            { id: "C", text: "in 1897, and they were later sold to museums." },
+            { id: "D", text: "require every object to be returned." },
+            { id: "E", text: "believed collections were best displayed together." },
+            { id: "F", text: "were made by European artists." },
+            { id: "G", text: "objects to be shared between countries after a return." },
+          ],
+          questions: [
+            q("a3-36", "British soldiers took the Benin Bronzes", "C", "Paragraph 2: looted 'in 1897 and ... later sold to museums around the world'."),
+            q("a3-37", "Twenty years ago, most museum directors", "E", "Paragraph 2: they argued collections 'were best displayed together'."),
+            q("a3-38", "Critics of return fear that museums", "A", "Paragraph 4: 'they will face an endless series of claims'."),
+            q("a3-39", "Long-term loans allow", "G", "Paragraph 5: an object goes back and 'is later lent for exhibitions elsewhere'."),
+            q("a3-40", "A fairer decision-making process would", "B", "Paragraph 6: 'give the communities from which they came a genuine voice'."),
+          ],
+        },
+      ],
+    },
+  ],
+};
+
+// ─── General Training Test 3 ────────────────────────────────────────────────
+
+const general3: ExamTest = {
+  durationMinutes: 60,
+  scoring: "ielts-general-reading",
+  sections: [
+    {
+      id: "section-1a",
+      title: "Section 1",
+      passage: {
+        title: "Island Ferries: Timetable Information",
+        paragraphs: [
+          { text: "Ferries run between Portside and Gull Island every hour from 7 am to 9 pm between 1 June and 15 September. Outside these dates, the last departure from Portside is at 6 pm." },
+          { text: "Tickets can be bought online or at the ticket office at Portside harbour. Tickets bought online are 10% cheaper. A return ticket is valid for one month." },
+          { text: "Bicycles travel free of charge, but there is a fee of £15 each way for cars, which must be booked at least 24 hours in advance. Foot passengers do not need to book." },
+          { text: "Dogs are welcome on the outside deck but must be kept on a lead. The café on board sells snacks and hot drinks; it does not accept cash." },
+          { text: "The crossing takes about 40 minutes, although journeys may be delayed or cancelled in strong winds. Updates are posted on our website and social media." },
+        ],
+      },
+      groups: [
+        tfng([
+          q("g3-1", "In summer, the last ferry from Portside leaves at 9 pm.", "TRUE", "Ferries run 'every hour from 7 am to 9 pm' between June and mid-September."),
+          q("g3-2", "Tickets cost less when bought online.", "TRUE", "'Tickets bought online are 10% cheaper.'"),
+          q("g3-3", "A return ticket must be used within one week.", "FALSE", "'A return ticket is valid for one month.'"),
+          q("g3-4", "Passengers must pay to take a bicycle on the ferry.", "FALSE", "'Bicycles travel free of charge.'"),
+          q("g3-5", "Cars must be booked at least a day before travel.", "TRUE", "Cars 'must be booked at least 24 hours in advance'."),
+          q("g3-6", "Dogs are allowed inside the passenger lounge.", "NOT GIVEN", "The text only says dogs are welcome on the outside deck."),
+          q("g3-7", "Delays are announced to passengers by text message.", "NOT GIVEN", "Updates are posted on the website and social media; text messages are not mentioned."),
+        ]),
+      ],
+    },
+    {
+      id: "section-1b",
+      title: "Section 1 (cont.)",
+      passage: {
+        title: "Fitness Centres in Riverton",
+        paragraphs: [
+          { label: "A", text: "Peak Fitness. Open 24 hours a day, every day. No contract: pay month by month. Personal trainer sessions are available at an extra cost." },
+          { label: "B", text: "AquaLife Centre. 25-metre pool with swimming lessons for adults and children. Family memberships available." },
+          { label: "C", text: "Studio Nine. Yoga and pilates only. Classes have a maximum of 12 people. Your first class is free." },
+          { label: "D", text: "CityCycle. Indoor cycling classes to music. Showers with free towels. Students get 25% off membership." },
+          { label: "E", text: "Greenway Sports Club. Outdoor tennis courts and a running track. Free parking. Membership includes two guest passes every month." },
+        ],
+      },
+      groups: [
+        {
+          type: "matching",
+          instructions: "Look at the five fitness centres, A–E. For which centre is each statement true? You may use any letter more than once.",
+          options: [
+            { id: "A", text: "Peak Fitness" },
+            { id: "B", text: "AquaLife Centre" },
+            { id: "C", text: "Studio Nine" },
+            { id: "D", text: "CityCycle" },
+            { id: "E", text: "Greenway Sports Club" },
+          ],
+          questions: [
+            q("g3-8", "You can try a class without paying.", "C", "Studio Nine: 'Your first class is free.'"),
+            q("g3-9", "You can go there at any time of day or night.", "A", "Peak Fitness is 'Open 24 hours a day'."),
+            q("g3-10", "Students can get a reduced price.", "D", "CityCycle: 'Students get 25% off membership.'"),
+            q("g3-11", "Members can sometimes bring a friend.", "E", "Greenway membership 'includes two guest passes every month'."),
+            q("g3-12", "There is a limit on how many people join a class.", "C", "Studio Nine classes have 'a maximum of 12 people'."),
+            q("g3-13", "Children can have lessons here.", "B", "AquaLife offers 'swimming lessons for adults and children'."),
+            q("g3-14", "Towels are provided.", "D", "CityCycle has 'Showers with free towels'."),
+          ],
+        },
+      ],
+    },
+    {
+      id: "section-2a",
+      title: "Section 2",
+      passage: {
+        title: "Staff Guide: Claiming Expenses",
+        paragraphs: [
+          { text: "Staff who pay for work-related costs themselves can claim the money back through the expenses system. Claims must be submitted within 30 days of the expense, together with a photo or scan of the receipt. Claims without a receipt will only be accepted for amounts under £10." },
+          { text: "Travel: standard-class rail tickets are reimbursed. First-class travel requires written approval from your manager before the journey. If you use your own car, you can claim 45p per mile." },
+          { text: "Meals: when travelling for work, you may claim up to £25 per day for meals. Alcohol cannot be claimed." },
+          { text: "Approved claims are paid with your monthly salary. Claims submitted after the 20th of the month will be paid the following month." },
+        ],
+      },
+      groups: [
+        {
+          type: "completion",
+          instructions: "Complete the notes below. Choose words and/or a number from the text for each answer.",
+          title: "Expenses: key rules",
+          wordLimit: 2,
+          questions: [
+            q("g3-15", "Submit claims within ______ days of the expense.", ["30", "thirty"], "'Claims must be submitted within 30 days of the expense.'"),
+            q("g3-16", "Include a photo or scan of the ______.", ["receipt"], "'together with a photo or scan of the receipt'."),
+            q("g3-17", "First-class travel needs written ______ from your manager.", ["approval"], "'First-class travel requires written approval from your manager.'"),
+            q("g3-18", "Using your own car: ______ per mile.", ["45p", "45 pence"], "'you can claim 45p per mile'."),
+            q("g3-19", "Meals: up to £______ per day.", ["25"], "'up to £25 per day for meals'."),
+            q("g3-20", "Claims made after the ______ of the month are paid the next month.", ["20th", "20"], "'Claims submitted after the 20th of the month will be paid the following month.'"),
+          ],
+        },
+      ],
+    },
+    {
+      id: "section-2b",
+      title: "Section 2 (cont.)",
+      passage: {
+        title: "Health and Safety: Working at a Computer",
+        paragraphs: [
+          { text: "Using a computer for long periods can cause eye strain, back pain and problems with the wrists. To reduce the risks, position your screen at arm's length, with the top of the screen at or slightly below eye level." },
+          { text: "Adjust your chair so that your feet rest flat on the floor and your knees are at about the same height as your hips. Footrests are available from the facilities team." },
+          { text: "Follow the 20-20-20 rule: every 20 minutes, look at something about 20 feet (six metres) away for 20 seconds. Take a short break from the screen at least once an hour; this can include other tasks, such as making phone calls." },
+          { text: "All staff who use a computer for more than an hour a day are entitled to a free eye test, paid for by the company. Book it through the HR portal. If you need glasses for screen work, keep the receipt, as the company will contribute up to £60 towards them." },
+        ],
+      },
+      groups: [
+        choose([
+          mcq("g3-21", "Where should the top of the screen be?", ["Well above eye level", "At or slightly below eye level", "At desk height", "At knee height"], "B", "'with the top of the screen at or slightly below eye level'."),
+          mcq("g3-22", "Who can provide a footrest?", ["The HR team", "The facilities team", "Your line manager", "The IT department"], "B", "'Footrests are available from the facilities team.'"),
+          mcq("g3-23", "How long should you look at a distant object under the 20-20-20 rule?", ["20 minutes", "20 seconds", "One hour", "Two minutes"], "B", "'look at something about 20 feet ... away for 20 seconds'."),
+          mcq("g3-24", "Which activity can count as a break from the screen?", ["Checking emails", "Making phone calls", "Reading reports on screen", "Typing notes"], "B", "A break 'can include other tasks, such as making phone calls'."),
+        ]),
+        {
+          type: "completion",
+          instructions: "Answer the questions below. Choose words and/or a number from the text for each answer.",
+          wordLimit: 3,
+          questions: [
+            q("g3-25", "What can staff who use a computer for over an hour a day get for free?", ["eye test", "an eye test", "free eye test"], "'entitled to a free eye test'."),
+            q("g3-26", "Where should staff book this?", ["HR portal", "the HR portal"], "'Book it through the HR portal.'"),
+            q("g3-27", "What is the most the company will contribute towards glasses?", ["£60", "60"], "'the company will contribute up to £60 towards them'."),
+          ],
+        },
+      ],
+    },
+    {
+      id: "section-3",
+      title: "Section 3",
+      passage: {
+        title: "Volunteering: Who Benefits?",
+        paragraphs: [
+          { label: "A", text: "Around the world, millions of people give their time without pay to charities, schools, hospitals and community groups. In many countries, volunteering is so common that it is estimated to be worth billions in economic terms, because volunteers carry out work that would otherwise have to be paid for or would not be done at all." },
+          { label: "B", text: "Volunteers are motivated by many different factors. Surveys consistently show that the most common reason is a wish to help others or to support a cause the person cares about. However, other motivations are also important, including making friends, gaining work experience and learning new skills. Researchers stress that there is nothing wrong with these personal motives; volunteers who gain something themselves are often more likely to keep volunteering." },
+          { label: "C", text: "There is growing evidence that volunteering benefits the volunteers themselves. Several large studies have found that people who volunteer report higher life satisfaction and lower rates of depression than those who do not. Among older adults, regular volunteering has been linked to better physical health. However, researchers caution that healthier, happier people may simply be more likely to volunteer in the first place, so the direction of cause and effect is not fully clear." },
+          { label: "D", text: "Young people can gain particular advantages. Volunteering offers a way to try out different types of work, and many employers say they value the experience, especially for applicants with little paid employment history. Some universities also take volunteering into account when considering applications." },
+          { label: "E", text: "Organisations that rely on volunteers face their own challenges. Volunteers need training, supervision and support, and these cost time and money. Many charities report that it has become harder to recruit people for regular, long-term roles, as more potential volunteers prefer short, flexible activities that fit around busy lives." },
+          { label: "F", text: "In response, a number of organisations now offer 'micro-volunteering': short tasks that can be done online or in a few minutes, such as translating a document or checking photographs for a scientific project. Supporters argue that this widens participation, although critics point out that some kinds of work, such as mentoring a young person, depend on long-term relationships that short tasks cannot replace." },
+        ],
+      },
+      groups: [
+        {
+          type: "matching",
+          instructions: "The text has six paragraphs, A–F. Choose the correct heading for each paragraph from the list of headings below.",
+          options: [
+            { id: "i", text: "Government rules on volunteering" },
+            { id: "ii", text: "A route into employment and education" },
+            { id: "iii", text: "The value of volunteers' unpaid work" },
+            { id: "iv", text: "New forms of involvement and their limits" },
+            { id: "v", text: "Possible effects on wellbeing, with a caution" },
+            { id: "vi", text: "How volunteers are paid" },
+            { id: "vii", text: "The practical demands on organisations" },
+            { id: "viii", text: "Personal reasons for giving time" },
+          ],
+          questions: [
+            q("g3-28", "Paragraph A", "iii", "Paragraph A: volunteering is worth billions because of the work volunteers do."),
+            q("g3-29", "Paragraph B", "viii", "Paragraph B lists motivations such as helping others, friends and skills."),
+            q("g3-30", "Paragraph C", "v", "Paragraph C: links to life satisfaction and health, with a caution about cause and effect."),
+            q("g3-31", "Paragraph D", "ii", "Paragraph D: employers and universities value volunteering."),
+            q("g3-32", "Paragraph E", "vii", "Paragraph E: training, supervision and recruitment challenges."),
+            q("g3-33", "Paragraph F", "iv", "Paragraph F: micro-volunteering, and work it cannot replace."),
+          ],
+        },
+        {
+          type: "completion",
+          instructions: "Complete the sentences below. Choose ONE WORD ONLY from the text for each answer.",
+          wordLimit: 1,
+          questions: [
+            q("g3-34", "The most common reason for volunteering is to help others or support a ______.", ["cause"], "Paragraph B: 'to support a cause the person cares about'."),
+            q("g3-35", "Volunteers who gain something themselves are more likely to keep ______.", ["volunteering"], "Paragraph B: 'more likely to keep volunteering'."),
+            q("g3-36", "Among older adults, volunteering has been linked to better ______ health.", ["physical"], "Paragraph C: 'linked to better physical health'."),
+            q("g3-37", "Charities find it harder to recruit people for regular, ______ roles.", ["long-term"], "Paragraph E: 'regular, long-term roles'."),
+          ],
+        },
+        choose([
+          mcq("g3-38", "What do researchers say about volunteering and happiness?", ["Volunteering definitely makes people happier.", "Happier people may be more likely to volunteer in the first place.", "Only young people benefit.", "There is no evidence of any link."], "B", "Paragraph C: 'healthier, happier people may simply be more likely to volunteer'."),
+          mcq("g3-39", "Why do many employers value volunteering?", ["It shows experience when an applicant has little paid work history.", "It proves an applicant can manage a charity.", "It replaces formal qualifications.", "It is required by law."], "A", "Paragraph D: 'especially for applicants with little paid employment history'."),
+          mcq("g3-40", "What is a criticism of micro-volunteering?", ["It is too expensive to organise.", "Some work depends on long-term relationships.", "It is only available offline.", "Volunteers do not enjoy it."], "B", "Paragraph F: some work 'depend[s] on long-term relationships that short tasks cannot replace'."),
+        ]),
+      ],
+    },
+  ],
+};
+
 export type IeltsReadingTest = {
   track: "academic" | "general";
   number: number;
@@ -755,5 +1097,21 @@ export const ieltsReadingTests: IeltsReadingTest[] = [
     description: "Full General Training Reading test: a bike-share FAQ, restaurant listings, hotel staff guides and a longer article on habits, with 40 questions in 60 minutes.",
     topics: ["bike share", "restaurants", "staff induction", "fire safety", "habits"],
     test: general2,
+  },
+  {
+    track: "academic",
+    number: 3,
+    title: "IELTS Academic Reading Practice Test 3",
+    description: "Full Academic Reading test: three passages on the return of night trains, the science of laughter and whether museums should return treasures, with 40 questions in 60 minutes.",
+    topics: ["night trains", "science of laughter", "museum repatriation"],
+    test: academic3,
+  },
+  {
+    track: "general",
+    number: 3,
+    title: "IELTS General Training Reading Practice Test 3",
+    description: "Full General Training Reading test: a ferry timetable, fitness centre listings, workplace expense and safety guides, and a longer article on volunteering, with 40 questions in 60 minutes.",
+    topics: ["ferry timetable", "fitness centres", "expenses", "computer safety", "volunteering"],
+    test: general3,
   },
 ];

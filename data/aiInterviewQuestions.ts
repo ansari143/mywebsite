@@ -259,6 +259,276 @@ export const aiInterviewTopics: InterviewTopic[] = [
     ],
   },
   {
+    slug: "deep-learning",
+    title: "Deep Learning",
+    summary: "Neural network fundamentals that ML and AI engineer interviews still test.",
+    questions: [
+      {
+        question: "What is backpropagation?",
+        answer: [
+          "Backpropagation is how a neural network works out how much each weight contributed to the error. After a forward pass produces a prediction and a loss, it applies the chain rule from the output layer backwards to compute the gradient of the loss with respect to every weight.",
+          "An optimiser such as SGD or Adam then uses those gradients to adjust the weights a small step in the direction that reduces the loss.",
+        ],
+      },
+      {
+        question: "Why do neural networks need activation functions, and why is ReLU so common?",
+        answer: [
+          "Without a non-linear activation, stacking layers just produces another linear function, so the network could not learn complex patterns.",
+          "ReLU is cheap to compute and, unlike sigmoid or tanh, does not squash large inputs, which reduces vanishing gradients. Its weakness is 'dead' units that output zero for every input; variants such as Leaky ReLU and GELU (used in most transformers) address that.",
+        ],
+      },
+      {
+        question: "What are vanishing and exploding gradients, and how do you deal with them?",
+        answer: [
+          "In deep networks, gradients are multiplied through many layers, so they can shrink towards zero (early layers stop learning) or grow uncontrollably (training becomes unstable).",
+          "Common fixes are ReLU-family activations, sensible weight initialisation (He or Xavier), normalisation layers, residual connections, and gradient clipping, which is especially common when training recurrent networks and transformers.",
+        ],
+      },
+      {
+        question: "Explain dropout and batch normalisation.",
+        answer: [
+          "Dropout randomly switches off a fraction of activations during training, so the network cannot rely on any single path and generalises better. It is turned off at inference time.",
+          "Batch normalisation rescales each layer's inputs using statistics from the current batch, which stabilises and speeds up training. Transformers usually use layer normalisation instead, which normalises across features for each example and does not depend on batch size.",
+        ],
+      },
+      {
+        question: "Compare CNNs, RNNs and transformers.",
+        answer: [
+          "CNNs use convolution filters to detect local patterns and are a natural fit for images. RNNs process sequences one step at a time with a hidden state, but struggle with long-range dependencies and are hard to parallelise.",
+          "Transformers use self-attention to relate every position to every other position at once, which parallelises well on GPUs and handles long context. They now dominate language tasks and are widely used for vision (Vision Transformers) and audio too.",
+        ],
+        tip: "Mention trade-offs, not just definitions: transformers cost more memory as sequences get longer.",
+      },
+      {
+        question: "What is transfer learning?",
+        answer: [
+          "Transfer learning reuses a model trained on a large general dataset as the starting point for a new task. You then fine-tune it on a smaller, task-specific dataset, sometimes freezing the early layers.",
+          "It works because early layers learn general features, such as edges in images or grammar in text, that are useful across many tasks. It cuts the data and compute you need dramatically.",
+        ],
+      },
+      {
+        question: "How do you choose a learning rate?",
+        answer: [
+          "Too high and the loss jumps around or diverges; too low and training is slow or gets stuck. A learning-rate range test, where you increase the rate over a short run and watch the loss, is a quick way to find a sensible range.",
+          "Most modern training uses a schedule: a short warm-up, then decay such as cosine. Fine-tuning a pre-trained transformer typically uses a much smaller learning rate than training from scratch.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "python-and-coding",
+    title: "Python and Coding for AI",
+    summary: "Practical coding questions for AI engineering roles.",
+    questions: [
+      {
+        question: "What is the difference between a list, a tuple, a set and a dictionary in Python?",
+        answer: [
+          "A list is an ordered, changeable sequence. A tuple is ordered but immutable, so it can be used as a dictionary key. A set stores unique items with fast membership checks. A dictionary maps keys to values with fast lookup by key.",
+          "Choosing well matters for performance: checking whether an item is in a set or dict is on average constant time, while checking a list means scanning it.",
+        ],
+      },
+      {
+        question: "What are generators, and why are they useful for large datasets?",
+        answer: [
+          "A generator produces values one at a time with yield, instead of building a whole list in memory. Nothing is computed until the next value is requested.",
+          "That makes generators ideal for streaming large files, reading data in batches for training, or processing documents for a RAG index without loading everything at once.",
+        ],
+      },
+      {
+        question: "How would you make thousands of LLM API calls efficiently?",
+        answer: [
+          "Use asynchronous requests (asyncio with an async HTTP client or the provider's async SDK) so calls overlap instead of waiting one by one, and cap concurrency with a semaphore to stay within rate limits.",
+          "Add retries with exponential backoff for rate-limit and server errors, cache repeated requests, and use the provider's batch API for work that doesn't need an immediate answer, since it is usually cheaper.",
+        ],
+        tip: "Interviewers like hearing about rate limits and retries, because that is what breaks in production.",
+      },
+      {
+        question: "What is vectorisation in NumPy, and why is it faster?",
+        answer: [
+          "Vectorisation means applying an operation to a whole array at once, for example a * 2 or a + b, instead of looping in Python. The work runs in optimised C code over contiguous memory.",
+          "Broadcasting extends this to arrays of different shapes. The result is often tens to hundreds of times faster than an equivalent Python loop.",
+        ],
+      },
+      {
+        question: "How do you test code that calls an LLM?",
+        answer: [
+          "Separate concerns. Unit-test your own logic, such as prompt building, parsing and validation, with the model client mocked so tests are fast and deterministic.",
+          "Test model behaviour separately with an evaluation set of real inputs and expected properties, and validate structured outputs against a schema. Run the evaluations whenever you change a prompt or model.",
+        ],
+      },
+      {
+        question: "How do you handle API keys and configuration in an AI application?",
+        answer: [
+          "Keep secrets out of code and version control: load them from environment variables or a secrets manager, and add local .env files to .gitignore.",
+          "Use separate keys for development and production, give each key the least access it needs, and rotate keys if one may have leaked.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "data-and-statistics",
+    title: "Data, Statistics and Features",
+    summary: "The data questions that catch many candidates out.",
+    questions: [
+      {
+        question: "How do you handle missing data?",
+        answer: [
+          "First find out why it is missing, because data missing at random needs different treatment from data missing for a reason. If very few rows are affected, dropping them may be fine.",
+          "Otherwise, impute with the mean, median or most common value, or with a model, and consider adding an indicator column that marks the value as missing. Calculate imputation values from the training set only to avoid leakage.",
+        ],
+      },
+      {
+        question: "What is data leakage?",
+        answer: [
+          "Data leakage is when information that would not be available at prediction time gets into training, so the model looks better in evaluation than it will be in real use.",
+          "Common causes are scaling or imputing using the whole dataset before splitting, features that are derived from the target, and random splits of time-series data. Split first, use pipelines, and split time series by date.",
+        ],
+        tip: "A model that seems too good to be true is a classic leakage warning sign. Say that you would investigate.",
+      },
+      {
+        question: "How do you deal with an imbalanced dataset?",
+        answer: [
+          "Start with the right metrics, such as precision, recall and the precision-recall curve, because accuracy hides the problem. Then try class weights, resampling (oversampling the minority class or undersampling the majority), and tuning the decision threshold.",
+          "Often the most effective fix is collecting more examples of the rare class.",
+        ],
+      },
+      {
+        question: "Explain cross-validation.",
+        answer: [
+          "In k-fold cross-validation, the data is split into k parts. The model is trained k times, each time holding out a different part for validation, and the scores are averaged. This gives a more reliable estimate than a single split.",
+          "Use stratified folds for classification so each fold keeps the class balance, and use time-based splits for time series so you never validate on the past using the future.",
+        ],
+      },
+      {
+        question: "What does a p-value tell you in an A/B test?",
+        answer: [
+          "A p-value is the probability of seeing a difference at least as large as the one observed if there were really no difference. A small p-value suggests the result is unlikely to be chance alone. It is not the probability that the new version is better.",
+          "Decide the sample size and test duration in advance, and avoid stopping the test as soon as the result looks significant, because repeated peeking inflates false positives.",
+        ],
+      },
+      {
+        question: "When is feature scaling needed?",
+        answer: [
+          "Scaling, such as standardising to mean zero and unit variance, matters for models that use distances or gradients: k-nearest neighbours, support vector machines, linear models with regularisation, and neural networks.",
+          "Tree-based models such as random forests and gradient boosting split on thresholds, so they generally do not need scaling.",
+        ],
+      },
+      {
+        question: "What is the difference between correlation and causation?",
+        answer: [
+          "Correlation means two variables move together; causation means changing one changes the other. A third factor, a confounder, can create a correlation without any causal link.",
+          "Randomised experiments such as A/B tests are the most reliable way to establish causation, because random assignment balances out confounders.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "ml-system-design",
+    title: "ML System Design",
+    summary: "Open-ended design questions for mid-level and senior roles.",
+    questions: [
+      {
+        question: "How would you design a spam detection system?",
+        answer: [
+          "Clarify the goal first: it matters more not to block real messages, so precision on the spam label is critical. Labels can come from user reports and moderators.",
+          "Start with a simple, fast baseline such as logistic regression on text features, then try a fine-tuned transformer if it is worth the extra cost. Set the threshold based on the cost of each kind of mistake, retrain regularly because spammers adapt, and monitor for drift.",
+        ],
+        tip: "Structure every design answer the same way: requirements, data, model, serving, evaluation, monitoring.",
+      },
+      {
+        question: "How would you design a recommendation system?",
+        answer: [
+          "Use stages. Candidate generation narrows millions of items to hundreds, using collaborative filtering or embedding models. A ranking model then scores those candidates with richer features, and a final step re-ranks for diversity and business rules.",
+          "Handle new users and items (the cold-start problem) with content features and popularity. Measure offline with metrics such as recall@k and NDCG, then confirm with an online A/B test.",
+        ],
+      },
+      {
+        question: "What is model drift, and how do you detect it?",
+        answer: [
+          "Data drift is when the inputs change, for example new customer groups. Concept drift is when the relationship between inputs and the right answer changes, for example new fraud tactics.",
+          "Monitor input and prediction distributions with statistics such as the population stability index, track performance whenever fresh labels arrive, and retrain on a schedule or when monitoring raises an alert.",
+        ],
+      },
+      {
+        question: "When would you use batch inference instead of real-time inference?",
+        answer: [
+          "Batch inference computes predictions in bulk on a schedule, for example nightly recommendations. It is cheaper and simpler, but results can be out of date.",
+          "Real-time inference answers each request as it arrives, which is needed when the input is only known at that moment, such as fraud checks on a payment. Many systems combine both.",
+        ],
+      },
+      {
+        question: "How would you design an LLM-powered customer support assistant?",
+        answer: [
+          "Ground answers in the help-centre content with RAG, add tools for account-specific questions (such as order status) behind proper authentication, and hand off to a human when the assistant is unsure or the customer asks.",
+          "Add guardrails for off-topic and unsafe requests, build an evaluation set from real tickets, log conversations for review, and track resolution rate, escalation rate, cost and customer satisfaction.",
+        ],
+      },
+      {
+        question: "How do you safely roll out a new model?",
+        answer: [
+          "Run it in shadow mode first, where it makes predictions on live traffic without affecting users, and compare it with the current model. Then send a small, randomised share of traffic to it in an A/B test.",
+          "Agree the main success metric and guardrail metrics in advance, run the test long enough, check important user segments, and keep a quick way to roll back.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "generative-ai-deep-dive",
+    title: "Generative AI in Depth",
+    summary: "Advanced LLM questions for AI engineer and research-adjacent roles.",
+    questions: [
+      {
+        question: "What is LoRA, and why is it popular for fine-tuning?",
+        answer: [
+          "LoRA (low-rank adaptation) freezes the original model weights and trains small additional matrices that are added to some layers. Only a tiny fraction of parameters is trained, so it needs far less GPU memory.",
+          "The resulting adapters are small files that can be swapped in and out of the same base model. QLoRA goes further by keeping the frozen base model in 4-bit precision during training.",
+        ],
+      },
+      {
+        question: "What is quantisation?",
+        answer: [
+          "Quantisation stores model weights, and sometimes activations, in lower precision, such as 8-bit or 4-bit numbers instead of 16-bit. This cuts memory use and often speeds up inference.",
+          "The trade-off is a usually small drop in quality, so you should evaluate a quantised model on your own task before relying on it.",
+        ],
+      },
+      {
+        question: "What is the difference between RLHF and DPO?",
+        answer: [
+          "Both align a model with human preferences using pairs of responses where one is preferred. RLHF first trains a separate reward model on those comparisons, then optimises the language model against it with reinforcement learning.",
+          "DPO (direct preference optimisation) skips the separate reward model and the reinforcement-learning loop, training directly on the preference pairs. It is simpler and often more stable to run.",
+        ],
+      },
+      {
+        question: "How are embedding models different from chat models?",
+        answer: [
+          "An embedding model turns text into a fixed-length vector so that similar meanings end up close together. It is used for search, clustering and recommendations, not for generating text.",
+          "Choose one based on retrieval benchmarks for your language and domain, the vector size (which affects storage and speed), cost, and whether queries and documents need different instructions.",
+        ],
+      },
+      {
+        question: "What is the difference between temperature and top-p sampling?",
+        answer: [
+          "Temperature reshapes the probability distribution over the next token: lower values make likely tokens even more likely, and higher values flatten it. Top-p (nucleus) sampling only samples from the smallest set of tokens whose probabilities add up to p.",
+          "Both control randomness, so the usual advice is to adjust one and leave the other at its default.",
+        ],
+      },
+      {
+        question: "What are the main risks of putting an LLM into production, and how do you reduce them?",
+        answer: [
+          "Key risks are hallucinations, prompt injection, leaking private data, biased or unsafe output, and unpredictable cost and latency.",
+          "Mitigations include grounding answers in trusted sources, separating instructions from untrusted content, redacting personal data, content filters, human review for high-stakes output, evaluation before each release, rate limits, and a fallback when the model is unavailable.",
+        ],
+      },
+      {
+        question: "What is a multimodal model, and where is it useful?",
+        answer: [
+          "A multimodal model accepts more than one kind of input, such as images and text, and sometimes audio. You can ask questions about a photo, a chart or a scanned document.",
+          "Typical uses are extracting fields from invoices and receipts, describing images for accessibility, and answering questions about diagrams. As with text, evaluate accuracy on your own documents before trusting the output.",
+        ],
+      },
+    ],
+  },
+  {
     slug: "behavioural-and-projects",
     title: "Project and Behavioural Questions",
     summary: "How to talk about your own work with confidence.",

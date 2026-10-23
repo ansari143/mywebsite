@@ -504,6 +504,204 @@ const listening2: ExamTest = {
   ],
 };
 
+// ─── Test 3 ─────────────────────────────────────────────────────────────────
+
+const reading3: ExamTest = {
+  durationMinutes: 30,
+  scoring: "toefl",
+  sections: [
+    {
+      id: "m1-words",
+      title: "M1 · Complete the Words",
+      groups: [
+        completeTheWords(
+          "r3a",
+          "Volcanoes form where molten rock reaches the surface of the Earth. Most {vol|canoes} are found {al|ong} the edges of {tecto|nic} plates, {wh|ere} the Earth's {cr|ust} is {wea|kest}. When {press|ure} builds {u|p}, gas and {mag|ma} can {esc|ape} violently. Scientists monitor active volcanoes to warn nearby communities.",
+        ),
+      ],
+    },
+    passage("m1-daily-1", "M1 · Daily Life 1", "Campus Gym: New Booking System", [
+      "From September 1, all gym sessions must be booked through the university app, up to 48 hours in advance. Each session lasts 90 minutes.",
+      "Students who book a session but do not attend three times in one month will not be able to make bookings for two weeks. Walk-in visits are still possible between 6 and 8 a.m., when the gym is usually quiet.",
+    ], [
+      choose([
+        four("r3-d1-1", "How far in advance can gym sessions be booked?", ["Up to 48 hours", "Up to one week", "Up to 90 minutes", "Only on the same day"], "A", "Sessions 'must be booked through the university app, up to 48 hours in advance'."),
+        four("r3-d1-2", "What happens to students who miss three booked sessions in a month?", ["They pay a fine.", "They cannot make bookings for two weeks.", "They lose their membership.", "They must attend a training session."], "B", "They 'will not be able to make bookings for two weeks'."),
+        four("r3-d1-3", "When can students use the gym without booking?", ["Between 6 and 8 a.m.", "At weekends only", "After 8 p.m.", "Never"], "A", "'Walk-in visits are still possible between 6 and 8 a.m.'"),
+      ]),
+    ]),
+    passage("m1-daily-2", "M1 · Daily Life 2", "Message from Maya", [
+      "Hi Priya, the landlord emailed to say a plumber is coming on Wednesday between 1 and 3 to fix the kitchen tap. One of us needs to be home to let him in. I have a lab then. Could you be there? If not, I'll ask the landlord to change the time. Also, the electricity bill came: it's $84, so $42 each. Maya",
+    ], [
+      choose([
+        four("r3-d2-1", "Why is Maya writing to Priya?", ["To ask her to be home for the plumber", "To complain about the landlord", "To invite her to a lab", "To ask her to fix the tap"], "A", "'One of us needs to be home to let him in ... Could you be there?'"),
+        four("r3-d2-2", "How much does Priya owe for electricity?", ["$42", "$84", "$21", "Nothing"], "A", "'it's $84, so $42 each'."),
+      ]),
+    ]),
+    passage("m1-academic", "M1 · Academic Passage", "Measuring Time", [
+      "For most of history, people measured time using the sun. Sundials, which use the shadow cast by a pointer, were used in ancient Egypt more than 3,000 years ago. Their obvious weakness was that they did not work at night or on cloudy days, so people also used water clocks, which measured time by the steady flow of water from one container to another.",
+      "Mechanical clocks appeared in European towns in the late thirteenth century. Early versions were inaccurate, often gaining or losing fifteen minutes a day, and many had no minute hand at all. Accuracy improved dramatically in 1656, when the Dutch scientist Christiaan Huygens built the first pendulum clock, which kept time to within about a minute a day.",
+      "Precise timekeeping became essential for navigation at sea. To calculate their longitude, sailors needed to know the exact time at their home port while far from land. In the eighteenth century, the English clockmaker John Harrison built a series of marine clocks accurate enough to solve this problem, despite the movement of ships and changes in temperature.",
+    ], [
+      choose([
+        four("r3-a1-1", "What was the main weakness of sundials?", ["They were too expensive.", "They did not work at night or on cloudy days.", "They had no minute hand.", "They needed water."], "B", "'they did not work at night or on cloudy days'."),
+        four("r3-a1-2", "How did water clocks measure time?", ["By the flow of water from one container to another", "By the position of the stars", "By a swinging pendulum", "By the sun's shadow"], "A", "They 'measured time by the steady flow of water from one container to another'."),
+        four("r3-a1-3", "What did Huygens's pendulum clock improve?", ["Its size", "Its accuracy", "Its price", "Its appearance"], "B", "'Accuracy improved dramatically ... within about a minute a day.'"),
+        four("r3-a1-4", "Why did sailors need accurate clocks?", ["To calculate their longitude", "To know when to eat", "To measure the depth of the sea", "To predict the weather"], "A", "'To calculate their longitude, sailors needed to know the exact time at their home port.'"),
+        four("r3-a1-5", "The word \"essential\" in the passage is closest in meaning to", ["necessary", "expensive", "popular", "difficult"], "A", "Precise timekeeping became essential, that is necessary, because navigation depended on it."),
+      ]),
+    ]),
+    {
+      id: "m2-words",
+      title: "M2 · Complete the Words",
+      groups: [
+        completeTheWords(
+          "r3b",
+          "Honey never really spoils if it is stored correctly. Archaeologists {ha|ve} found pots of {hon|ey} in ancient {Egyp|tian} tombs that {we|re} still {ed|ible}. Honey {cont|ains} very {lit|tle} water, {a|nd} it is {sli|ghtly} acidic, {wh|ich} prevents bacteria from growing. This is why honey has been used to preserve food for centuries.",
+        ),
+      ],
+    },
+    passage("m2-daily-1", "M2 · Daily Life 1", "Notice: Water Shut-Off in Block C", [
+      "Water to all apartments in Block C will be turned off on Thursday from 9 a.m. to 1 p.m. while pipes are replaced. Please store some water for drinking and cooking beforehand. Bottled water will be available free of charge at the building office.",
+      "If the work finishes early, the water will be turned back on and residents will be notified by text message. Questions should be directed to the maintenance office, not the front desk.",
+    ], [
+      choose([
+        four("r3-d3-1", "Why will the water be turned off?", ["Pipes are being replaced.", "The building is being painted.", "There is a water shortage.", "The tanks are being cleaned."], "A", "'while pipes are replaced'."),
+        four("r3-d3-2", "What will residents be offered?", ["A reduction in rent", "Free bottled water", "A hotel room", "Free meals"], "B", "'Bottled water will be available free of charge at the building office.'"),
+        four("r3-d3-3", "Who should residents contact with questions?", ["The front desk", "The maintenance office", "Their neighbours", "The water company"], "B", "'Questions should be directed to the maintenance office, not the front desk.'"),
+      ]),
+    ]),
+    passage("m2-daily-2", "M2 · Daily Life 2", "Campus Film Night", [
+      "This Friday at 7 p.m. in the Student Union, we're showing an award-winning documentary about ocean exploration. Entry is free for students with ID; guests pay $5. Seats are limited to 120, so arrive early. Popcorn will be sold at the door, and all money raised goes to the marine conservation club.",
+    ], [
+      choose([
+        four("r3-d4-1", "How much do guests who are not students pay?", ["$5", "Nothing", "$12", "$120"], "A", "'Entry is free for students with ID; guests pay $5.'"),
+        four("r3-d4-2", "Where does the money from popcorn sales go?", ["The Student Union", "The marine conservation club", "The film makers", "A local cinema"], "B", "'all money raised goes to the marine conservation club'."),
+      ]),
+    ]),
+    passage("m2-academic", "M2 · Academic Passage", "Why Languages Disappear", [
+      "Linguists estimate that around 7,000 languages are spoken in the world today, but many are in danger. Roughly 40 per cent have fewer than 1,000 speakers, and some experts predict that half of the world's languages could disappear by the end of this century.",
+      "Languages rarely vanish suddenly. More often, a community gradually shifts to a more widely spoken, dominant language, usually because it offers better access to education, jobs and government services. Parents may choose to speak the dominant language with their children, hoping to give them more opportunities, and within a few generations no young people speak the original language fluently.",
+      "Revival is possible but difficult. One well-known example is Hebrew, which was used mainly for religious and written purposes for centuries before becoming an everyday spoken language again in the nineteenth and twentieth centuries. More recently, communities have used immersion schools, in which children are taught entirely in the endangered language, and have recorded elderly speakers to create dictionaries and online courses.",
+    ], [
+      choose([
+        four("r3-a2-1", "About what share of the world's languages have fewer than 1,000 speakers?", ["10 per cent", "40 per cent", "50 per cent", "70 per cent"], "B", "'Roughly 40 per cent have fewer than 1,000 speakers.'"),
+        four("r3-a2-2", "Why do communities usually shift to another language?", ["It is easier to learn.", "It offers better access to education, jobs and services.", "Governments ban the original language.", "The original language has no written form."], "B", "'because it offers better access to education, jobs and government services'."),
+        four("r3-a2-3", "The word \"dominant\" in the passage is closest in meaning to", ["most widely used and powerful", "oldest", "most beautiful", "hardest to learn"], "A", "The dominant language is the more widely spoken, more powerful one in the community."),
+        four("r3-a2-4", "Why does the author mention Hebrew?", ["As an example of a language that disappeared", "As an example of a successful revival", "To show that religious languages are endangered", "To compare it with English"], "B", "Hebrew became 'an everyday spoken language again'."),
+        four("r3-a2-5", "What happens in an immersion school?", ["Children learn several languages at once.", "Children are taught entirely in the endangered language.", "Adults record dictionaries.", "Lessons are given online only."], "B", "'children are taught entirely in the endangered language'."),
+      ]),
+    ]),
+  ],
+};
+
+const listening3: ExamTest = {
+  durationMinutes: 30,
+  scoring: "toefl",
+  audioFlow: "per-section",
+  sections: [
+    responsesSection("m1-responses", "M1 · Responses", "l3r", 1, { Woman: W_US, Man: M_AU }, [
+      { speaker: "Woman", line: "Could you lend me your notes from Monday's lecture?", options: ["Sure, I'll email them to you tonight.", "The lecture is on Monday.", "I lent my car to my brother.", "They're very long notes."], answer: "A", why: "It agrees to the request." },
+      { speaker: "Man", line: "How long does it take to get to the airport from here?", options: ["About forty minutes by train.", "It's a long airport.", "I've been there before.", "The flight leaves at noon."], answer: "A", why: "'How long' asks about time taken." },
+      { speaker: "Woman", line: "I'm not sure whether to take Spanish or French next term.", options: ["Which one fits your schedule better?", "The term starts in September.", "I'm sure it's in French.", "They speak Spanish in Mexico."], answer: "A", why: "It helps her decide." },
+      { speaker: "Man", line: "Has anyone seen my blue jacket?", options: ["I think you left it in the library.", "Blue is my favourite colour.", "I've seen that film.", "The jacket was expensive."], answer: "A", why: "It tells him where the jacket is." },
+      { speaker: "Woman", line: "The dining hall is serving pizza tonight.", options: ["Great, I'll meet you there at six.", "I served on the committee.", "Pizza comes from Italy.", "The hall is very large."], answer: "A", why: "It responds to the news with a plan." },
+      { speaker: "Man", line: "Why weren't you in class this morning?", options: ["My bus broke down on the way.", "The class is in the morning.", "I wasn't in the photo.", "Because it's Thursday."], answer: "A", why: "It gives a reason for missing class." },
+      { speaker: "Woman", line: "Do you think it will rain this afternoon?", options: ["The forecast says it should stay dry.", "I think it rained yesterday.", "The afternoon class is cancelled.", "I don't have a raincoat to sell."], answer: "A", why: "It answers the question about the weather." },
+      { speaker: "Man", line: "Would you like to join our study group?", options: ["I'd love to. When do you meet?", "I joined the gym last week.", "Studying is hard.", "The group was large."], answer: "A", why: "It accepts the invitation." },
+    ]),
+    listeningSection("m1-conversation-1", "M1 · Conversation 1", { Student: M_US, Technician: W_GB }, [
+      say("Narrator", "Listen to a conversation between a student and a technician at the IT help desk."),
+      say("Student", "Hi. I can't log in to my university email. It says my password has expired."),
+      say("Technician", "That happens every six months. You can reset it yourself on the IT portal, but you'll need the code we send to your phone."),
+      say("Student", "The problem is, I changed my phone number last month."),
+      say("Technician", "Then I'll update your number here. Can I see your student ID? Thanks. Done. Try the reset again now. The code should arrive in a minute."),
+    ], [
+      four("l3-c1-1", "What is the student's problem?", ["His password has expired.", "He lost his student ID.", "His phone is broken.", "He forgot his email address."], "A", "'It says my password has expired.'"),
+      four("l3-c1-2", "Why couldn't the student reset his password himself?", ["The IT portal was down.", "The code would go to his old phone number.", "He didn't know his student number.", "He needed a manager's permission."], "B", "He changed his phone number, and the reset code is sent to the phone on record."),
+    ]),
+    listeningSection("m1-conversation-2", "M1 · Conversation 2", { Woman: W_AU, Man: M_US }, [
+      say("Narrator", "Listen to a conversation between two students."),
+      say("Woman", "Did you get tickets for the jazz concert on Saturday?"),
+      say("Man", "No, they sold out in an hour. But the band is doing an extra afternoon show on Sunday. Tickets go on sale tomorrow at ten."),
+      say("Woman", "Sunday afternoon is fine for me. Can you try to get two? I'll pay you back."),
+      say("Man", "Sure. I'll set an alarm."),
+    ], [
+      four("l3-c2-1", "Why didn't the man get tickets for Saturday?", ["They were too expensive.", "They sold out very quickly.", "He forgot to buy them.", "The concert was cancelled."], "B", "'they sold out in an hour'."),
+      four("l3-c2-2", "What will the man do tomorrow?", ["Go to the Saturday concert", "Try to buy tickets for the Sunday show", "Ask for a refund", "Pay the woman back"], "B", "Sunday tickets 'go on sale tomorrow at ten', and he agrees to try to get two."),
+    ]),
+    listeningSection("m1-announcement", "M1 · Announcement", { Announcer: M_AU }, [
+      say("Narrator", "Listen to an announcement on campus."),
+      say("Announcer", "Attention, students. The library's annual book sale begins next Monday and runs for one week. All books cost one dollar, and paperback novels are three for two dollars. Payment is by card only. Any books not sold by Friday will be donated to local schools."),
+    ], [
+      four("l3-n1-1", "How much does a single book cost?", ["One dollar", "Two dollars", "Three dollars", "Nothing"], "A", "'All books cost one dollar.'"),
+      four("l3-n1-2", "What will happen to books that are not sold?", ["They will be thrown away.", "They will be donated to local schools.", "They will go back on the library shelves.", "They will be sold online."], "B", "'Any books not sold by Friday will be donated to local schools.'"),
+    ]),
+    listeningSection("m1-talk", "M1 · Academic Talk", { Professor: W_US }, [
+      say("Narrator", "Listen to part of a talk in a biology class."),
+      say("Professor", "Some animals have found remarkable ways to sleep. Dolphins, for example, must come to the surface regularly to breathe, so they cannot fall completely unconscious the way we do. Instead, they rest one half of the brain at a time while the other half stays alert. This is called unihemispheric sleep. The eye connected to the awake half often stays open, helping the dolphin watch for predators and stay in contact with its group."),
+      say("Professor", "Some birds do the same thing. Ducks sleeping at the edge of a group tend to keep one eye open, facing outward, while ducks in the middle are more likely to sleep with both eyes closed. In other words, they adjust how deeply they sleep according to how exposed they are to danger."),
+      say("Professor", "Researchers have even recorded frigatebirds sleeping while they fly. During flights lasting several days over the ocean, these birds slept for only about forty minutes a day in total, mostly in bursts of a few seconds, and often with one half of the brain at a time."),
+    ], [
+      four("l3-t1-1", "What is the talk mainly about?", ["Unusual ways some animals sleep", "How dolphins communicate", "Why birds migrate", "How much sleep humans need"], "A", "The talk describes dolphins, ducks and frigatebirds sleeping with half the brain."),
+      four("l3-t1-2", "Why can't dolphins sleep completely?", ["They must stay with their group.", "They need to come to the surface to breathe.", "Their eyes cannot close.", "The water is too cold."], "B", "'Dolphins ... must come to the surface regularly to breathe.'"),
+      four("l3-t1-3", "What do ducks at the edge of a group do?", ["Sleep with both eyes closed", "Keep one eye open, facing outward", "Stay awake all night", "Move to the middle"], "B", "They 'keep one eye open, facing outward'."),
+      four("l3-t1-4", "What did researchers find about frigatebirds?", ["They do not sleep at all.", "They sleep very little while flying.", "They sleep only on land.", "They sleep for hours at a time."], "B", "They 'slept for only about forty minutes a day in total' during flights."),
+    ]),
+    responsesSection("m2-responses", "M2 · Responses", "l3s", 19, { Woman: W_GB, Man: M_US }, [
+      { speaker: "Man", line: "I can't believe how expensive textbooks are this year.", options: ["Have you checked the library for copies?", "The book is about economics.", "This year is almost over.", "I believe you."], answer: "A", why: "It offers a helpful suggestion." },
+      { speaker: "Woman", line: "Which room is the chemistry exam in?", options: ["It's in the main hall, not the lab.", "Chemistry is difficult.", "The exam lasts two hours.", "I'm in room twelve at home."], answer: "A", why: "It answers 'which room'." },
+      { speaker: "Man", line: "Would you rather walk or take the bus?", options: ["Let's walk. It's a nice day.", "I walked yesterday too.", "The bus is blue.", "Rather than what?"], answer: "A", why: "It chooses between the two options." },
+      { speaker: "Woman", line: "You've finished the whole report already?", options: ["Yes, I worked on it all weekend.", "The report is about climate.", "Already is a useful word.", "The report has five pages."], answer: "A", why: "It confirms and explains." },
+      { speaker: "Man", line: "Is the professor's office hour still on Wednesday?", options: ["It moved to Thursday this week.", "The professor teaches history.", "It lasts one hour.", "Wednesday is a busy day."], answer: "A", why: "It answers whether the day has changed." },
+      { speaker: "Woman", line: "I think I'm getting a cold.", options: ["You should rest and drink plenty of water.", "It's cold outside.", "I got it yesterday.", "The window is open."], answer: "A", why: "It responds with sensible advice." },
+      { speaker: "Man", line: "Did you hear back from the internship you applied for?", options: ["Not yet, but they said they'd reply by Friday.", "I applied some cream.", "My back hurts.", "The internship is in Boston."], answer: "A", why: "It answers whether there has been a reply." },
+      { speaker: "Woman", line: "Can I borrow your calculator for the test?", options: ["Sure, but I need it back after class.", "The test is tomorrow.", "I calculated the total.", "It's a scientific calculator."], answer: "A", why: "It agrees to lend it." },
+    ]),
+    listeningSection("m2-conversation-1", "M2 · Conversation 1", { Adviser: W_GB, Student: M_AU }, [
+      say("Narrator", "Listen to a conversation between a student and a career adviser."),
+      say("Adviser", "So, you're interested in summer internships?"),
+      say("Student", "Yes, in marketing. But most applications ask for a portfolio, and I don't have one."),
+      say("Adviser", "A portfolio doesn't have to be work for a company. You could include projects from your courses, or the social media posts you made for the drama club."),
+      say("Student", "Oh, I hadn't thought of that."),
+      say("Adviser", "And there's a portfolio workshop here next Tuesday. I'd recommend signing up."),
+    ], [
+      four("l3-c3-1", "What is the student worried about?", ["He doesn't have a portfolio.", "He missed the application deadline.", "He doesn't like marketing.", "He has no time for an internship."], "A", "'most applications ask for a portfolio, and I don't have one'."),
+      four("l3-c3-2", "What does the adviser recommend?", ["Applying for a different job", "Attending a portfolio workshop", "Joining the drama club", "Paying for a design course"], "B", "'there's a portfolio workshop here next Tuesday. I'd recommend signing up.'"),
+    ]),
+    listeningSection("m2-conversation-2", "M2 · Conversation 2", { Man: M_GB, Woman: W_US }, [
+      say("Narrator", "Listen to a conversation between two students."),
+      say("Man", "I'm moving out of the dorm next month, into an apartment with two friends."),
+      say("Woman", "Nice! Is it far from campus?"),
+      say("Man", "About twenty minutes by bike. And it's cheaper than the dorm, even after paying for electricity."),
+      say("Woman", "What about furniture?"),
+      say("Man", "It's furnished, except for the beds, so we each have to buy one."),
+    ], [
+      four("l3-c4-1", "Why is the man moving?", ["The apartment is closer to campus.", "The apartment is cheaper than the dorm.", "His friends asked him to.", "The dorm is closing."], "B", "'it's cheaper than the dorm, even after paying for electricity'."),
+      four("l3-c4-2", "What does the man need to buy?", ["A bicycle", "A bed", "A desk", "Kitchen equipment"], "B", "'It's furnished, except for the beds, so we each have to buy one.'"),
+    ]),
+    listeningSection("m2-announcement", "M2 · Announcement", { Announcer: W_GB }, [
+      say("Narrator", "Listen to an announcement in a student residence."),
+      say("Announcer", "This is an announcement for all residents of North Hall. The fire alarm system will be tested tomorrow between ten and eleven a.m. You do not need to leave the building during the test. However, if the alarm sounds at any other time, please leave the building immediately. Also, the laundry room will reopen on Thursday after repairs."),
+    ], [
+      four("l3-n2-1", "What should residents do during the alarm test?", ["Stay in the building", "Leave the building immediately", "Go to the laundry room", "Call the fire service"], "A", "'You do not need to leave the building during the test.'"),
+      four("l3-n2-2", "What will happen on Thursday?", ["The alarm will be tested again.", "The laundry room will reopen.", "Residents must move out.", "Repairs will begin."], "B", "'the laundry room will reopen on Thursday after repairs'."),
+    ]),
+    listeningSection("m2-talk", "M2 · Academic Talk", { Professor: M_GB }, [
+      say("Narrator", "Listen to part of a talk in an economics class."),
+      say("Professor", "In the 1950s, loading a cargo ship was slow and expensive. Goods were packed in sacks, barrels and crates of different sizes, and teams of dock workers loaded them one by one. A ship could spend a week or more in port being loaded and unloaded."),
+      say("Professor", "In 1956, an American trucking businessman, Malcolm McLean, sent a ship carrying fifty-eight standard metal containers from New Jersey to Texas. The idea was simple: goods were packed into containers at the factory, and the same containers could be moved between trucks, trains and ships by crane without ever being opened."),
+      say("Professor", "The effects were dramatic. Loading costs fell by more than ninety per cent, and ships could be turned around in hours rather than days. Theft also fell, because goods stayed sealed inside the containers. Over the following decades, standard container sizes were agreed internationally, which meant any port in the world could handle containers from any other."),
+      say("Professor", "Many economists argue that the container did as much to drive globalisation as trade agreements did, because it made shipping goods around the world so cheap."),
+    ], [
+      four("l3-t2-1", "What is the talk mainly about?", ["How the shipping container changed world trade", "The history of trade agreements", "Working conditions for dock workers", "The building of new ports"], "A", "The talk explains the container's invention and its effects on trade."),
+      four("l3-t2-2", "What was the problem with shipping before containers?", ["Ships were too small.", "Loading was slow and expensive.", "There were no cranes.", "Goods could not be sent abroad."], "B", "'loading a cargo ship was slow and expensive'."),
+      four("l3-t2-3", "Why did theft fall?", ["Ports hired more guards.", "Goods stayed sealed inside containers.", "Ships spent longer at sea.", "Containers were made of metal."], "B", "'Theft also fell, because goods stayed sealed inside the containers.'"),
+      four("l3-t2-4", "Why were international size standards important?", ["They made containers cheaper to build.", "Any port could handle containers from any other.", "They allowed bigger ships.", "They reduced the number of dock workers."], "B", "'any port in the world could handle containers from any other'."),
+    ]),
+  ],
+};
+
 export type ToeflTest = {
   section: "reading" | "listening";
   number: number;
@@ -545,5 +743,21 @@ export const toeflTests: ToeflTest[] = [
     description: "TOEFL iBT Listening in the January 2026 format, with audio: Listen and Choose a Response, conversations, announcements and academic talks, in two modules. 36 questions.",
     topics: ["campus services", "grid cities", "autumn leaves"],
     test: listening2,
+  },
+  {
+    section: "reading",
+    number: 3,
+    title: "TOEFL Reading Practice Test 3 (2026 Format)",
+    description: "TOEFL iBT Reading in the January 2026 format: Complete the Words, Read in Daily Life and Read an Academic Passage, in two modules. 40 questions.",
+    topics: ["volcanoes", "history of timekeeping", "endangered languages"],
+    test: reading3,
+  },
+  {
+    section: "listening",
+    number: 3,
+    title: "TOEFL Listening Practice Test 3 (2026 Format)",
+    description: "TOEFL iBT Listening in the January 2026 format, with audio: Listen and Choose a Response, conversations, announcements and academic talks, in two modules. 36 questions.",
+    topics: ["campus life", "animal sleep", "shipping containers"],
+    test: listening3,
   },
 ];
