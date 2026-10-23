@@ -11,6 +11,7 @@ const IELTS_ACADEMIC = "https://ielts.org/take-a-test/test-types/ielts-academic-
 const IELTS_SCORING = "https://ielts.org/take-a-test/your-results/ielts-scoring-in-detail";
 const IELTS_RETAKE = "https://ielts.org/take-a-test/booking-your-test/one-skill-retake";
 const IELTS_DELIVERY = "https://ielts.org/news-and-insights/updates-to-ielts-test-delivery";
+const IELTS_RESULTS = "https://ielts.org/take-a-test/your-results/fast-test-results-and-sharing";
 
 export const guides2026: BlogPost[] = [
   {
@@ -248,6 +249,7 @@ export const guides2026: BlogPost[] = [
       { label: "IELTS: Academic test format", href: IELTS_ACADEMIC },
       { label: "IELTS: Scoring in detail", href: IELTS_SCORING },
       { label: "IELTS: One Skill Retake", href: IELTS_RETAKE },
+      { label: "IELTS: Fast test results", href: IELTS_RESULTS },
       { label: "IELTS: Updates to test delivery (March 2026)", href: IELTS_DELIVERY },
       { label: "ETS: TOEFL iBT test content and structure", href: ETS_CONTENT },
       { label: "ETS: Understanding your TOEFL iBT scores", href: ETS_SCORES },
@@ -296,7 +298,7 @@ export const guides2026: BlogPost[] = [
         {
           heading: "Scores, results and retakes",
           paragraphs: [
-            "IELTS reports bands from 0 to 9 in whole and half bands. Your overall band is the average of the four sections rounded to the nearest half band. If you take IELTS on computer and miss your target in one section, IELTS One Skill Retake lets you retake just that section within 60 days, once per full test.",
+            "IELTS reports bands from 0 to 9 in whole and half bands. Your overall band is the average of the four sections rounded to the nearest half band. IELTS on computer results usually arrive within 1–2 days. If you take IELTS on computer and miss your target in one section, IELTS One Skill Retake lets you retake just that section within 60 days, once per full test.",
             "TOEFL reports each section from 1 to 6 in half points, with an overall score that is the average of the four rounded to the nearest half band. For a two-year transition period after January 2026, reports also show a comparable 0–120 score. Scores reach your ETS account 3 days after the test, and the MyBest section of a new report converts older 0–120 scores to the 1–6 scale.",
             "Both organisations recommend treating results as valid for two years, although some institutions accept older results.",
           ],
@@ -317,6 +319,7 @@ export const guides2026: BlogPost[] = [
           ["How you take it", "On computer at a test centre (paper ending from mid-2026)", "Computer at a test center, or Home Edition"],
           ["Total time", "2 hours 45 minutes", "About 90 minutes of test time (allow about 2 hours)"],
           ["Speaking", "Face to face with an examiner", "Recorded on the computer"],
+          ["Results", "Usually within 1–2 days (on computer)", "In your ETS account 3 days after the test"],
           ["Score scale", "Bands 0–9, in half bands", "1–6 in half points, plus a comparable 0–120 during the transition"],
           ["Retake one section", "One Skill Retake (computer tests, within 60 days)", "Retake the full test; MyBest scores show your best section scores"],
           ["Validity", "Recommended 2 years", "2 years"],
