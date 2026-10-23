@@ -1,3 +1,5 @@
+import { guides2026 } from "@/data/guides2026";
+
 export const BLOG_CATEGORIES = [
   "Study in USA",
   "USA Careers",
@@ -57,9 +59,16 @@ export type BlogPost = {
   coverImage: string;
   content: BlogContentTemplate;
   relatedSlugs?: string[];
+  /** Specific page to send readers to at the end (defaults to one chosen by category). */
+  nextStep?: { href: string; label: string };
+  /** Official pages the article's facts were checked against. */
+  sources?: { label: string; href: string }[];
 };
 
 const curatedIndexableBlogSlugs = new Set([
+  "toefl-ibt-2026-changes-and-how-to-prepare",
+  "how-ai-agents-work-beginners-guide",
+  "ielts-vs-toefl-2026-which-test-should-you-take",
   "how-to-study-in-usa-after-high-school",
   "f1-visa-interview-questions-with-answers",
   "top-10-highest-paying-careers-in-usa-2026",
@@ -1010,6 +1019,7 @@ const careersSurviveAIContent: BlogContentTemplate = {
 };
 
 export const blogPosts: BlogPost[] = [
+  ...guides2026,
   {
     title: "How to Study in the USA After High School",
     slug: "how-to-study-in-usa-after-high-school",

@@ -73,7 +73,7 @@ export default function BlogCard({ post }: BlogCardProps) {
           </p>
 
           <div className="mt-4 flex items-center justify-between text-xs text-slate-500">
-            <span>{new Date(post.date).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</span>
+            <span>{new Date(post.date).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })}</span>
             <span>{post.readingTime}</span>
           </div>
         </div>

@@ -219,7 +219,7 @@ export default async function BlogDetailPage({ params }: BlogPageParams) {
           <p className="mt-4 max-w-3xl text-base leading-8 text-slate-700 sm:text-lg">{post.description}</p>
           <div className="mt-5 flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-500">
             <span>{post.author}</span>
-            <span>Updated {new Date(post.updatedAt).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}</span>
+            <span>Updated {new Date(post.updatedAt).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })}</span>
             <span>{post.readingTime}</span>
           </div>
         </header>
@@ -332,11 +332,27 @@ export default async function BlogDetailPage({ params }: BlogPageParams) {
                 ))}
               </ul>
               <p className="mt-6">
-                <Link href={internalDestination} className="font-semibold text-blue-700 hover:underline">
-                  Take the next step from this guide →
+                <Link href={post.nextStep?.href ?? internalDestination} className="font-semibold text-blue-700 hover:underline">
+                  {post.nextStep?.label ?? "Take the next step from this guide"} →
                 </Link>
               </p>
             </section>
+
+            {post.sources && post.sources.length > 0 && (
+              <section id="sources" className="scroll-mt-28">
+                <h2>Sources</h2>
+                <p className="mt-4 text-base">Facts about the tests were checked against these official pages:</p>
+                <ul className="mt-3 list-disc space-y-1.5 pl-5 text-base">
+                  {post.sources.map((source) => (
+                    <li key={source.href}>
+                      <a href={source.href} target="_blank" rel="noopener noreferrer" className="text-blue-700 hover:underline">
+                        {source.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
           </div>
         </div>
 
