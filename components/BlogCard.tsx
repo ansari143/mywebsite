@@ -6,58 +6,19 @@ type BlogCardProps = {
   post: BlogPost;
 };
 
+// Bold per-category covers (posts have no photos), with a soft dot pattern and a large icon.
 const categoryVisuals: Record<
   BlogPost["category"],
   { icon: string; from: string; to: string; text: string }
 > = {
-  "Study in USA": {
-    icon: "🎓",
-    from: "from-blue-100",
-    to: "to-cyan-100",
-    text: "USA Study Guide",
-  },
-  "USA Careers": {
-    icon: "💼",
-    from: "from-emerald-100",
-    to: "to-teal-100",
-    text: "Career Pathway",
-  },
-  "AI & Tech Careers": {
-    icon: "🤖",
-    from: "from-violet-100",
-    to: "to-indigo-100",
-    text: "AI and Tech",
-  },
-  "Student Life": {
-    icon: "📚",
-    from: "from-amber-100",
-    to: "to-orange-100",
-    text: "Student Success",
-  },
-  "Study Abroad": {
-    icon: "🌍",
-    from: "from-sky-100",
-    to: "to-blue-100",
-    text: "Global Study",
-  },
-  "Entrance Exams": {
-    icon: "📝",
-    from: "from-rose-100",
-    to: "to-pink-100",
-    text: "Exam Prep",
-  },
-  Scholarships: {
-    icon: "🏆",
-    from: "from-yellow-100",
-    to: "to-amber-100",
-    text: "Funding Guide",
-  },
-  "Career Guidance": {
-    icon: "🧭",
-    from: "from-slate-100",
-    to: "to-blue-100",
-    text: "Career Guidance",
-  },
+  "Study in USA": { icon: "🎓", from: "from-blue-600", to: "to-cyan-500", text: "Study in the USA" },
+  "USA Careers": { icon: "💼", from: "from-emerald-600", to: "to-teal-500", text: "Careers" },
+  "AI & Tech Careers": { icon: "🤖", from: "from-violet-600", to: "to-indigo-500", text: "AI and Tech" },
+  "Student Life": { icon: "📚", from: "from-amber-500", to: "to-orange-500", text: "Student Life" },
+  "Study Abroad": { icon: "🌍", from: "from-sky-600", to: "to-blue-500", text: "Study Abroad" },
+  "Entrance Exams": { icon: "📝", from: "from-rose-600", to: "to-pink-500", text: "Exam Prep" },
+  Scholarships: { icon: "🏆", from: "from-yellow-500", to: "to-amber-600", text: "Scholarships" },
+  "Career Guidance": { icon: "🧭", from: "from-slate-700", to: "to-blue-600", text: "Career Guidance" },
 };
 
 export default function BlogCard({ post }: BlogCardProps) {
@@ -68,20 +29,15 @@ export default function BlogCard({ post }: BlogCardProps) {
     <article className="group overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
       <Link href={`/blog/${post.slug}`} className="block">
         {useTopicCover ? (
-          <div
-            className={`relative h-44 w-full overflow-hidden bg-gradient-to-br ${visual.from} via-white ${visual.to}`}
-          >
-            <div className="absolute inset-0 p-5">
-              <div className="inline-flex items-center rounded-full border border-slate-200 bg-white/80 px-3 py-1 text-xs font-semibold text-slate-600">
-                {visual.text}
-              </div>
-              <div className="mt-4 text-3xl" aria-hidden="true">
-                {visual.icon}
-              </div>
-              <p className="mt-3 line-clamp-2 max-w-xs text-sm font-semibold text-slate-700">
-                {post.title}
-              </p>
+          <div className={`relative h-36 w-full overflow-hidden bg-gradient-to-br ${visual.from} ${visual.to}`}>
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 opacity-20 [background-image:radial-gradient(white_1px,transparent_1px)] [background-size:16px_16px]"
+            />
+            <div aria-hidden="true" className="absolute -bottom-4 -right-2 text-8xl opacity-90 transition duration-500 group-hover:scale-105">
+              {visual.icon}
             </div>
+            <p className="absolute left-5 top-5 text-xs font-bold uppercase tracking-[0.18em] !text-white/90">{visual.text}</p>
           </div>
         ) : (
           <div className="relative h-44 w-full overflow-hidden bg-gradient-to-br from-blue-100 via-white to-indigo-100">
