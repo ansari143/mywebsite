@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SetProgressBadge } from "@/components/PracticeProgress";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import {
@@ -371,6 +372,7 @@ export default async function PracticeCategoryPage({ params }: Props) {
                               <span className="rounded-full bg-slate-800 px-3 py-1">{set.questionCount} Questions</span>
                               <span className="rounded-full bg-slate-800 px-3 py-1">~{set.estimatedMinutes} min</span>
                               <span className="rounded-full bg-slate-800 px-3 py-1 capitalize">{set.level}</span>
+                              <SetProgressBadge progressKey={`${set.category}/${set.slug}`} />
                             </div>
                           </div>
 
@@ -411,6 +413,7 @@ export default async function PracticeCategoryPage({ params }: Props) {
                               <span className="rounded-full bg-slate-800 px-3 py-1">{set.questionCount} Questions</span>
                               <span className="rounded-full bg-slate-800 px-3 py-1">~{set.estimatedMinutes} min</span>
                               <span className="rounded-full bg-slate-800 px-3 py-1 capitalize">{set.level}</span>
+                              <SetProgressBadge progressKey={`${set.category}/${set.slug}`} />
                             </div>
                           </div>
                           <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
@@ -455,6 +458,7 @@ export default async function PracticeCategoryPage({ params }: Props) {
                               <span className="rounded-full bg-slate-800 px-3 py-1">{set.questionCount} Questions</span>
                               <span className="rounded-full bg-slate-800 px-3 py-1">~{set.estimatedMinutes} min</span>
                               <span className="rounded-full bg-slate-800 px-3 py-1 capitalize">{set.level}</span>
+                              <SetProgressBadge progressKey={`${set.category}/${set.slug}`} />
                             </div>
                           </div>
 
@@ -498,6 +502,7 @@ export default async function PracticeCategoryPage({ params }: Props) {
                       <span className="rounded-full bg-slate-800 px-3 py-1 capitalize">
                         {set.level}
                       </span>
+                      <SetProgressBadge progressKey={`${set.category}/${set.slug}`} />
                     </div>
                   </div>
 

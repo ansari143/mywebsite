@@ -21,6 +21,7 @@ import {
   type ExamQuestion,
   type ExamTest,
 } from "@/lib/exam";
+import { saveProgress, withResult, withStart } from "@/lib/progress";
 
 type Phase = "intro" | "running" | "finished";
 
@@ -37,11 +38,14 @@ export default function ExamRunner({
   title,
   examLabel,
   nextSteps = [],
+  progress,
 }: {
   test: ExamTest;
   title: string;
   examLabel: string;
   nextSteps?: NextStep[];
+  /** Where to remember this test in the visitor's saved progress. */
+  progress?: { key: string; href: string };
 }) {
   const all = useMemo(() => numberedQuestions(test), [test]);
   const numberOf = useMemo(() => new Map(all.map((item) => [item.question.id, item.number])), [all]);
@@ -120,8 +124,13 @@ export default function ExamRunner({
   }, [phase, all, answers, total, test.scoring]);
 
   useEffect(() => {
-    if (results) track("practice_test_finished", { test: title, percent: results.percent, timed });
-  }, [results, title, timed]);
+    if (!results) return;
+    track("practice_test_finished", { test: title, percent: results.percent, timed });
+    if (progress) {
+      const percent = results.scoredTotal > 0 ? results.percent : null;
+      saveProgress((saved) => withResult(saved, progress.key, title, progress.href, percent, Date.now()));
+    }
+  }, [results, title, timed, progress]);
 
   const start = (withTimer: boolean) => {
     setTimed(withTimer);
@@ -131,6 +140,7 @@ export default function ExamRunner({
     setSecondsLeft(test.durationMinutes * 60);
     setStartedAt(Date.now());
     setPhase("running");
+    if (progress) saveProgress((saved) => withStart(saved, progress.key, title, progress.href, Date.now()));
     player.reset();
     // Like the real test, the recording starts with the timer. IELTS plays straight
     // through every part; TOEFL plays each section's recording when you reach it.

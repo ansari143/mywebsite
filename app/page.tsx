@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import BlogCard from "@/components/BlogCard";
+import { ContinuePractice } from "@/components/PracticeProgress";
 import HomeFeaturedVideo, { type FeaturedVideo } from "@/components/HomeFeaturedVideo";
 import { getLatestBlogs } from "@/data/blogs";
 import { practiceCategories, practiceSets } from "@/data/practiceTests";
@@ -86,6 +87,8 @@ export default function HomePage() {
           </p>
         </section>
       )}
+
+      <ContinuePractice />
 
       <section className="site-section">
         <h2 className="text-2xl font-bold text-slate-900">Practice tests</h2>

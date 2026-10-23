@@ -66,7 +66,9 @@ export default async function PracticeSetStartPage({ params }: Props) {
         </div>
       </section>
 
-      <ExamRunner test={examFor(set)} title={set.title} examLabel={set.examType} nextSteps={nextSteps} />
+      <ExamRunner test={examFor(set)} title={set.title} examLabel={set.examType} nextSteps={nextSteps}
+        progress={{ key: `${set.category}/${set.slug}`, href: `/practice-tests/${set.category}/${set.slug}/start` }}
+      />
     </div>
   );
 }
