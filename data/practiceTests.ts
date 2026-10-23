@@ -3,6 +3,8 @@ import type { ExamTest } from "@/lib/exam";
 import { ieltsReadingTests } from "@/data/ieltsReading";
 import { ieltsListeningTests } from "@/data/ieltsListening";
 import { toeflTests } from "@/data/toefl2026";
+import { ieltsProductiveTests } from "@/data/ieltsWritingSpeaking";
+import { toeflProductiveTests } from "@/data/toeflWritingSpeaking";
 
 export type PracticeCategory = "ielts" | "toefl" | "ai-skills" | "aviation";
 
@@ -104,29 +106,29 @@ const ieltsPracticeGroupMeta = [
   },
   {
     key: "ielts-writing" as const,
-    title: "Writing Strategy Practice",
+    title: "Writing Practice",
     shortName: "Writing",
     description:
-      "Objective writing-preparation sets that help learners understand structure, task response, coherence, overview writing, and band-relevant planning.",
-    duration: "60 minutes in the real IELTS Writing test.",
-    format: "2 tasks in the real exam; these practice sets use objective checks for planning and scoring logic",
+      "Full Writing tests in the official format: Task 1 (a chart for Academic, a letter for General Training) and a Task 2 essay, with a timer and live word count.",
+    duration: "60 minutes in the real IELTS Writing test: about 20 minutes for Task 1 and 40 for Task 2.",
+    format: "Task 1: at least 150 words. Task 2: at least 250 words.",
     bestFor:
-      "Students, working professionals, and immigrants who need clearer task structure before full written practice with teacher feedback.",
+      "Academic candidates (chart tasks) and General Training candidates (letters), plus anyone preparing a Task 2 essay.",
     note:
-      "These are not a replacement for real written evaluation. They are designed to improve planning quality and reduce common task mistakes.",
+      "Writing is not marked automatically. After you submit, compare your answer with a model answer and tick a self-check list based on the public IELTS marking criteria.",
   },
   {
     key: "ielts-speaking" as const,
-    title: "Speaking Confidence Practice",
+    title: "Speaking Practice",
     shortName: "Speaking",
     description:
-      "Speaking-preparation sets for Part 1, cue-card planning, follow-up ideas, fluency habits, and score-limiting mistakes.",
+      "All three parts of the Speaking test: Part 1 questions, a Part 2 cue card with one minute to prepare and two to speak, and a Part 3 discussion.",
     duration: "11 to 14 minutes in the real IELTS Speaking test.",
-    format: "3 speaking parts in a live examiner interview; these sets use objective prompts to train response quality",
+    format: "3 parts with an examiner; here the questions are read aloud and your answers are recorded",
     bestFor:
-      "Candidates who freeze during interviews, give short answers, or need better structure for common speaking topics.",
+      "Candidates who want to hear themselves answer under real timing, and compare with model answers.",
     note:
-      "Use these sets with voice practice. Objective questions help you understand what a strong spoken response should include.",
+      "Recordings stay on your device and are never uploaded. Speaking is not marked automatically; use the model answers and the self-check list.",
   },
 ];
 
@@ -158,6 +160,29 @@ const toeflPracticeGroupMeta = [
     note:
       "Audio uses your browser's built-in voices. In timed mode each recording plays once and its questions appear when it ends, as in the real test. Listening is adaptive in the real test; these use fixed modules.",
   },
+  {
+    key: "toefl-writing" as const,
+    title: "TOEFL Writing (2026 format)",
+    shortName: "Writing",
+    description:
+      "Writing in the format used since January 2026: Build a Sentence, Write an Email and Write for an Academic Discussion.",
+    duration: "About 23 minutes in the real TOEFL iBT Writing section.",
+    format: "About 12 tasks in the real test; here 10 Build a Sentence items, one email and one discussion post",
+    bestFor: "Anyone preparing for the new Writing task types.",
+    note:
+      "Build a Sentence is scored automatically. The email and discussion have a word count, model answers and a self-check list.",
+  },
+  {
+    key: "toefl-speaking" as const,
+    title: "TOEFL Speaking (2026 format)",
+    shortName: "Speaking",
+    description: "Speaking in the format used since January 2026: Listen and Repeat, and Take an Interview.",
+    duration: "About 8 minutes in the real TOEFL iBT Speaking section.",
+    format: "About 11 tasks in the real test; here 7 Listen and Repeat sentences and 4 interview questions",
+    bestFor: "Anyone preparing for the new Speaking tasks.",
+    note:
+      "Each prompt is read aloud and your answer is recorded on your device; nothing is uploaded. Compare with the model answers and tick the self-check list.",
+  },
 ];
 
 function createQuestion(
@@ -185,253 +210,7 @@ function createQuestion(
   };
 }
 
-function createGeneratedQuestion(
-  id: string,
-  question: string,
-  correctText: string,
-  distractors: [string, string, string],
-  explanation: string,
-  topic: string,
-  difficulty: "easy" | "medium" | "hard",
-  seed: number
-): PracticeQuestion {
-  const correctIndex = seed % 4;
-  const options: string[] = [];
-  let distractorIndex = 0;
 
-  for (let index = 0; index < 4; index += 1) {
-    if (index === correctIndex) {
-      options.push(correctText);
-    } else {
-      options.push(distractors[distractorIndex]);
-      distractorIndex += 1;
-    }
-  }
-
-  const optionIds: Array<"A" | "B" | "C" | "D"> = ["A", "B", "C", "D"];
-
-  return createQuestion(
-    id,
-    question,
-    options as [string, string, string, string],
-    optionIds[correctIndex],
-    explanation,
-    topic,
-    difficulty
-  );
-}
-
-
-function createIeltsWritingStrategyQuestions(setNumber: number): PracticeQuestion[] {
-  const topics = [
-    { focus: "Task 1 overview", rule: "summarize the main trend", mistake: "listing every number", keyword: "overview" },
-    { focus: "Task 2 introduction", rule: "state a clear position", mistake: "copying the prompt", keyword: "position" },
-    { focus: "coherence", rule: "group related ideas together", mistake: "jumping between points", keyword: "logical flow" },
-    { focus: "supporting examples", rule: "use relevant explanation", mistake: "adding unrelated stories", keyword: "development" },
-    { focus: "formal tone", rule: "avoid slang", mistake: "using texting language", keyword: "register" },
-    { focus: "paragraphing", rule: "give each main idea its own paragraph", mistake: "writing one long block", keyword: "organization" },
-  ] as const;
-
-  return topics.flatMap((topic, round) => {
-    const seed = setNumber * 500 + round * 10;
-    const minutes = round < 2 ? 20 : 40;
-
-    return [
-      createGeneratedQuestion(
-        `ielts-writing-${setNumber}-${round + 1}`,
-        `In IELTS Writing, what is the strongest approach for ${topic.focus}?`,
-        topic.rule,
-        [topic.mistake, "memorize one answer for every question", "ignore the task type"],
-        `For ${topic.focus}, the stronger approach is to ${topic.rule}.`,
-        "writing strategy",
-        "easy",
-        seed + 1
-      ),
-      createGeneratedQuestion(
-        `ielts-writing-${setNumber}-${round + 11}`,
-        `Which mistake most often weakens ${topic.focus}?`,
-        topic.mistake,
-        [topic.rule, "using paragraphs clearly", "planning before writing"],
-        `${topic.mistake} is the mistake that weakens ${topic.focus} most directly.`,
-        "writing error control",
-        "medium",
-        seed + 2
-      ),
-      createGeneratedQuestion(
-        `ielts-writing-${setNumber}-${round + 21}`,
-        `A student has about ${minutes} minutes for this stage of writing practice. What should the student protect first?`,
-        `${topic.keyword} and task focus`,
-        ["handwriting speed only", "complex vocabulary without planning", "memorized sentences from social media"],
-        `Good IELTS writing starts with ${topic.keyword} and task focus before stylistic detail.`,
-        "writing planning",
-        "medium",
-        seed + 3
-      ),
-      createGeneratedQuestion(
-        `ielts-writing-${setNumber}-${round + 31}`,
-        `Which action is most likely to improve band performance for ${topic.focus}?`,
-        `Plan quickly, answer the task directly, and review for grammar before finishing`,
-        [
-          "Spend most of the time copying the prompt",
-          "Write without checking whether ideas connect",
-          "Use difficult words even when they are inaccurate",
-        ],
-        `Direct task response, quick planning, and review are more valuable than forced complexity.`,
-        "writing band awareness",
-        "hard",
-        seed + 4
-      ),
-    ];
-  });
-}
-
-function createIeltsSpeakingQuestions(setNumber: number): PracticeQuestion[] {
-  const topics = [
-    { part: "Part 1", target: "give a direct answer and add one detail", weak: "one-word replies", keyword: "natural extension" },
-    { part: "Part 2", target: "cover all cue-card points", weak: "speaking without structure", keyword: "cue-card planning" },
-    { part: "Part 3", target: "explain reasons and comparisons", weak: "repeating the same idea", keyword: "deeper answer" },
-    { part: "fluency", target: "keep speaking at a steady pace", weak: "long silent pauses", keyword: "flow" },
-    { part: "pronunciation", target: "speak clearly and stress key words", weak: "rushing every sentence", keyword: "clarity" },
-    { part: "vocabulary range", target: "use familiar varied words accurately", weak: "forcing difficult words incorrectly", keyword: "accurate variety" },
-  ] as const;
-
-  return topics.flatMap((topic, round) => {
-    const seed = setNumber * 600 + round * 10;
-    const prepSeconds = 60 - round * 5;
-
-    return [
-      createGeneratedQuestion(
-        `ielts-speaking-${setNumber}-${round + 1}`,
-        `For IELTS Speaking ${topic.part}, what is usually the best response habit?`,
-        topic.target,
-        [topic.weak, "memorize a full script and repeat it exactly", "stop after every sentence to translate mentally"],
-        `A stronger speaking score comes from ${topic.target}.`,
-        "speaking strategy",
-        "easy",
-        seed + 1
-      ),
-      createGeneratedQuestion(
-        `ielts-speaking-${setNumber}-${round + 11}`,
-        `Which habit most often lowers performance in IELTS Speaking ${topic.part}?`,
-        topic.weak,
-        [topic.target, "using one relevant example", "asking for clarification once when needed"],
-        `${topic.weak} often reduces fluency or development.`,
-        "speaking mistakes",
-        "medium",
-        seed + 2
-      ),
-      createGeneratedQuestion(
-        `ielts-speaking-${setNumber}-${round + 21}`,
-        `A learner has about ${prepSeconds} seconds to organize an answer. What should the learner focus on first?`,
-        topic.keyword,
-        ["perfect grammar in every line before speaking", "memorizing advanced idioms", "adding as many long words as possible"],
-        `In short prep time, ${topic.keyword} matters more than forced complexity.`,
-        "speaking preparation",
-        "medium",
-        seed + 3
-      ),
-      createGeneratedQuestion(
-        `ielts-speaking-${setNumber}-${round + 31}`,
-        `What is the most practical way to improve IELTS Speaking after this practice set?`,
-        `Record yourself, check whether your answer is clear, and expand weak ideas`,
-        [
-          "Read model answers silently without speaking",
-          "Memorize ten fixed introductions for every topic",
-          "Avoid listening to your own mistakes",
-        ],
-        `Speaking improves fastest when learners record, review, and expand their own answers.`,
-        "speaking review",
-        "hard",
-        seed + 4
-      ),
-    ];
-  });
-}
-
-type IeltsGeneratedGroupKey = Exclude<IeltsPracticeGroupKey, "ielts-listening" | "ielts-academic-reading" | "ielts-general-reading">;
-
-function createIeltsPracticeSet(
-  key: IeltsGeneratedGroupKey,
-  setNumber: number
-): PracticeSet {
-  const baseMeta: Record<
-    IeltsGeneratedGroupKey,
-    {
-      title: string;
-      slug: string;
-      description: string;
-      minutes: number;
-      level: "beginner" | "intermediate" | "advanced";
-      intro: string;
-      sectionLabel: string;
-      keywords: string[];
-    }
-  > = {
-    "ielts-writing": {
-      title: `IELTS Writing Strategy Practice Test - Set ${setNumber}`,
-      slug: `ielts-writing-strategy-practice-test-${setNumber}`,
-      description:
-        "Objective IELTS Writing preparation with questions on structure, task response, overview writing, coherence, and common band-limiting mistakes.",
-      minutes: 45,
-      level: "intermediate",
-      intro:
-        "Use this set before full essay practice if you need a clearer understanding of what good IELTS Writing actually requires.",
-      sectionLabel: "Writing Strategy Practice",
-      keywords: [
-        "IELTS writing strategy",
-        "IELTS writing practice questions",
-        "IELTS writing task response",
-        "IELTS writing band improvement",
-        `IELTS writing set ${setNumber}`,
-      ],
-    },
-    "ielts-speaking": {
-      title: `IELTS Speaking Confidence Practice Test - Set ${setNumber}`,
-      slug: `ielts-speaking-confidence-practice-test-${setNumber}`,
-      description:
-        "Objective IELTS Speaking preparation with questions on Part 1, cue cards, follow-up answers, fluency habits, and confidence-building strategy.",
-      minutes: 35,
-      level: "intermediate",
-      intro:
-        "Use this set to understand what strong IELTS Speaking answers should sound like before live voice practice.",
-      sectionLabel: "Speaking Confidence Practice",
-      keywords: [
-        "IELTS speaking practice",
-        "IELTS speaking cue card",
-        "IELTS speaking confidence",
-        "IELTS speaking improvement",
-        `IELTS speaking set ${setNumber}`,
-      ],
-    },
-  };
-
-  const config = baseMeta[key];
-  const questions =
-    key === "ielts-writing"
-      ? createIeltsWritingStrategyQuestions(setNumber)
-      : createIeltsSpeakingQuestions(setNumber);
-
-  return {
-    id: `${key}-set-${setNumber}`,
-    slug: config.slug,
-    category: "ielts",
-    practiceGroup: key,
-    title: config.title,
-    description: config.description,
-    examType: "IELTS",
-    sectionLabel: config.sectionLabel,
-    level: config.level,
-    questionCount: questions.length,
-    estimatedMinutes: config.minutes,
-    seoTitle: `${config.title} | Nishaglobal Education`,
-    seoDescription: `${config.description} Use answer explanations and exam-pattern guidance for better IELTS preparation.`,
-    keywords: config.keywords,
-    intro: config.intro,
-    isOriginal: true,
-    isLive: true,
-    questions,
-  };
-}
 
 export const practiceCategories: PracticeCategoryMeta[] = [
   {
@@ -439,7 +218,7 @@ export const practiceCategories: PracticeCategoryMeta[] = [
     title: "IELTS Practice Tests",
     shortTitle: "IELTS",
     description:
-      "Free IELTS practice tests for Listening, Academic Reading, General Training Reading, Writing strategy, and Speaking confidence with answer explanations and exam-pattern guidance.",
+      "Free IELTS practice tests in the official format: Listening with audio, Academic and General Training Reading, Writing tasks with model answers, and Speaking with recording.",
     heroTitle: "IELTS Practice Tests with Answers and Explanations",
     heroText:
       "Use these English-only IELTS practice tests to prepare for study abroad, work, and migration goals with section-based practice that is closer to the real exam structure.",
@@ -483,6 +262,62 @@ export const practiceCategories: PracticeCategoryMeta[] = [
     ctaLabel: "Start Aviation Practice",
   },
 ];
+
+const examQuestionCount = (test: ExamTest) =>
+  test.sections.reduce((n, section) => n + section.groups.reduce((m, group) => m + group.questions.length, 0), 0);
+
+const ieltsProductivePracticeSets: PracticeSet[] = ieltsProductiveTests.map((item) => ({
+  id: item.slug,
+  slug: item.slug,
+  category: "ielts",
+  practiceGroup: item.skill === "writing" ? "ielts-writing" : "ielts-speaking",
+  title: item.title,
+  description: item.description,
+  examType: "IELTS",
+  sectionLabel: item.skill === "writing" ? "Writing" : "Speaking",
+  level: "intermediate",
+  questionCount: examQuestionCount(item.test),
+  estimatedMinutes: item.test.durationMinutes,
+  seoTitle: `${item.title} with Model Answers`,
+  seoDescription: `${item.description} Free, with a timer${item.skill === "writing" ? ", word count" : " and recording"} and a self-check list.`,
+  keywords: [
+    item.skill === "writing" ? "IELTS writing practice test with model answers" : "IELTS speaking practice test with model answers",
+    item.skill === "writing" ? "IELTS writing task 1 and task 2" : "IELTS speaking part 1 part 2 part 3",
+    ...item.topics,
+  ],
+  intro: item.description,
+  isOriginal: true,
+  isLive: true,
+  questions: [],
+  exam: item.test,
+}));
+
+const toeflProductivePracticeSets: PracticeSet[] = toeflProductiveTests.map((item) => ({
+  id: `toefl-${item.skill}-2026-${item.number}`,
+  slug: `toefl-${item.skill}-practice-test-${item.number}`,
+  category: "toefl",
+  practiceGroup: `toefl-${item.skill}`,
+  title: item.title,
+  description: item.description,
+  examType: "TOEFL iBT",
+  sectionLabel: item.skill === "writing" ? "Writing (2026 format)" : "Speaking (2026 format)",
+  level: "intermediate",
+  questionCount: examQuestionCount(item.test),
+  estimatedMinutes: item.test.durationMinutes,
+  seoTitle: `${item.title} with Model Answers`,
+  seoDescription: `${item.description} Free practice with a timer and self-check list.`,
+  keywords: [
+    `TOEFL ${item.skill} practice test 2026`,
+    item.skill === "writing" ? "TOEFL build a sentence practice" : "TOEFL listen and repeat practice",
+    item.skill === "writing" ? "TOEFL write an email practice" : "TOEFL take an interview practice",
+    ...item.topics,
+  ],
+  intro: item.description,
+  isOriginal: true,
+  isLive: true,
+  questions: [],
+  exam: item.test,
+}));
 
 const toeflPracticeSets: PracticeSet[] = toeflTests.map((item) => ({
   id: `toefl-${item.section}-2026-${item.number}`,
@@ -4653,17 +4488,9 @@ export const practiceSets: PracticeSet[] = [
   },
   ...ieltsListeningPracticeSets,
   ...toeflPracticeSets,
+  ...toeflProductivePracticeSets,
   ...ieltsReadingPracticeSets,
-  createIeltsPracticeSet("ielts-writing", 1),
-  createIeltsPracticeSet("ielts-writing", 2),
-  createIeltsPracticeSet("ielts-writing", 3),
-  createIeltsPracticeSet("ielts-writing", 4),
-  createIeltsPracticeSet("ielts-writing", 5),
-  createIeltsPracticeSet("ielts-speaking", 1),
-  createIeltsPracticeSet("ielts-speaking", 2),
-  createIeltsPracticeSet("ielts-speaking", 3),
-  createIeltsPracticeSet("ielts-speaking", 4),
-  createIeltsPracticeSet("ielts-speaking", 5),
+  ...ieltsProductivePracticeSets,
 ];
 
 export function getPracticeCategory(slug: string) {

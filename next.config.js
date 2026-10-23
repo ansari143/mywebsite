@@ -3,7 +3,8 @@ const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
-  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+  // Microphone is allowed for this site only, for recording speaking practice.
+  { key: "Permissions-Policy", value: "camera=(), microphone=(self), geolocation=()" },
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
 ];
 
@@ -102,8 +103,19 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: "/practice-tests/toefl/toefl-:kind(speaking|writing|integrated-skills)-practice-test-:n/:path*",
+        source: "/practice-tests/toefl/toefl-:kind(speaking|writing)-practice-test-:n(3|4|5|6|7|8)/:path*",
         destination: "/practice-tests/toefl",
+        permanent: true,
+      },
+      {
+        source: "/practice-tests/toefl/toefl-integrated-skills-practice-test-:n/:path*",
+        destination: "/practice-tests/toefl",
+        permanent: true,
+      },
+      // IELTS writing and speaking strategy quizzes; replaced by real tasks with model answers.
+      {
+        source: "/practice-tests/ielts/:set(ielts-writing-strategy-practice-test|ielts-speaking-confidence-practice-test)-:n/:path*",
+        destination: "/practice-tests/ielts",
         permanent: true,
       },
       // IELTS Listening sets 4-5 were transcript drills; replaced by full tests with audio.

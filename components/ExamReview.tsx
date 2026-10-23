@@ -1,5 +1,6 @@
+import ExamChartView from "@/components/ExamChartView";
 import ExamMapView from "@/components/ExamMapView";
-import { acceptedAnswers, answerText, numberedQuestions, optionsFor, type ExamTest } from "@/lib/exam";
+import { acceptedAnswers, answerText, isScored, numberedQuestions, optionsFor, type ExamTest } from "@/lib/exam";
 import { isSpoken } from "@/lib/speech";
 
 // Server-rendered copy of every passage and question in a test. The interactive
@@ -15,7 +16,7 @@ export default function ExamReview({ title, test }: { title: string; test: ExamT
     "@type": "Quiz",
     name: title,
     educationalLevel: "Exam preparation",
-    hasPart: all.slice(0, 50).map(({ group, question }) => ({
+    hasPart: all.filter(({ group }) => isScored(group)).slice(0, 50).map(({ group, question }) => ({
       "@type": "Question",
       eduQuestionType: group.type === "completion" ? "Fill in the blank" : "Multiple choice",
       text: question.prompt,
@@ -99,8 +100,28 @@ export default function ExamReview({ title, test }: { title: string; test: ExamT
                     <li key={question.id} className="rounded-2xl border border-slate-200 p-4">
                       <h3 className="font-semibold leading-7 text-slate-900">
                         <span className="mr-2 text-slate-500">Q{number}.</span>
-                        {question.prompt}
+                        {question.task?.hidePrompt ? "Listen and repeat the sentence." : question.prompt.split("\n\n")[0]}
                       </h3>
+                      {!question.task?.hidePrompt &&
+                        question.prompt
+                          .split("\n\n")
+                          .slice(1)
+                          .map((paragraph, index) => (
+                            <p key={index} className="mt-1 text-sm leading-7 text-slate-700">
+                              {paragraph}
+                            </p>
+                          ))}
+                      {question.task?.cueCard && (
+                        <ul className="mt-2 list-disc pl-6 text-sm leading-7 text-slate-700">
+                          {question.task.cueCard.map((point) => (
+                            <li key={point}>{point}</li>
+                          ))}
+                        </ul>
+                      )}
+                      {question.task?.chart && <ExamChartView chart={question.task.chart} />}
+                      {group.type === "build" && (
+                        <p className="mt-1 text-sm text-slate-600">Words: {(question.options ?? []).map((tile) => tile.text).join(" / ")}</p>
+                      )}
                       {group.type === "mcq" && (
                         <ul className="mt-2 grid gap-1 text-sm leading-6 text-slate-700 sm:grid-cols-2">
                           {optionsFor(group, question).map((option) => (
@@ -113,10 +134,26 @@ export default function ExamReview({ title, test }: { title: string; test: ExamT
                       )}
                       <details className="mt-3 rounded-xl border border-slate-200 p-3 text-sm leading-7">
                         <summary className="cursor-pointer font-semibold text-blue-700">Show answer</summary>
-                        <p className="mt-2 text-slate-900">
-                          <strong>Answer: {answerText(group, question)}</strong>
-                        </p>
-                        <p className="mt-1 text-slate-600">{question.explanation}</p>
+                        {question.task && !isScored(group) ? (
+                          <div className="mt-2 space-y-2 text-slate-700">
+                            {question.task.hidePrompt && question.task.spoken && (
+                              <p className="text-slate-900">
+                                <strong>Sentence: {question.task.spoken.text}</strong>
+                              </p>
+                            )}
+                            <p className="font-semibold text-slate-900">Model answer</p>
+                            {question.task.modelAnswer.map((paragraph, index) => (
+                              <p key={index}>{paragraph}</p>
+                            ))}
+                          </div>
+                        ) : (
+                          <>
+                            <p className="mt-2 text-slate-900">
+                              <strong>Answer: {answerText(group, question)}</strong>
+                            </p>
+                            <p className="mt-1 text-slate-600">{question.explanation}</p>
+                          </>
+                        )}
                       </details>
                     </li>
                   ))}

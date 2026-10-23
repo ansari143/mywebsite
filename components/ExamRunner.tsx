@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { track } from "@vercel/analytics";
 import ExamMapView from "@/components/ExamMapView";
 import { AudioPanel, useListeningPlayer } from "@/components/ListeningAudio";
+import { BuildSentence, SpeakingTask, WritingTask } from "@/components/ProductiveTasks";
 import {
   GROUP_TYPE_LABELS,
   WORD_LIMIT_TEXT,
@@ -11,6 +12,7 @@ import {
   answerText,
   estimateBand,
   isCorrect,
+  isScored,
   numberedQuestions,
   optionsFor,
   wordCount,
@@ -82,9 +84,12 @@ export default function ExamRunner({ test, title, examLabel }: { test: ExamTest;
 
   const results = useMemo(() => {
     if (phase !== "finished") return null;
-    const correct = all.filter((item) => isCorrect(item.group, item.question, answers[item.question.id])).length;
+    // Writing and speaking tasks are self-assessed, so only scored questions count.
+    const scored = all.filter((item) => isScored(item.group));
+    const scoredTotal = scored.length;
+    const correct = scored.filter((item) => isCorrect(item.group, item.question, answers[item.question.id])).length;
     const byType = new Map<string, { correct: number; total: number }>();
-    for (const item of all) {
+    for (const item of scored) {
       const key = item.question.topic ?? GROUP_TYPE_LABELS[item.group.type];
       const entry = byType.get(key) ?? { correct: 0, total: 0 };
       entry.total += 1;
@@ -93,8 +98,10 @@ export default function ExamRunner({ test, title, examLabel }: { test: ExamTest;
     }
     return {
       correct,
-      percent: total ? Math.round((correct / total) * 100) : 0,
-      band: estimateBand(test.scoring, correct, total),
+      scoredTotal,
+      selfAssessed: total - scoredTotal,
+      percent: scoredTotal ? Math.round((correct / scoredTotal) * 100) : 0,
+      band: scoredTotal ? estimateBand(test.scoring, correct, scoredTotal) : null,
       byType: [...byType.entries()].sort((a, b) => a[1].correct / a[1].total - b[1].correct / b[1].total),
     };
   }, [phase, all, answers, total, test.scoring]);
@@ -212,13 +219,22 @@ export default function ExamRunner({ test, title, examLabel }: { test: ExamTest;
         <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
           <p className="text-sm font-semibold uppercase tracking-wide text-blue-700">Your result</p>
           <div className="mt-3 grid gap-3 sm:grid-cols-3">
-            <div className="rounded-2xl border border-slate-200 p-4">
-              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Score</p>
-              <p className="mt-1 text-2xl font-bold text-slate-900">
-                {results.correct} / {total}
-              </p>
-              <p className="text-sm text-slate-600">{results.percent}%</p>
-            </div>
+            {results.scoredTotal > 0 && (
+              <div className="rounded-2xl border border-slate-200 p-4">
+                <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Score</p>
+                <p className="mt-1 text-2xl font-bold text-slate-900">
+                  {results.correct} / {results.scoredTotal}
+                </p>
+                <p className="text-sm text-slate-600">{results.percent}%</p>
+              </div>
+            )}
+            {results.selfAssessed > 0 && (
+              <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4">
+                <p className="text-xs font-semibold uppercase tracking-wide text-amber-800">Self-assessed tasks</p>
+                <p className="mt-1 text-2xl font-bold text-slate-900">{results.selfAssessed}</p>
+                <p className="text-sm text-slate-600">Compare each answer with the model answer and tick the checklist below.</p>
+              </div>
+            )}
             {results.band !== null && (
               <div className="rounded-2xl border border-blue-200 bg-blue-50 p-4">
                 <p className="text-xs font-semibold uppercase tracking-wide text-blue-700">Estimated band</p>
@@ -472,9 +488,13 @@ export default function ExamRunner({ test, title, examLabel }: { test: ExamTest;
             const value = answers[id]?.trim();
             const right = done && isCorrect(item.group, item.question, answers[id]);
             const tone = done
-              ? right
-                ? "bg-emerald-500 text-white"
-                : "bg-rose-500 text-white"
+              ? !isScored(item.group)
+                ? value
+                  ? "bg-slate-600 text-white"
+                  : "bg-slate-200 text-slate-700"
+                : right
+                  ? "bg-emerald-500 text-white"
+                  : "bg-rose-500 text-white"
               : value
                 ? "bg-blue-600 text-white"
                 : "bg-slate-100 text-slate-700";
@@ -573,18 +593,19 @@ function QuestionItem({
   const right = done && isCorrect(group, question, value);
   const options = optionsFor(group, question);
   const overLimit = group.type === "completion" && group.wordLimit && wordCount(value) > group.wordLimit;
+  const scored = isScored(group);
 
   return (
     <li
       id={`q-${question.id}`}
       className={`scroll-mt-40 rounded-2xl border p-4 ${
-        done ? (right ? "border-emerald-300 bg-emerald-50/50" : "border-rose-300 bg-rose-50/50") : "border-slate-200"
+        done && scored ? (right ? "border-emerald-300 bg-emerald-50/50" : "border-rose-300 bg-rose-50/50") : "border-slate-200"
       }`}
     >
       <div className="flex items-start justify-between gap-3">
         <p className="text-[15px] leading-7 text-slate-900">
           <strong className="mr-2">{number}</strong>
-          {question.prompt}
+          {scored ? question.prompt : group.type === "write" ? "Writing task" : "Speaking task"}
         </p>
         {!done && (
           <button
@@ -600,7 +621,13 @@ function QuestionItem({
         )}
       </div>
 
-      {group.type === "completion" ? (
+      {group.type === "write" ? (
+        <WritingTask question={question} value={value} done={done} onChange={onChange} />
+      ) : group.type === "speak" ? (
+        <SpeakingTask question={question} value={value} done={done} onChange={onChange} />
+      ) : group.type === "build" ? (
+        <BuildSentence question={question} value={value} done={done} onChange={onChange} />
+      ) : group.type === "completion" ? (
         <div className="mt-2">
           <label className="sr-only" htmlFor={`a-${question.id}`}>
             Answer to question {number}
@@ -657,7 +684,7 @@ function QuestionItem({
         </div>
       )}
 
-      {done && (
+      {done && scored && (
         <div className="mt-3 rounded-xl bg-white/80 p-3 text-sm leading-6">
           <p>
             <strong>{right ? "✓ Correct." : value.trim() ? "✗ Incorrect." : "Not answered."}</strong>{" "}

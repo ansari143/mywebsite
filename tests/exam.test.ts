@@ -27,8 +27,19 @@ describe("official-format tests", () => {
     for (const { group, question, number } of all) {
       const where = `${set.slug} Q${number}`;
       expect(question.prompt.trim(), `${where}: prompt`).not.toBe("");
+      if (group.type === "write" || group.type === "speak") {
+        expect(question.task?.modelAnswer.length, `${where}: model answer`).toBeGreaterThan(0);
+        expect(question.task?.checklist.length, `${where}: checklist`).toBeGreaterThan(0);
+        continue;
+      }
       expect(question.explanation.trim(), `${where}: explanation`).not.toBe("");
-      if (group.type === "words") {
+      if (group.type === "build") {
+        const tiles = (question.options ?? []).map((tile) => tile.text);
+        for (const answer of acceptedAnswers(question)) {
+          expect([...answer.split(" ")].sort(), `${where}: tiles don't match "${answer}"`).toEqual([...tiles].sort());
+        }
+        expect(tiles.join(" "), `${where}: tiles already in order`).not.toBe(acceptedAnswers(question)[0]);
+      } else if (group.type === "words") {
         const [missing, full] = acceptedAnswers(question);
         const shown = question.prompt.replace(/_+$/, "");
         expect(shown + missing, `${where}: word parts`).toBe(full);
@@ -84,11 +95,18 @@ describe("official-format tests", () => {
     const toefl = examSets.filter((s) => s.category === "toefl");
     expect(toefl.filter((s) => s.practiceGroup === "toefl-reading").length).toBeGreaterThanOrEqual(2);
     expect(toefl.filter((s) => s.practiceGroup === "toefl-listening").length).toBeGreaterThanOrEqual(2);
+    for (const group of ["toefl-writing", "toefl-speaking"]) {
+      expect(toefl.filter((s) => s.practiceGroup === group).length, group).toBeGreaterThanOrEqual(2);
+    }
     for (const set of toefl) {
-      expect(set.exam!.scoring).toBe("toefl");
+      if (set.practiceGroup !== "toefl-speaking") expect(set.exam!.scoring).toBe("toefl");
       const titles = set.exam!.sections.map((section) => section.title).join(" ");
       if (set.practiceGroup === "toefl-reading") {
         for (const task of ["Complete the Words", "Daily Life", "Academic Passage"]) expect(titles).toContain(task);
+      } else if (set.practiceGroup === "toefl-writing") {
+        for (const task of ["Build a Sentence", "Write an Email", "Academic Discussion"]) expect(titles).toContain(task);
+      } else if (set.practiceGroup === "toefl-speaking") {
+        for (const task of ["Listen and Repeat", "Take an Interview"]) expect(titles).toContain(task);
       } else {
         for (const task of ["Responses", "Conversation", "Announcement", "Academic Talk"]) expect(titles).toContain(task);
         expect(set.exam!.audioFlow).toBe("per-section");
@@ -105,6 +123,28 @@ describe("official-format tests", () => {
     }
     const total = Object.values(counts).reduce((a, b) => a + b, 0);
     for (const letter of "ABCD") expect(counts[letter] / total, `share of ${letter}`).toBeGreaterThan(0.15);
+  });
+
+  it("have writing and speaking tasks that meet their own rules", () => {
+    const tasks = examSets.flatMap((set) =>
+      numberedQuestions(set.exam!)
+        .filter(({ group }) => group.type === "write" || group.type === "speak")
+        .map((item) => ({ ...item, slug: set.slug })),
+    );
+    expect(tasks.filter((t) => t.group.type === "write").length).toBeGreaterThanOrEqual(12);
+    expect(tasks.filter((t) => t.group.type === "speak").length).toBeGreaterThanOrEqual(30);
+    for (const { group, question, slug } of tasks) {
+      const task = question.task!;
+      const where = `${slug} ${question.id}`;
+      if (group.type === "write") {
+        const words = task.modelAnswer.join(" ").split(/\s+/).length;
+        if (task.minWords) expect(words, `${where}: model answer below ${task.minWords} words`).toBeGreaterThanOrEqual(task.minWords);
+      } else {
+        expect(task.speakSeconds, `${where}: speaking time`).toBeGreaterThan(0);
+        expect(task.spoken?.text.trim(), `${where}: spoken prompt`).toBeTruthy();
+        if (task.hidePrompt) expect(task.modelAnswer[0], `${where}: repeat model`).toBe(task.spoken!.text);
+      }
+    }
   });
 
   it("label maps only with spots that are drawn", () => {

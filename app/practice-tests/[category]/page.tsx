@@ -157,8 +157,8 @@ export default async function PracticeCategoryPage({ params }: Props) {
       a: "No. These are original practice tests written in the 2026 format for self-assessment. Always check the current format and score requirements on the official ETS website before booking.",
     },
     {
-      q: "Where are Writing and Speaking?",
-      a: "Writing (Build a Sentence, Write an Email, Academic Discussion) and Speaking (Listen and Repeat, Take an Interview) practice tasks are being added next.",
+      q: "How are Writing and Speaking marked here?",
+      a: "Build a Sentence is marked automatically. Emails, discussion posts and spoken answers are not: after you submit, compare your work with a model answer and tick the self-check list. Spoken answers are recorded on your device so you can play them back; nothing is uploaded.",
     },
   ];
 
@@ -446,7 +446,7 @@ export default async function PracticeCategoryPage({ params }: Props) {
             <div className="rounded-2xl border border-slate-700 bg-slate-800/70 p-4">
               <p className="text-sm font-semibold text-white">Step 2: Build one skill at a time</p>
               <p className="mt-2 text-sm leading-7 text-slate-300">
-                Start with Listening or Reading sets to improve objective accuracy first. Then add Writing strategy and Speaking confidence practice.
+                Start with Listening or Reading to build accuracy. Then practise Writing and Speaking with the timer, and compare your answers with the model answers.
               </p>
             </div>
             <div className="rounded-2xl border border-slate-700 bg-slate-800/70 p-4">
@@ -510,7 +510,7 @@ export default async function PracticeCategoryPage({ params }: Props) {
             </div>
             <div className="rounded-2xl border border-slate-700 bg-slate-800/70 p-4">
               <p className="text-sm font-semibold text-white">Writing and Speaking</p>
-              <p className="mt-2 text-sm leading-7 text-slate-300">Objective strategy practice to improve structure, fluency habits, and common band-limiting decisions.</p>
+              <p className="mt-2 text-sm leading-7 text-slate-300">Full Writing tests with charts, letters and essays, and all three Speaking parts with recording, plus model answers.</p>
             </div>
           </div>
           <div className="mt-5 grid gap-4 lg:grid-cols-2">
@@ -550,8 +550,7 @@ export default async function PracticeCategoryPage({ params }: Props) {
             ))}
           </div>
           <p className="mt-4 text-sm leading-7 text-slate-300">
-            Source: ETS TOEFL iBT test content page. Reading and Listening practice tests are available now; Writing and
-            Speaking tasks are coming next.
+            Source: ETS TOEFL iBT test content page. Practice tests for all four sections are available below.
           </p>
         </section>
       )}
@@ -1138,7 +1137,7 @@ export default async function PracticeCategoryPage({ params }: Props) {
               IELTS practice questions on this page are original and created for educational self-assessment. They are not official IELTS or Cambridge materials.
             </p>
             <p>
-              Listening and reading sets are designed to be closer to real section counts and timing, but writing and speaking still need human feedback for full band evaluation.
+              Listening and Reading tests follow the real section counts and timing. Writing and Speaking come with model answers and self-check lists, but a teacher&apos;s feedback is still the best way to judge your band.
             </p>
             <p>
               Last reviewed: April 2026. Candidates should still verify the latest format and score-use rules from British Council or IDP IELTS before booking the exam.

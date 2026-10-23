@@ -5,14 +5,37 @@ import type { PracticeSet } from "@/data/practiceTests";
 
 export type ExamOption = { id: string; text: string };
 
+// Simple data charts for IELTS Academic Writing Task 1.
+export type ExamChart =
+  | { kind: "bar" | "line"; title: string; unit: string; categories: string[]; series: { name: string; values: number[] }[] }
+  | { kind: "table"; title: string; columns: string[]; rows: string[][] };
+
+// Writing and speaking tasks are not auto-scored: the learner compares their work
+// with the model answer and ticks the checklist.
+export type ExamTask = {
+  minWords?: number; // writing
+  suggestedMinutes?: number; // writing
+  chart?: ExamChart; // writing
+  prepSeconds?: number; // speaking
+  speakSeconds?: number; // speaking
+  // Read aloud before the response (examiner question, sentence to repeat).
+  spoken?: { speaker: string; voice: ExamVoice; text: string };
+  hidePrompt?: boolean; // keep the spoken text hidden until submitted (Listen and Repeat)
+  cueCard?: string[]; // IELTS Speaking Part 2 points
+  endPunctuation?: string; // Build a Sentence: shown after the tiles
+  modelAnswer: string[];
+  checklist: string[];
+};
+
 export type ExamQuestion = {
   id: string;
   prompt: string;
   // Option id for choice questions; accepted spellings for typed answers.
   answer: string | string[];
   explanation: string;
-  options?: ExamOption[]; // per-question options (multiple choice)
+  options?: ExamOption[]; // per-question options (multiple choice); word tiles for "build"
   topic?: string;
+  task?: ExamTask;
 };
 
 export type ExamGroupType =
@@ -21,7 +44,10 @@ export type ExamGroupType =
   | "ynng" // YES / NO / NOT GIVEN
   | "matching" // one shared option list (headings, paragraphs, people, endings)
   | "completion" // typed answer with a word limit
-  | "words"; // TOEFL Complete the Words: missing letters typed inline in a paragraph
+  | "words" // TOEFL Complete the Words: missing letters typed inline in a paragraph
+  | "build" // TOEFL Build a Sentence: word tiles put in order (scored)
+  | "write" // writing task with a word count (self-assessed)
+  | "speak"; // speaking task recorded on the device (self-assessed)
 
 // A simple plan for map-labelling questions: fixed landmarks plus lettered spots.
 export type ExamMap = {
@@ -90,6 +116,9 @@ export const GROUP_TYPE_LABELS: Record<ExamGroupType, string> = {
   matching: "Matching",
   completion: "Completion",
   words: "Complete the Words",
+  build: "Build a Sentence",
+  write: "Writing task",
+  speak: "Speaking task",
 };
 
 export const TFNG_OPTIONS: ExamOption[] = [
@@ -140,9 +169,15 @@ export function acceptedAnswers(question: ExamQuestion): string[] {
   return Array.isArray(question.answer) ? question.answer : [question.answer];
 }
 
+// Writing and speaking tasks are self-assessed and never counted in the score.
+export function isScored(group: ExamGroup): boolean {
+  return group.type !== "write" && group.type !== "speak";
+}
+
 export function isCorrect(group: ExamGroup, question: ExamQuestion, given: string | undefined): boolean {
   if (!given) return false;
-  if (group.type === "words") {
+  if (!isScored(group)) return false;
+  if (group.type === "words" || group.type === "build") {
     const value = normalizeAnswer(given);
     return acceptedAnswers(question).some((accepted) => normalizeAnswer(accepted) === value);
   }
@@ -160,6 +195,8 @@ export function answerText(group: ExamGroup, question: ExamQuestion): string {
   if (group.type === "completion") return acceptedAnswers(question).join(" / ");
   // Accepted answers are [missing letters, full word]; show the full word.
   if (group.type === "words") return acceptedAnswers(question).at(-1)!;
+  if (group.type === "build") return acceptedAnswers(question)[0] + (question.task?.endPunctuation ?? "");
+  if (group.type === "write" || group.type === "speak") return "See the model answer";
   const id = acceptedAnswers(question)[0];
   const option = optionsFor(group, question).find((item) => item.id === id);
   if (!option || option.text === id) return id;
