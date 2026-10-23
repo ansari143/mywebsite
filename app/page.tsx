@@ -51,6 +51,16 @@ export default function HomePage() {
 
   return (
     <div className="site-page">
+      {featuredVideos.length > 0 && (
+        <section className="site-section border-blue-200 bg-blue-50">
+          <HomeFeaturedVideo videos={featuredVideos} courseHref={courseHref} firstHref={`${courseHref}/${courseVideos[0].video.slug}`} />
+          <p className="mt-5 text-sm text-slate-600">
+            {COURSE.title}: {courseChapters.length} chapters, {courseVideos.length} video
+            {courseVideos.length === 1 ? "" : "s"} out now, with more lessons coming chapter by chapter.
+          </p>
+        </section>
+      )}
+
       <section className="overflow-hidden rounded-3xl border border-slate-700 bg-gradient-to-br from-[#061126] via-[#0b1d3b] to-[#0f2f5d] p-6 shadow-sm sm:p-8 lg:p-12">
         <div className="max-w-4xl">
           <p className="text-sm font-semibold uppercase tracking-[0.22em] text-cyan-100">Nishaglobal Education</p>
@@ -75,16 +85,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
-      {featuredVideos.length > 0 && (
-        <section className="site-section border-blue-200 bg-blue-50">
-          <HomeFeaturedVideo videos={featuredVideos} courseHref={courseHref} firstHref={`${courseHref}/${courseVideos[0].video.slug}`} />
-          <p className="mt-5 text-sm text-slate-600">
-            {COURSE.title}: {courseChapters.length} chapters, {courseVideos.length} video
-            {courseVideos.length === 1 ? "" : "s"} out now, with more lessons coming chapter by chapter.
-          </p>
-        </section>
-      )}
 
       <section className="site-section">
         <h2 className="text-2xl font-bold text-slate-900">Practice tests</h2>

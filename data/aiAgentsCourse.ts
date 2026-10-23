@@ -62,6 +62,27 @@ export const courseChapters: CourseChapter[] = [
           "Agent safety, human oversight and limitations",
         ],
       },
+      {
+        slug: "how-ai-agents-work",
+        title: "How AI Agents Work: LLMs, Tools, Memory and RAG Explained",
+        videoId: "FCVHBk8RCGY",
+        durationSeconds: 813,
+        uploadDate: "2026-10-22T18:30:23-07:00",
+        summary:
+          "Learn how AI agents work step by step: understanding the user's goal, planning, calling tools, observing results, using memory and RAG, and completing real tasks safely with human approval and guardrails.",
+        learn: [
+          "How AI agents understand a user's goal from natural language",
+          "How a large language model acts as the agent's reasoning engine",
+          "How agents plan and break complex tasks into steps",
+          "How tool calling and API integration work",
+          "How agents observe results and adjust, in the agent execution loop",
+          "Short-term memory, long-term memory and context management",
+          "Retrieval-augmented generation (RAG) explained",
+          "Human-in-the-loop approval, error handling and retries",
+          "Agent security, prompt injection defence and guardrails",
+          "A complete real-world agent workflow and architecture",
+        ],
+      },
     ],
   },
   {
