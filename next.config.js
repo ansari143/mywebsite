@@ -57,7 +57,23 @@ const removedIndiaBlogSlugs = [
 const renamedBlogSlugs = {
   "how-indian-students-can-study-in-usa-after-12th": "how-to-study-in-usa-after-high-school",
   "top-scholarships-in-usa-for-indian-students-2026": "top-scholarships-in-usa-for-international-students-2026",
-  "career-roadmap-after-12th-for-confused-students": "career-roadmap-after-high-school-for-confused-students",
+};
+
+// Short template posts removed in October 2026, each sent to the closest full page.
+const mergedBlogPosts = {
+  "top-remote-jobs-in-usa": "/global-careers",
+  "best-careers-for-introverts": "/global-careers",
+  "cybersecurity-career-roadmap": "/skills",
+  "cloud-computing-vs-data-science": "/blog/best-ai-skills-to-learn-in-2026",
+  "best-productivity-apps-for-students": "/blog/best-ai-tools-for-students",
+  "best-study-techniques-backed-by-science": "/practice-tests/daily",
+  "how-to-avoid-distractions-while-studying": "/practice-tests/daily",
+  "study-timetable-for-competitive-exams": "/blog/ielts-preparation-guide-for-beginners",
+  "sat-vs-act-complete-guide": "/blog/how-to-study-in-usa-after-high-school",
+  "gre-vs-gmat-explained": "/study-abroad",
+  "best-countries-for-ai-masters-in-2026": "/study-abroad",
+  "career-roadmap-after-high-school-for-confused-students": "/blog/how-to-study-in-usa-after-high-school",
+  "career-roadmap-after-12th-for-confused-students": "/blog/how-to-study-in-usa-after-high-school",
 };
 
 const nextConfig = {
@@ -138,6 +154,11 @@ const nextConfig = {
       ...removedIndiaBlogSlugs.map((slug) => ({
         source: `/blog/${slug}`,
         destination: "/blog",
+        permanent: true,
+      })),
+      ...Object.entries(mergedBlogPosts).map(([from, to]) => ({
+        source: `/blog/${from}`,
+        destination: to,
         permanent: true,
       })),
       ...Object.entries(renamedBlogSlugs).map(([from, to]) => ({
