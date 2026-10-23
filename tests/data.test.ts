@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { practiceCategories, practiceSets } from "@/data/practiceTests";
+import { getNextPracticeSets, practiceCategories, practiceSets } from "@/data/practiceTests";
 import { aiInterviewTopics } from "@/data/aiInterviewQuestions";
 import { blogPosts } from "@/data/blogs";
 import { skillsPages } from "@/data/skillsPages";
@@ -89,6 +89,19 @@ describe("course links", () => {
       const links = text.match(/https:\/\/www\.(udemy\.com|linkedin\.com)\/[^"]+/g) ?? [];
       for (const link of links) {
         expect(link, `${file}: ${link}`).toMatch(/^https:\/\/www\.(udemy\.com\/course\/[a-z0-9-]+\/|linkedin\.com\/learning\/[a-z0-9-]+)$/);
+      }
+    }
+  });
+});
+
+describe("next practice sets", () => {
+  it("every live set suggests at least one other set in its category", () => {
+    for (const set of practiceSets.filter((item) => item.isLive !== false)) {
+      const next = getNextPracticeSets(set);
+      expect(next.length, `${set.slug}: no next set`).toBeGreaterThan(0);
+      for (const item of next) {
+        expect(item.slug, `${set.slug}: suggests itself`).not.toBe(set.slug);
+        expect(item.category).toBe(set.category);
       }
     }
   });

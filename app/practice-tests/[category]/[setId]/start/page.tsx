@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ExamRunner from "@/components/ExamRunner";
 import { examFor } from "@/lib/exam";
-import { getPracticeSet } from "@/data/practiceTests";
+import { getNextPracticeSets, getPracticeSet } from "@/data/practiceTests";
+import { DAILY_EXAMS } from "@/lib/dailyPractice";
 
 type Props = {
   params: Promise<{ category: string; setId: string }>;
@@ -26,6 +27,16 @@ export default async function PracticeSetStartPage({ params }: Props) {
   const set = getPracticeSet(category, setId);
 
   if (!set) return notFound();
+
+  const nextSteps = getNextPracticeSets(set).map((next) => ({
+    title: next.title,
+    href: `/practice-tests/${next.category}/${next.slug}/start`,
+    detail: next.sectionLabel || next.examType,
+  }));
+  const daily = DAILY_EXAMS.find((exam) => exam.category === set.category);
+  if (daily) {
+    nextSteps.push({ title: `Today's ${daily.label} questions`, href: `/practice-tests/daily/${daily.slug}`, detail: "Daily practice" });
+  }
 
   return (
     <div className="site-page">
@@ -55,7 +66,7 @@ export default async function PracticeSetStartPage({ params }: Props) {
         </div>
       </section>
 
-      <ExamRunner test={examFor(set)} title={set.title} examLabel={set.examType} />
+      <ExamRunner test={examFor(set)} title={set.title} examLabel={set.examType} nextSteps={nextSteps} />
     </div>
   );
 }

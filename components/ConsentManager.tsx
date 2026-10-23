@@ -48,31 +48,27 @@ export default function ConsentManager() {
   }
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-slate-950/95 px-4 py-4 text-sm text-slate-100 shadow-2xl backdrop-blur">
-      <div className="mx-auto flex max-w-7xl flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <div className="max-w-3xl">
-          <p className="font-semibold text-white">Your privacy choices</p>
-          <p className="mt-1 leading-6 text-slate-300">
-            We use cookies and similar technologies for site functionality and, where consent is given,
-            to support advertising partners such as Google AdSense. You can manage your choice here.
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <Link href="/privacy-policy" className="text-sm font-medium text-blue-300 hover:text-blue-200 hover:underline">
-            Privacy &amp; cookie policy
+    <div className="fixed inset-x-0 bottom-0 z-50 border-t border-slate-200 bg-slate-950/95 px-4 py-2.5 text-sm text-slate-100 shadow-2xl backdrop-blur sm:py-3">
+      <div className="mx-auto flex max-w-7xl flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+        <p className="leading-5 text-slate-300">
+          We use cookies for the site and, with your consent, for ads (Google AdSense).{" "}
+          <Link href="/privacy-policy" className="font-medium text-blue-300 hover:text-blue-200 hover:underline">
+            Privacy policy
           </Link>
+        </p>
+
+        <div className="flex shrink-0 items-center gap-2">
           <button
             type="button"
             onClick={() => handleChoice("declined")}
-            className="rounded-full border border-slate-600 px-4 py-2 font-medium text-slate-200 transition hover:border-slate-400 hover:text-white"
+            className="rounded-full border border-slate-600 px-4 py-1.5 font-medium text-slate-200 transition hover:border-slate-400 hover:text-white"
           >
             Decline
           </button>
           <button
             type="button"
             onClick={() => handleChoice("accepted")}
-            className="rounded-full bg-blue-600 px-4 py-2 font-medium text-white transition hover:bg-blue-500"
+            className="rounded-full bg-blue-600 px-4 py-1.5 font-medium text-white transition hover:bg-blue-500"
           >
             Accept
           </button>

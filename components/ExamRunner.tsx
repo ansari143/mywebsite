@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import { track } from "@vercel/analytics";
 import ExamMapView from "@/components/ExamMapView";
 import { AudioPanel, useListeningPlayer } from "@/components/ListeningAudio";
@@ -23,13 +24,25 @@ import {
 
 type Phase = "intro" | "running" | "finished";
 
+export type NextStep = { title: string; href: string; detail: string };
+
 function formatClock(totalSeconds: number) {
   const s = Math.max(0, totalSeconds);
   const m = Math.floor(s / 60);
   return `${m}:${String(s % 60).padStart(2, "0")}`;
 }
 
-export default function ExamRunner({ test, title, examLabel }: { test: ExamTest; title: string; examLabel: string }) {
+export default function ExamRunner({
+  test,
+  title,
+  examLabel,
+  nextSteps = [],
+}: {
+  test: ExamTest;
+  title: string;
+  examLabel: string;
+  nextSteps?: NextStep[];
+}) {
   const all = useMemo(() => numberedQuestions(test), [test]);
   const numberOf = useMemo(() => new Map(all.map((item) => [item.question.id, item.number])), [all]);
   const total = all.length;
@@ -282,6 +295,24 @@ export default function ExamRunner({ test, title, examLabel }: { test: ExamTest;
               Try again
             </button>
           </div>
+          {nextSteps.length > 0 && (
+            <div className="mt-6 border-t border-slate-200 pt-5">
+              <p className="text-sm font-semibold uppercase tracking-wide text-slate-500">Keep practising</p>
+              <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {nextSteps.map((step) => (
+                  <Link
+                    key={step.href}
+                    href={step.href}
+                    onClick={() => track("practice_next_step", { from: title, to: step.title })}
+                    className="rounded-2xl border border-slate-200 bg-slate-50 p-4 transition hover:border-blue-400 hover:bg-blue-50"
+                  >
+                    <span className="block text-xs font-semibold uppercase tracking-wide text-blue-700">{step.detail}</span>
+                    <span className="mt-1 block font-semibold text-slate-900">{step.title} →</span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
         </section>
       )}
 

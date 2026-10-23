@@ -301,7 +301,7 @@ export default async function PracticeCategoryPage({ params }: Props) {
     <div className="site-page">
       <section className="rounded-3xl border border-slate-700 bg-[#0b1220] p-6 shadow-sm sm:p-8">
         <div className="inline-flex rounded-full border border-blue-500 bg-blue-950/60 px-3 py-1 text-sm font-semibold text-blue-200">
-          {data.title} practice
+          Free · No sign-up
         </div>
         <h1 className="mt-4 text-3xl font-bold text-white sm:text-4xl">
           {data.title}
@@ -309,56 +309,211 @@ export default async function PracticeCategoryPage({ params }: Props) {
         <p className="mt-4 max-w-3xl text-base leading-7 text-slate-300">
           {data.description}
         </p>
-        {isIelts && (
-          <div className="mt-5 max-w-4xl space-y-3 text-sm leading-7 text-slate-300">
-            <p>
-              This IELTS page is structured for three major user groups: students preparing for study abroad,
-              employees aiming for work-related English proof, and immigrants preparing for migration pathways.
-              Instead of one thin mixed page, you can now choose section-based tracks that match the real IELTS structure more closely.
-            </p>
-            <p>
-              Start with the correct route first: Academic Reading for study-focused goals, General Training Reading for
-              work or migration goals, and Listening, Writing, and Speaking practice for all candidate types. Every set is designed
-              for attempt-review-repeat learning so you improve accuracy, confidence, and exam judgment together.
-            </p>
-          </div>
+        {languageTestGroups.length > 0 && (
+          <nav aria-label="Jump to a section" className="mt-5 flex flex-wrap gap-2">
+            {languageTestGroups.map((group) => (
+              <a
+                key={group.key}
+                href={`#${group.key}`}
+                className="rounded-full border border-slate-600 bg-slate-800/70 px-4 py-2 text-sm font-semibold text-slate-200 hover:border-blue-400"
+              >
+                {group.shortName}
+              </a>
+            ))}
+          </nav>
         )}
-        {isToefl && (
-          <div className="mt-5 max-w-4xl space-y-3 text-sm leading-7 text-slate-300">
-            <p>
-              These tests follow the TOEFL iBT format introduced in January 2026, with the new task types in each
-              section. Reading and Listening are split into two modules, as in the real test.
-            </p>
-            <p>
-              Take a test timed for the real experience, or practise without a timer. Every answer has an explanation, and
-              your result includes a rough 1–6 band estimate.
-            </p>
-          </div>
-        )}
-        {isAviation && (
-          <div className="mt-5 max-w-4xl space-y-3 text-sm leading-7 text-slate-300">
-            <p>
-              This Aviation page is organized role-wise so candidates can prepare without confusion: Cabin Crew,
-              Ground Staff, and Airport Support Staff each need different skills and interview patterns.
-            </p>
-            <p>
-              Use this page for practical preparation: pick your role track first, follow application guidance,
-              practice scenario-based questions, and train communication plus operational discipline before interviews.
-            </p>
-          </div>
-        )}
-        {isAiSkills && (
-          <div className="mt-5 max-w-4xl space-y-3 text-sm leading-7 text-slate-300">
-            <p>
-              Each test covers one AI topic with 15 questions and an explanation for every answer. Start with the
-              fundamentals, then work up to LLMs, retrieval-augmented generation and AI agents.
-            </p>
-            <p>
-              Use them to check your understanding after a course, before a certification, or as warm-up for an AI
-              job interview.
-            </p>
-          </div>
-        )}
+      </section>
+
+      <section className="space-y-6">
+        <h2 className="text-2xl font-bold text-slate-900">Practice Sets</h2>
+        <div className="grid gap-4">
+          {isIelts || isToefl ? (
+            <>
+              {languageTestGroups.map((group) => (
+                <div key={group.key} id={group.key} className="scroll-mt-24 space-y-6">
+                  <div className="rounded-3xl border border-slate-700 bg-[#0b1220] p-6 shadow-sm">
+                    <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+                      <div className="max-w-3xl">
+                        <div className="inline-flex rounded-full border border-slate-700 bg-slate-800/70 px-3 py-1 text-sm font-medium text-slate-300">
+                          {group.shortName}
+                        </div>
+                        <h3 className="mt-4 text-2xl font-bold text-white">{group.title}</h3>
+                        <p className="mt-3 text-sm leading-7 text-slate-300">{group.description}</p>
+                        <div className="mt-4 grid gap-2 sm:grid-cols-2">
+                          <div className="rounded-2xl border border-slate-700 bg-slate-800/70 p-4 text-sm text-slate-300">
+                            <div className="font-semibold text-white">Real-test format</div>
+                            <div className="mt-1">{group.format}</div>
+                          </div>
+                          <div className="rounded-2xl border border-slate-700 bg-slate-800/70 p-4 text-sm text-slate-300">
+                            <div className="font-semibold text-white">Real-test timing</div>
+                            <div className="mt-1">{group.duration}</div>
+                          </div>
+                        </div>
+                        <p className="mt-4 text-sm leading-6 text-slate-400">{group.note}</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="grid gap-4">
+                    {group.sets.map((set) => (
+                      <div
+                        key={set.slug}
+                        className="rounded-3xl border border-slate-700 bg-[#0b1220] p-6 shadow-sm"
+                      >
+                        <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+                          <div className="max-w-3xl">
+                            <span className="inline-flex rounded-full bg-slate-800 px-3 py-1 text-sm font-medium text-slate-300">
+                              {set.sectionLabel || set.examType}
+                            </span>
+                            <h4 className="mt-4 text-2xl font-bold text-white">{set.title}</h4>
+                            <p className="mt-3 text-sm leading-7 text-slate-300">{set.description}</p>
+                            <div className="mt-5 flex flex-wrap gap-2 text-sm font-medium text-slate-300">
+                              <span className="rounded-full bg-slate-800 px-3 py-1">{set.questionCount} Questions</span>
+                              <span className="rounded-full bg-slate-800 px-3 py-1">~{set.estimatedMinutes} min</span>
+                              <span className="rounded-full bg-slate-800 px-3 py-1 capitalize">{set.level}</span>
+                            </div>
+                          </div>
+
+                          <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
+                            <Link
+                              href={`/practice-tests/${set.category}/${set.slug}`}
+                              className="site-btn-primary px-5 py-3 text-center"
+                            >
+                              View Practice Set
+                            </Link>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+
+              {ieltsFoundationSets.length > 0 && (
+                <div className="space-y-4">
+                  <h3 className="text-xl font-bold text-slate-900">Foundation English Basics</h3>
+                  <p className="text-sm leading-7 text-slate-600">
+                    {isIelts
+                      ? "These shorter sets are useful before moving into section-based IELTS practice if you still need grammar, vocabulary, and short reading confidence."
+                      : "These shorter sets are useful before moving into section-based TOEFL practice if you still need grammar, vocabulary, and short reading confidence."}
+                  </p>
+                  <div className="grid gap-4">
+                    {ieltsFoundationSets.map((set) => (
+                      <div
+                        key={set.slug}
+                        className="rounded-3xl border border-slate-700 bg-[#0b1220] p-6 shadow-sm"
+                      >
+                        <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+                          <div className="max-w-3xl">
+                            <h4 className="text-2xl font-bold text-white">{set.title}</h4>
+                            <p className="mt-3 text-sm leading-7 text-slate-300">{set.description}</p>
+                            <div className="mt-5 flex flex-wrap gap-2 text-sm font-medium text-slate-300">
+                              <span className="rounded-full bg-slate-800 px-3 py-1">{set.questionCount} Questions</span>
+                              <span className="rounded-full bg-slate-800 px-3 py-1">~{set.estimatedMinutes} min</span>
+                              <span className="rounded-full bg-slate-800 px-3 py-1 capitalize">{set.level}</span>
+                            </div>
+                          </div>
+                          <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
+                            <Link
+                              href={`/practice-tests/${set.category}/${set.slug}`}
+                              className="site-btn-primary px-5 py-3 text-center"
+                            >
+                              Start Foundation Set
+                            </Link>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </>
+          ) : isAviation ? (
+            <>
+              {aviationPracticeGroups.map((group) => (
+                <div key={group.examType} className="space-y-4">
+                  <div className="rounded-3xl border border-slate-700 bg-[#0b1220] p-6 shadow-sm">
+                    <div className="inline-flex rounded-full border border-slate-700 bg-slate-800/70 px-3 py-1 text-sm font-medium text-slate-300">
+                      {group.examType}
+                    </div>
+                    <h3 className="mt-4 text-2xl font-bold text-white">{group.title}</h3>
+                    <p className="mt-3 text-sm leading-7 text-slate-300">{group.description}</p>
+                  </div>
+
+                  <div className="grid gap-4">
+                    {group.sets.map((set) => (
+                      <div
+                        key={set.slug}
+                        className="rounded-3xl border border-slate-700 bg-[#0b1220] p-6 shadow-sm"
+                      >
+                        <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+                          <div className="max-w-3xl">
+                            <h4 className="text-2xl font-bold text-white">{set.title}</h4>
+                            <p className="mt-3 text-sm leading-7 text-slate-300">{set.description}</p>
+
+                            <div className="mt-5 flex flex-wrap gap-2 text-sm font-medium text-slate-300">
+                              <span className="rounded-full bg-slate-800 px-3 py-1">{set.questionCount} Questions</span>
+                              <span className="rounded-full bg-slate-800 px-3 py-1">~{set.estimatedMinutes} min</span>
+                              <span className="rounded-full bg-slate-800 px-3 py-1 capitalize">{set.level}</span>
+                            </div>
+                          </div>
+
+                          <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
+                            <Link
+                              href={`/practice-tests/${set.category}/${set.slug}`}
+                              className="site-btn-primary px-5 py-3 text-center"
+                            >
+                              Start Aviation Practice
+                            </Link>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </>
+          ) : (
+            nonGovSets.map((set) => (
+              <div
+                key={set.slug}
+                className="rounded-3xl border border-slate-700 bg-[#0b1220] p-6 shadow-sm"
+              >
+                <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+                  <div className="max-w-3xl">
+                    <h2 className="text-2xl font-bold text-white">
+                      {set.title}
+                    </h2>
+                    <p className="mt-3 text-sm leading-7 text-slate-300">
+                      {set.description}
+                    </p>
+
+                    <div className="mt-5 flex flex-wrap gap-2 text-sm font-medium text-slate-300">
+                      <span className="rounded-full bg-slate-800 px-3 py-1">
+                        {set.questionCount} Questions
+                      </span>
+                      <span className="rounded-full bg-slate-800 px-3 py-1">
+                        ~{set.estimatedMinutes} min
+                      </span>
+                      <span className="rounded-full bg-slate-800 px-3 py-1 capitalize">
+                        {set.level}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
+                    <Link
+                      href={`/practice-tests/${set.category}/${set.slug}`}
+                      className="site-btn-primary px-5 py-3 text-center"
+                    >
+                      {isAviation ? "Start Aviation Practice" : "Start Practice Test"}
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            ))
+          )}
+        </div>
       </section>
 
       {isAiSkills && (
@@ -383,51 +538,6 @@ export default async function PracticeCategoryPage({ params }: Props) {
             <Link href="/skills" className="site-btn-secondary px-5 py-3 text-center">
               Explore AI skills roadmaps
             </Link>
-          </div>
-        </section>
-      )}
-
-      {isIelts && (
-        <section className="grid gap-4 lg:grid-cols-2">
-          <div className="rounded-3xl border border-emerald-700 bg-slate-800/60 p-6">
-            <h2 className="text-xl font-bold text-slate-300">Who should choose this</h2>
-            <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-7 text-slate-300">
-              <li>Students preparing for study abroad admissions and university English requirements.</li>
-              <li>Working professionals who need IELTS for jobs, licensing, or relocation plans.</li>
-              <li>Immigration applicants preparing for General Training and practical English use cases.</li>
-              <li>Learners who want explanation-based practice before full mock testing or paid coaching.</li>
-            </ul>
-          </div>
-          <div className="rounded-3xl border border-rose-700 bg-rose-950/30 p-6">
-            <h2 className="text-xl font-bold text-slate-300">Who should avoid this format</h2>
-            <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-7 text-slate-300">
-              <li>Candidates who want only official Cambridge books or copyrighted past papers.</li>
-              <li>Learners expecting live speaking evaluation or scored essay correction on this page alone.</li>
-              <li>Users who want shortcuts without reviewing explanations and recurring mistakes.</li>
-              <li>People who still have not decided whether they need IELTS Academic or General Training.</li>
-            </ul>
-          </div>
-        </section>
-      )}
-
-      {isToefl && (
-        <section className="grid gap-4 lg:grid-cols-2">
-          <div className="rounded-3xl border border-emerald-700 bg-slate-800/60 p-6">
-            <h2 className="text-xl font-bold text-slate-300">Who should choose this</h2>
-            <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-7 text-slate-300">
-              <li>Students applying to universities that accept TOEFL iBT.</li>
-              <li>Anyone whose test date is in 2026 or later and who needs to learn the new task types.</li>
-              <li>Learners who want timed practice with audio and explanations for every answer.</li>
-              <li>Students who took the old TOEFL and want to see what has changed.</li>
-            </ul>
-          </div>
-          <div className="rounded-3xl border border-rose-700 bg-rose-950/30 p-6">
-            <h2 className="text-xl font-bold text-slate-300">Who should look elsewhere</h2>
-            <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-7 text-slate-300">
-              <li>Candidates who want only official ETS practice material.</li>
-              <li>Anyone taking a test before January 2026, which used the older format.</li>
-              <li>Learners who need an exact official score prediction.</li>
-            </ul>
           </div>
         </section>
       )}
@@ -879,199 +989,6 @@ export default async function PracticeCategoryPage({ params }: Props) {
           </div>
         </section>
       )}
-
-      <section className="space-y-6">
-        <h2 className="text-2xl font-bold text-slate-900">Practice Sets</h2>
-        <div className="grid gap-4">
-          {isIelts || isToefl ? (
-            <>
-              {languageTestGroups.map((group) => (
-                <div key={group.key} className="space-y-6">
-                  <div className="rounded-3xl border border-slate-700 bg-[#0b1220] p-6 shadow-sm">
-                    <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-                      <div className="max-w-3xl">
-                        <div className="inline-flex rounded-full border border-slate-700 bg-slate-800/70 px-3 py-1 text-sm font-medium text-slate-300">
-                          {group.shortName}
-                        </div>
-                        <h3 className="mt-4 text-2xl font-bold text-white">{group.title}</h3>
-                        <p className="mt-3 text-sm leading-7 text-slate-300">{group.description}</p>
-                        <div className="mt-4 grid gap-2 sm:grid-cols-2">
-                          <div className="rounded-2xl border border-slate-700 bg-slate-800/70 p-4 text-sm text-slate-300">
-                            <div className="font-semibold text-white">Real-test format</div>
-                            <div className="mt-1">{group.format}</div>
-                          </div>
-                          <div className="rounded-2xl border border-slate-700 bg-slate-800/70 p-4 text-sm text-slate-300">
-                            <div className="font-semibold text-white">Real-test timing</div>
-                            <div className="mt-1">{group.duration}</div>
-                          </div>
-                        </div>
-                        <p className="mt-4 text-sm leading-7 text-slate-300">{group.bestFor}</p>
-                        <p className="mt-4 rounded-2xl border border-slate-700 bg-slate-800/70 p-4 text-sm leading-7 text-slate-300">{group.note}</p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="grid gap-4">
-                    {group.sets.map((set) => (
-                      <div
-                        key={set.slug}
-                        className="rounded-3xl border border-slate-700 bg-[#0b1220] p-6 shadow-sm"
-                      >
-                        <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-                          <div className="max-w-3xl">
-                            <span className="inline-flex rounded-full bg-slate-800 px-3 py-1 text-sm font-medium text-slate-300">
-                              {set.sectionLabel || set.examType}
-                            </span>
-                            <h4 className="mt-4 text-2xl font-bold text-white">{set.title}</h4>
-                            <p className="mt-3 text-sm leading-7 text-slate-300">{set.description}</p>
-                            <div className="mt-5 flex flex-wrap gap-2 text-sm font-medium text-slate-300">
-                              <span className="rounded-full bg-slate-800 px-3 py-1">{set.questionCount} Questions</span>
-                              <span className="rounded-full bg-slate-800 px-3 py-1">~{set.estimatedMinutes} min</span>
-                              <span className="rounded-full bg-slate-800 px-3 py-1 capitalize">{set.level}</span>
-                            </div>
-                          </div>
-
-                          <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
-                            <Link
-                              href={`/practice-tests/${set.category}/${set.slug}`}
-                              className="site-btn-primary px-5 py-3 text-center"
-                            >
-                              View Practice Set
-                            </Link>
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              ))}
-
-              {ieltsFoundationSets.length > 0 && (
-                <div className="space-y-4">
-                  <h3 className="text-xl font-bold text-slate-900">Foundation English Basics</h3>
-                  <p className="text-sm leading-7 text-slate-600">
-                    {isIelts
-                      ? "These shorter sets are useful before moving into section-based IELTS practice if you still need grammar, vocabulary, and short reading confidence."
-                      : "These shorter sets are useful before moving into section-based TOEFL practice if you still need grammar, vocabulary, and short reading confidence."}
-                  </p>
-                  <div className="grid gap-4">
-                    {ieltsFoundationSets.map((set) => (
-                      <div
-                        key={set.slug}
-                        className="rounded-3xl border border-slate-700 bg-[#0b1220] p-6 shadow-sm"
-                      >
-                        <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-                          <div className="max-w-3xl">
-                            <h4 className="text-2xl font-bold text-white">{set.title}</h4>
-                            <p className="mt-3 text-sm leading-7 text-slate-300">{set.description}</p>
-                            <div className="mt-5 flex flex-wrap gap-2 text-sm font-medium text-slate-300">
-                              <span className="rounded-full bg-slate-800 px-3 py-1">{set.questionCount} Questions</span>
-                              <span className="rounded-full bg-slate-800 px-3 py-1">~{set.estimatedMinutes} min</span>
-                              <span className="rounded-full bg-slate-800 px-3 py-1 capitalize">{set.level}</span>
-                            </div>
-                          </div>
-                          <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
-                            <Link
-                              href={`/practice-tests/${set.category}/${set.slug}`}
-                              className="site-btn-primary px-5 py-3 text-center"
-                            >
-                              Start Foundation Set
-                            </Link>
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </>
-          ) : isAviation ? (
-            <>
-              {aviationPracticeGroups.map((group) => (
-                <div key={group.examType} className="space-y-4">
-                  <div className="rounded-3xl border border-slate-700 bg-[#0b1220] p-6 shadow-sm">
-                    <div className="inline-flex rounded-full border border-slate-700 bg-slate-800/70 px-3 py-1 text-sm font-medium text-slate-300">
-                      {group.examType}
-                    </div>
-                    <h3 className="mt-4 text-2xl font-bold text-white">{group.title}</h3>
-                    <p className="mt-3 text-sm leading-7 text-slate-300">{group.description}</p>
-                  </div>
-
-                  <div className="grid gap-4">
-                    {group.sets.map((set) => (
-                      <div
-                        key={set.slug}
-                        className="rounded-3xl border border-slate-700 bg-[#0b1220] p-6 shadow-sm"
-                      >
-                        <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-                          <div className="max-w-3xl">
-                            <h4 className="text-2xl font-bold text-white">{set.title}</h4>
-                            <p className="mt-3 text-sm leading-7 text-slate-300">{set.description}</p>
-
-                            <div className="mt-5 flex flex-wrap gap-2 text-sm font-medium text-slate-300">
-                              <span className="rounded-full bg-slate-800 px-3 py-1">{set.questionCount} Questions</span>
-                              <span className="rounded-full bg-slate-800 px-3 py-1">~{set.estimatedMinutes} min</span>
-                              <span className="rounded-full bg-slate-800 px-3 py-1 capitalize">{set.level}</span>
-                            </div>
-                          </div>
-
-                          <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
-                            <Link
-                              href={`/practice-tests/${set.category}/${set.slug}`}
-                              className="site-btn-primary px-5 py-3 text-center"
-                            >
-                              Start Aviation Practice
-                            </Link>
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </>
-          ) : (
-            nonGovSets.map((set) => (
-              <div
-                key={set.slug}
-                className="rounded-3xl border border-slate-700 bg-[#0b1220] p-6 shadow-sm"
-              >
-                <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
-                  <div className="max-w-3xl">
-                    <h2 className="text-2xl font-bold text-white">
-                      {set.title}
-                    </h2>
-                    <p className="mt-3 text-sm leading-7 text-slate-300">
-                      {set.description}
-                    </p>
-
-                    <div className="mt-5 flex flex-wrap gap-2 text-sm font-medium text-slate-300">
-                      <span className="rounded-full bg-slate-800 px-3 py-1">
-                        {set.questionCount} Questions
-                      </span>
-                      <span className="rounded-full bg-slate-800 px-3 py-1">
-                        ~{set.estimatedMinutes} min
-                      </span>
-                      <span className="rounded-full bg-slate-800 px-3 py-1 capitalize">
-                        {set.level}
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
-                    <Link
-                      href={`/practice-tests/${set.category}/${set.slug}`}
-                      className="site-btn-primary px-5 py-3 text-center"
-                    >
-                      {isAviation ? "Start Aviation Practice" : "Start Practice Test"}
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            ))
-          )}
-        </div>
-      </section>
 
       {isIelts && (
         <section className="rounded-3xl border border-slate-700 bg-[#0b1220] p-6 shadow-sm">

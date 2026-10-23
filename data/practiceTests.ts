@@ -4535,3 +4535,19 @@ export function getPracticeSetsByCategory(category: string) {
   return practiceSets.filter((item) => item.category === category);
 }
 
+
+// What to try after finishing a set: the next set in the same track (wrapping round),
+// then the first set of the following track, so a finished test always leads somewhere.
+export function getNextPracticeSets(current: PracticeSet) {
+  const trackOf = (set: PracticeSet) => set.practiceGroup ?? set.examType;
+  const live = practiceSets.filter((set) => set.category === current.category && set.isLive !== false);
+  const track = live.filter((set) => trackOf(set) === trackOf(current));
+  const position = track.findIndex((set) => set.slug === current.slug);
+  const sameTrack = track.length > 1 ? track[(position + 1) % track.length] : undefined;
+
+  const tracks = [...new Set(live.map(trackOf))];
+  const nextTrack = tracks.length > 1 ? tracks[(tracks.indexOf(trackOf(current)) + 1) % tracks.length] : undefined;
+  const otherTrack = live.find((set) => trackOf(set) === nextTrack);
+
+  return [sameTrack, otherTrack].filter((set): set is PracticeSet => Boolean(set));
+}
