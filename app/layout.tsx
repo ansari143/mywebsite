@@ -53,10 +53,11 @@ export const metadata = {
       "Nishaglobal Education offers free IELTS and TOEFL practice tests, AI skills quizzes, AI interview questions, a free AI agents course and study abroad guidance.",
     images: ["/logo.png"],
   },
-  // Search Console token (not the AdSense ID) — set GOOGLE_SITE_VERIFICATION in Vercel.
-  verification: process.env.GOOGLE_SITE_VERIFICATION
-    ? { google: process.env.GOOGLE_SITE_VERIFICATION }
-    : undefined,
+  // Search Console ownership token (not the AdSense ID). It is public by design;
+  // GOOGLE_SITE_VERIFICATION in Vercel overrides it if the token ever changes.
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION || "mw9b9jIq8uYYqqdV8nZ_gdA9ek1QEe-qgy5li8DdHIE",
+  },
   // AdSense site ownership; needed because the AdSense script only loads after consent.
   other: {
     "google-adsense-account": "ca-pub-8565540588287869",
