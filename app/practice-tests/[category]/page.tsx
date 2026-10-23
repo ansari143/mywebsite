@@ -43,6 +43,14 @@ export default async function PracticeCategoryPage({ params }: Props) {
   if (!categoryData) return notFound();
 
   const data = categoryData;
+  // A short guide to read before (or after) the tests.
+  const guide = isToefl
+    ? { href: "/blog/toefl-ibt-2026-changes-and-how-to-prepare", label: "New to the 2026 format? Read what changed" }
+    : isIelts
+      ? { href: "/blog/ielts-vs-toefl-2026-which-test-should-you-take", label: "Not sure between IELTS and TOEFL? Read the 2026 comparison" }
+      : isAiSkills
+        ? { href: "/blog/how-ai-agents-work-beginners-guide", label: "New to AI agents? Read the beginner's guide" }
+        : null;
   const nonGovSets = getPracticeSetsByCategory(category);
   const languageTestGroups = isIelts
     ? getIeltsPracticeGroups()
@@ -322,6 +330,13 @@ export default async function PracticeCategoryPage({ params }: Props) {
               </a>
             ))}
           </nav>
+        )}
+        {guide && (
+          <p className="mt-5 text-sm sm:text-base">
+            <Link href={guide.href} className="font-semibold text-blue-700 hover:underline">
+              {guide.label} →
+            </Link>
+          </p>
         )}
       </section>
 

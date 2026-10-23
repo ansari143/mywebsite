@@ -120,6 +120,11 @@ export default async function CourseVideoPage({ params }: Props) {
                 </li>
               ))}
             </ul>
+            <p className="mt-5 text-sm sm:text-base">
+              <Link href="/blog/how-ai-agents-work-beginners-guide" className="font-semibold text-blue-700 hover:underline">
+                Prefer reading? How AI Agents Work: A Beginner&apos;s Guide →
+              </Link>
+            </p>
           </section>
 
           <nav aria-label="Lesson navigation" className="grid gap-3 sm:grid-cols-2">
