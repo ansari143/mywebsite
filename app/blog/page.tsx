@@ -84,30 +84,7 @@ export default async function BlogIndexPage({ searchParams }: BlogIndexPageProps
         dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }}
       />
 
-      <section className="site-section bg-gradient-to-br from-blue-50 via-white to-indigo-50">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h2 className="text-2xl font-bold text-slate-900 sm:text-3xl">
-              Latest Career, Exam, and Study Abroad Articles
-            </h2>
-            <p className="mt-2 text-sm leading-7 text-slate-700 sm:text-base">
-              Practical guides on AI skills, scholarships, entrance exams, global careers, and study abroad strategy.
-            </p>
-            <p className="mt-1 text-sm font-medium text-slate-600">Updated: August 2026</p>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            <Link href="/practice-tests/daily" className="site-btn-secondary">
-              Daily Practice
-            </Link>
-            <Link href="/skills" className="site-btn-primary">
-              Explore AI Skills
-            </Link>
-            <Link href="/practice-tests" className="site-btn-secondary">
-              Browse Practice Tests
-            </Link>
-          </div>
-        </div>
-      </section>
+      <BlogIndexClient initialQuery={initialQuery} initialCategory={initialCategory} />
 
       <section className="grid gap-5 lg:grid-cols-2">
         <article className="site-section">
@@ -136,8 +113,6 @@ export default async function BlogIndexPage({ searchParams }: BlogIndexPageProps
           </Link>
         </article>
       </section>
-
-      <BlogIndexClient initialQuery={initialQuery} initialCategory={initialCategory} />
     </div>
   );
 }

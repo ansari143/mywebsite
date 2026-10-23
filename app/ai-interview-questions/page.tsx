@@ -46,8 +46,8 @@ export default function AiInterviewQuestionsPage() {
         </h1>
         <p className="mt-4 max-w-3xl leading-7 text-slate-600 sm:text-lg">
           {aiInterviewQuestionCount} questions that come up in AI engineer, machine learning engineer and prompt engineer
-          interviews, each with a sample answer you can adapt. Read the answer, then practise saying it in your own words
-          with an example from your own work.
+          interviews, each with a sample answer you can adapt. Try answering out loud first, then tap a question to compare
+          with the sample answer.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link href="/practice-tests/ai-skills" className="site-btn-primary px-6 py-3 text-base">
@@ -59,21 +59,16 @@ export default function AiInterviewQuestionsPage() {
         </div>
       </section>
 
-      <nav aria-label="Topics" className="site-section">
-        <h2 className="text-xl font-bold text-slate-900">Topics</h2>
-        <ol className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {aiInterviewTopics.map((topic, index) => (
+      {/* Sticky topic bar: always one tap from any topic on this long page. */}
+      <nav aria-label="Topics" className="sticky top-[68px] z-20 -mx-1 overflow-x-auto rounded-2xl border border-slate-200 bg-white/95 p-2 shadow-sm backdrop-blur">
+        <ol className="flex w-max gap-2">
+          {aiInterviewTopics.map((topic) => (
             <li key={topic.slug}>
               <a
                 href={`#${topic.slug}`}
-                className="block h-full rounded-2xl border border-slate-200 p-4 transition hover:border-blue-300 hover:bg-blue-50"
+                className="block whitespace-nowrap rounded-full border border-slate-200 px-3 py-1.5 text-sm font-semibold text-slate-700 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700"
               >
-                <span className="text-sm font-semibold text-blue-700">
-                  {index + 1}. {topic.title}
-                </span>
-                <span className="mt-1 block text-sm leading-6 text-slate-600">
-                  {topic.questions.length} questions · {topic.summary}
-                </span>
+                {topic.title} <span className="font-normal text-slate-500">{topic.questions.length}</span>
               </a>
             </li>
           ))}
@@ -81,25 +76,30 @@ export default function AiInterviewQuestionsPage() {
       </nav>
 
       {aiInterviewTopics.map((topic) => (
-        <section key={topic.slug} id={topic.slug} className="site-section scroll-mt-24">
+        <section key={topic.slug} id={topic.slug} className="site-section scroll-mt-36">
           <h2 className="text-2xl font-bold text-slate-900">{topic.title}</h2>
           <p className="mt-2 text-sm leading-7 text-slate-600">{topic.summary}</p>
 
-          <div className="mt-6 space-y-5">
+          <div className="mt-6 space-y-3">
             {topic.questions.map((item) => (
-              <article key={item.question} className="rounded-2xl border border-slate-200 p-5">
-                <h3 className="text-lg font-semibold leading-7 text-slate-900">{item.question}</h3>
-                <div className="mt-3 space-y-3 text-sm leading-7 text-slate-700 sm:text-base">
+              // The answer stays in the HTML (for search engines); visitors open it when ready.
+              <details key={item.question} className="group rounded-2xl border border-slate-200 open:border-blue-200 open:bg-blue-50/30">
+                <summary className="flex cursor-pointer list-none items-start justify-between gap-4 p-5 [&::-webkit-details-marker]:hidden">
+                  <h3 className="text-base font-semibold leading-7 text-slate-900 sm:text-lg">{item.question}</h3>
+                  <span aria-hidden className="mt-1 shrink-0 text-sm font-semibold text-blue-700 group-open:hidden">Show answer</span>
+                  <span aria-hidden className="mt-1 hidden shrink-0 text-sm font-semibold text-slate-500 group-open:inline">Hide</span>
+                </summary>
+                <div className="space-y-3 px-5 pb-5 text-sm leading-7 text-slate-700 sm:text-base">
                   {item.answer.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
                 </div>
                 {item.tip && (
-                  <p className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm leading-6 text-slate-700">
+                  <p className="mx-5 mb-5 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm leading-6 text-slate-700">
                     <strong className="text-slate-900">Interview tip:</strong> {item.tip}
                   </p>
                 )}
-              </article>
+              </details>
             ))}
           </div>
         </section>

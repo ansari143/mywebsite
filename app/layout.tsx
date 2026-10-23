@@ -1,6 +1,7 @@
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import BackToTop from "@/components/BackToTop";
 import ConsentManager from "@/components/ConsentManager";
 import { Analytics } from "@vercel/analytics/next";
 import { Sora, Source_Sans_3 } from "next/font/google";
@@ -140,6 +141,7 @@ export default function RootLayout({
         </main>
 
         <Footer />
+        <BackToTop />
         <ConsentManager />
         {/* Cookieless page-view analytics; does not depend on the ad consent choice. */}
         <Analytics />

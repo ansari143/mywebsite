@@ -166,18 +166,11 @@ export default function SkillsPage() {
             Use this page if you want a practical path into AI-driven work. It is built for developers, testers, operations teams, analysts, and managers who need role-based learning instead of generic AI course lists.
           </p>
 
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2">
             <div className="site-card">
-              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Who should choose this</p>
+              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Who this is for</p>
               <p className="mt-2 text-sm leading-7 text-slate-700">
                 People who want a clear roadmap for AI Engineer, AI DevOps Engineer, AI Architect, AI Business Analyst, AI Project Manager, AI Technical Project Manager, and AI Scrum Master.
-              </p>
-            </div>
-
-            <div className="site-card">
-              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Who should avoid this</p>
-              <p className="mt-2 text-sm leading-7 text-slate-700">
-                People looking for a short course catalog without role context, project checkpoints, or a structured transition plan.
               </p>
             </div>
 
@@ -189,9 +182,9 @@ export default function SkillsPage() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-blue-100 bg-blue-50 p-4 text-sm leading-7 text-slate-700">
-            The page also includes FAQs, internal guidance, and role-specific learning steps so search engines can understand the topic clearly and users can scan the page quickly.
-          </div>
+          <a href="#roadmaps" className="site-btn-primary inline-flex px-6 py-3">
+            Jump to the roadmaps ↓
+          </a>
         </div>
       </section>
 

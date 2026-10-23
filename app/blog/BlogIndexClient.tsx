@@ -8,8 +8,6 @@ import {
   BLOG_CATEGORIES,
   blogPosts,
   getFeaturedBlogs,
-  getLatestBlogs,
-  getPopularUSABlogs,
   type BlogCategory,
 } from "@/data/blogs";
 
@@ -26,13 +24,11 @@ export default function BlogIndexClient({
   const [activeCategory, setActiveCategory] = useState<"All" | BlogCategory>(initialCategory);
 
   const featured = useMemo(() => getFeaturedBlogs().slice(0, 1), []);
-  const latest = useMemo(() => getLatestBlogs(6), []);
-  const popularUSA = useMemo(() => getPopularUSABlogs().slice(0, 6), []);
 
   const filteredPosts = useMemo(() => {
     const cleaned = query.trim().toLowerCase();
 
-    return blogPosts.filter((post) => {
+    return [...blogPosts].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()).filter((post) => {
       const categoryMatch = activeCategory === "All" || post.category === activeCategory;
       const queryMatch =
         !cleaned ||
@@ -51,28 +47,11 @@ export default function BlogIndexClient({
           Nishaglobal Education Blog
         </p>
         <h1 className="mt-4 max-w-4xl text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
-          Study Abroad, Entrance Exams, AI Skills, and Student Guidance
+          Guides on English Tests, AI Skills, Study Abroad and Careers
         </h1>
         <p className="mt-4 max-w-3xl text-sm leading-7 text-slate-700 sm:text-base">
-          Read practical guides built for students, parents, and international learners.
-          Every blog is designed to help you make better decisions with clear context, real steps,
-          and action-ready roadmaps.
+          Practical, step-by-step guides for students and professionals planning to study or work abroad.
         </p>
-
-        <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <Link href="/practice-tests" className="site-btn-secondary">
-            Practice Tests
-          </Link>
-          <Link href="/blog/education-career" className="site-btn-secondary">
-            Education and Career Blog
-          </Link>
-          <Link href="/practice-tests/daily" className="site-btn-secondary">
-            Daily Practice
-          </Link>
-          <Link href="/practice-tests/ai-skills" className="site-btn-secondary">
-            AI Skills Practice
-          </Link>
-        </div>
       </section>
 
       {featured.map((post) => (
@@ -98,18 +77,18 @@ export default function BlogIndexClient({
         </section>
       ))}
 
-      <section className="site-section">
-        <h2 className="text-2xl font-bold text-slate-900">Find the right blog quickly</h2>
+      <section id="all-articles" className="site-section scroll-mt-24">
+        <h2 className="text-2xl font-bold text-slate-900">All articles</h2>
         <div className="mt-5 grid gap-4">
-          <label className="text-sm font-semibold text-slate-700" htmlFor="blog-search">
-            Search blogs by title, topic, or keyword
+          <label className="sr-only" htmlFor="blog-search">
+            Search articles
           </label>
           <input
             id="blog-search"
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search: study in USA, AI careers, scholarships, SAT, IELTS..."
+            placeholder="Search: IELTS, study in USA, AI careers, scholarships..."
             className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none ring-blue-500 placeholder:text-slate-400 focus:ring-2"
           />
           <CategoryFilter
@@ -118,36 +97,17 @@ export default function BlogIndexClient({
             onChange={setActiveCategory}
           />
         </div>
-      </section>
-
-      <section className="site-section">
-        <h2 className="text-2xl font-bold text-slate-900">Latest Blogs</h2>
-        <div className="mt-5 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {latest.map((post) => (
-            <BlogCard key={`latest-${post.slug}`} post={post} />
-          ))}
-        </div>
-      </section>
-
-      <section className="site-section">
-        <h2 className="text-2xl font-bold text-slate-900">Popular in USA</h2>
-        <div className="mt-5 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {popularUSA.map((post) => (
-            <BlogCard key={`usa-${post.slug}`} post={post} />
-          ))}
-        </div>
-      </section>
-
-      <section className="site-section">
-        <h2 className="text-2xl font-bold text-slate-900">Browse all blogs</h2>
-        <p className="mt-2 text-sm text-slate-700">
-          Showing {filteredPosts.length} of {blogPosts.length} articles.
+        <p className="mt-4 text-sm text-slate-600">
+          Showing {filteredPosts.length} of {blogPosts.length} articles, newest first.
         </p>
         <div className="mt-5 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {filteredPosts.map((post) => (
             <BlogCard key={post.slug} post={post} />
           ))}
         </div>
+        {filteredPosts.length === 0 && (
+          <p className="mt-2 text-sm text-slate-600">No articles match. Try a shorter search or pick &quot;All&quot;.</p>
+        )}
       </section>
     </div>
   );

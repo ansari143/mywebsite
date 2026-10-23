@@ -554,26 +554,26 @@ export default function SkillsRoadmapPortal({
 
       <section id="seo-content" className="scroll-mt-24 space-y-5 rounded-3xl border border-slate-200 bg-[#15233d] p-6 shadow-sm sm:p-8 dark:border-slate-700 dark:bg-slate-900">
         <div>
-          <h2 className="text-2xl font-bold text-white sm:text-3xl dark:text-slate-100">AI Career Guidance Content</h2>
+          <h2 className="text-2xl font-bold text-white sm:text-3xl dark:text-slate-100">AI career guidance</h2>
           <p className="mt-2 text-sm leading-7 text-white dark:text-slate-300">
             Use this educational guidance to understand role transitions and choose a roadmap that matches your current baseline.
           </p>
         </div>
 
         {seoSections.map((section) => (
-          <article key={section.id} className="rounded-2xl border border-slate-200 bg-[#15233d] p-5 dark:border-slate-700 dark:bg-slate-800">
-            <h3 className="text-xl font-semibold text-white dark:text-slate-100">{section.title}</h3>
+          <details key={section.id} className="rounded-2xl border border-slate-200 bg-[#15233d] p-5 dark:border-slate-700 dark:bg-slate-800">
+            <summary className="cursor-pointer text-lg font-semibold text-white dark:text-slate-100">{section.title}</summary>
             <div className="mt-3 space-y-4 text-sm leading-8 text-white dark:text-slate-300">
               {section.paragraphs.map((paragraph) => (
                 <p key={`${section.id}-${paragraph.slice(0, 24)}`}>{paragraph}</p>
               ))}
             </div>
-          </article>
+          </details>
         ))}
       </section>
 
       <section className="rounded-3xl border border-blue-200 bg-gradient-to-br from-blue-50 via-white to-indigo-50 p-6 shadow-sm sm:p-8 dark:border-blue-700 dark:from-blue-900/30 dark:via-slate-900 dark:to-indigo-900/30">
-        <h2 className="text-2xl font-bold text-white dark:text-slate-100">Internal Guidance Links</h2>
+        <h2 className="text-2xl font-bold text-white dark:text-slate-100">Related guides</h2>
         <p className="mt-2 text-sm leading-7 text-white dark:text-slate-300">
           Explore more educational resources and guidance pages.
         </p>
@@ -595,12 +595,12 @@ export default function SkillsRoadmapPortal({
 
       <section id="faq" className="scroll-mt-24 rounded-3xl border border-slate-200 bg-[#15233d] p-6 shadow-sm sm:p-8 dark:border-slate-700 dark:bg-slate-900">
         <h2 className="text-2xl font-bold text-white dark:text-slate-100">Frequently Asked Questions</h2>
-        <div className="mt-5 space-y-4">
+        <div className="mt-5 space-y-3">
           {faqItems.map((item) => (
-            <article key={item.question} className="rounded-2xl border border-slate-200 bg-[#15233d] p-4 dark:border-slate-700 dark:bg-slate-800">
-              <h3 className="text-base font-semibold text-white dark:text-slate-100">{item.question}</h3>
+            <details key={item.question} className="rounded-2xl border border-slate-200 bg-[#15233d] p-4 dark:border-slate-700 dark:bg-slate-800">
+              <summary className="cursor-pointer text-base font-semibold text-white dark:text-slate-100">{item.question}</summary>
               <p className="mt-2 text-sm leading-7 text-white dark:text-slate-300">{item.answer}</p>
-            </article>
+            </details>
           ))}
         </div>
       </section>
