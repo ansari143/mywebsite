@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import CTABox from "@/components/CTABox";
 import FAQSection from "@/components/FAQSection";
+import ReadingProgress from "@/components/ReadingProgress";
 import RelatedBlogs from "@/components/RelatedBlogs";
 import { blogPosts, getBlogBySlug, isIndexableBlog } from "@/data/blogs";
 
@@ -99,8 +100,7 @@ export default async function BlogDetailPage({ params }: BlogPageParams) {
 
   const tocItems = [
     { label: "Introduction", id: "introduction" },
-    { label: "Who this guide is for", id: "who-this-guide-is-for" },
-    { label: "Who should avoid this", id: "who-should-avoid-this" },
+    ...(post.content.whoThisGuideIsFor.length > 0 ? [{ label: "Who this guide is for", id: "who-this-guide-is-for" }] : []),
     ...post.content.mainExplanation.map((section) => ({
       label: section.heading,
       id: slugToId(section.heading),
@@ -208,133 +208,137 @@ export default async function BlogDetailPage({ params }: BlogPageParams) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       )}
 
+      <ReadingProgress targetId="article-body" />
+
       <article className="space-y-8">
-        <header className="rounded-3xl border border-slate-200 bg-[#15233d] p-6 shadow-sm sm:p-8">
-          <p className="inline-flex rounded-full border border-blue-100 bg-[#15233d] px-3 py-1 text-sm font-semibold text-blue-700">
+        <header className="site-section">
+          <p className="inline-flex rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-sm font-semibold text-blue-700">
             {post.category}
           </p>
-          <h1 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">{post.title}</h1>
-          <p className="mt-4 max-w-3xl text-sm leading-7 text-white sm:text-base">{post.description}</p>
-          <div className="mt-5 flex flex-wrap gap-3 text-sm text-slate-300">
-            <span>Author: {post.author}</span>
-            <span>Updated: {new Date(post.updatedAt).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}</span>
+          <h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">{post.title}</h1>
+          <p className="mt-4 max-w-3xl text-base leading-8 text-slate-700 sm:text-lg">{post.description}</p>
+          <div className="mt-5 flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-500">
+            <span>{post.author}</span>
+            <span>Updated {new Date(post.updatedAt).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}</span>
             <span>{post.readingTime}</span>
           </div>
         </header>
 
-        <section className="rounded-3xl border border-slate-200 bg-[#15233d] p-6 shadow-sm sm:p-8">
-          <h2 className="text-2xl font-bold text-white">Table of Contents</h2>
-          <div className="mt-4 grid gap-2 sm:grid-cols-2">
-            {tocItems.map((item) => (
-              <a key={item.id} href={`#${item.id}`} className="text-sm font-semibold text-blue-700 hover:underline">
-                {item.label}
-              </a>
-            ))}
-          </div>
-        </section>
+        {/* One continuous reading column: larger, darker text and headings instead of a box per section. */}
+        <div id="article-body" className="site-section">
+          <div className="article-prose mx-auto max-w-[68ch] text-[17px] leading-8 text-slate-800 [&_h2]:mt-12 [&_h2]:scroll-mt-28 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:leading-tight [&_h2]:text-slate-900 [&_p+p]:mt-5">
+            <details className="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-base">
+              <summary className="cursor-pointer font-semibold text-slate-900">In this guide</summary>
+              <ol className="mt-3 list-decimal space-y-1.5 pl-5">
+                {tocItems.map((item) => (
+                  <li key={item.id}>
+                    <a href={`#${item.id}`} className="font-medium text-blue-700 hover:underline">
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </details>
 
-        <section id="introduction" className="rounded-3xl border border-slate-200 bg-[#15233d] p-6 shadow-sm sm:p-8">
-          <h2 className="text-2xl font-bold text-white">Introduction</h2>
-          <div className="mt-4 space-y-4 text-sm leading-7 text-white sm:text-base">
-            {post.content.introduction.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </div>
-        </section>
-
-        <section className="grid gap-5 lg:grid-cols-2">
-          <div id="who-this-guide-is-for" className="rounded-3xl border border-emerald-200 bg-[#15233d] p-6">
-            <h2 className="text-xl font-bold text-emerald-900">Who this guide is for</h2>
-            <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-7 text-emerald-900 sm:text-base">
-              {post.content.whoThisGuideIsFor.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </div>
-
-          <div id="who-should-avoid-this" className="rounded-3xl border border-rose-200 bg-[#15233d] p-6">
-            <h2 className="text-xl font-bold text-rose-900">Who should avoid this</h2>
-            <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-7 text-rose-900 sm:text-base">
-              {post.content.whoShouldAvoid.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        {post.content.mainExplanation.map((section) => (
-          <section key={section.heading} id={slugToId(section.heading)} className="rounded-3xl border border-slate-200 bg-[#15233d] p-6 shadow-sm sm:p-8">
-            <h2 className="text-2xl font-bold text-white">{section.heading}</h2>
-            <div className="mt-4 space-y-4 text-sm leading-7 text-white sm:text-base">
-              {section.paragraphs.map((paragraph) => (
+            <section id="introduction" className="mt-8 scroll-mt-28">
+              {post.content.introduction.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
-            </div>
-          </section>
-        ))}
+            </section>
 
-        <section id="step-by-step-guidance" className="rounded-3xl border border-slate-200 bg-[#15233d] p-6 shadow-sm sm:p-8">
-          <h2 className="text-2xl font-bold text-white">Step-by-step guidance</h2>
-          <div className="mt-5 space-y-3">
-            {post.content.stepByStepGuidance.map((step) => (
-              <div key={step.title} className="rounded-2xl border border-slate-200 bg-[#15233d] p-4">
-                <h3 className="text-base font-semibold text-white sm:text-lg">{step.title}</h3>
-                <p className="mt-2 text-sm leading-7 text-white sm:text-base">{step.detail}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {post.content.comparisonTable && (
-          <section id="comparison-table" className="rounded-3xl border border-slate-200 bg-[#15233d] p-6 shadow-sm sm:p-8">
-            <h2 className="text-2xl font-bold text-white">{post.content.comparisonTable.title}</h2>
-            <div className="mt-5 overflow-x-auto">
-              <table className="w-full border-collapse border border-slate-200 text-sm">
-                <thead>
-                  <tr className="bg-[#15233d]">
-                    {post.content.comparisonTable.headers.map((header) => (
-                      <th key={header} className="border border-slate-200 px-4 py-3 text-left font-semibold text-white">
-                        {header}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {post.content.comparisonTable.rows.map((row, rowIndex) => (
-                    <tr key={`${row[0]}-${rowIndex}`}>
-                      {row.map((cell, cellIndex) => (
-                        <td key={`${cell}-${cellIndex}`} className="border border-slate-200 px-4 py-3 text-white">
-                          {cell}
-                        </td>
-                      ))}
-                    </tr>
+            {post.content.whoThisGuideIsFor.length > 0 && (
+              <section id="who-this-guide-is-for" className="mt-8 scroll-mt-28 rounded-2xl border-l-4 border-emerald-500 bg-emerald-50 px-5 py-4">
+                <p className="font-semibold text-slate-900">This guide is for you if you are:</p>
+                <ul className="mt-2 list-disc space-y-1.5 pl-5">
+                  {post.content.whoThisGuideIsFor.map((item) => (
+                    <li key={item}>{item}</li>
                   ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
-        )}
+                </ul>
+              </section>
+            )}
 
-        <section id="common-mistakes" className="rounded-3xl border border-slate-200 bg-[#15233d] p-6 shadow-sm sm:p-8">
-          <h2 className="text-2xl font-bold text-white">Common mistakes</h2>
-          <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-white sm:text-base">
-            {post.content.commonMistakes.map((mistake) => (
-              <li key={mistake}>{mistake}</li>
+            {post.content.mainExplanation.map((section) => (
+              <section key={section.heading} id={slugToId(section.heading)} className="scroll-mt-28">
+                <h2>{section.heading}</h2>
+                <div className="mt-4">
+                  {section.paragraphs.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </div>
+              </section>
             ))}
-          </ul>
-        </section>
 
-        <section id="final-tips" className="rounded-3xl border border-slate-200 bg-[#15233d] p-6 shadow-sm sm:p-8">
-          <h2 className="text-2xl font-bold text-white">Final tips</h2>
-          <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-7 text-white sm:text-base">
-            {post.content.finalTips.map((tip) => (
-              <li key={tip}>{tip}</li>
-            ))}
-          </ul>
-          <p className="mt-5 text-sm leading-7 text-white sm:text-base">
-            Continue your next step from this guide: <Link href={internalDestination} className="font-semibold text-blue-700 hover:underline">open the related action page</Link>.
-          </p>
-        </section>
+            <section id="step-by-step-guidance" className="scroll-mt-28">
+              <h2>Step-by-step guidance</h2>
+              <ol className="mt-5 space-y-5">
+                {post.content.stepByStepGuidance.map((step, index) => (
+                  <li key={step.title} className="flex gap-4">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-blue-600 text-sm font-bold text-white">
+                      {index + 1}
+                    </span>
+                    <div>
+                      <h3 className="font-semibold text-slate-900">{step.title.replace(/^Step \d+:\s*/, "")}</h3>
+                      <p className="mt-1">{step.detail}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </section>
+
+            {post.content.comparisonTable && (
+              <section id="comparison-table" className="scroll-mt-28">
+                <h2>{post.content.comparisonTable.title}</h2>
+                <div className="mt-5 overflow-x-auto rounded-xl border border-slate-200">
+                  <table className="w-full border-collapse text-left text-[15px] leading-6">
+                    <thead className="bg-slate-50">
+                      <tr>
+                        {post.content.comparisonTable.headers.map((header) => (
+                          <th key={header} className="border-b border-slate-200 px-4 py-3 font-semibold text-slate-900">
+                            {header}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {post.content.comparisonTable.rows.map((row, rowIndex) => (
+                        <tr key={`${row[0]}-${rowIndex}`} className="border-b border-slate-100 last:border-0">
+                          {row.map((cell, cellIndex) => (
+                            <td key={`${cell}-${cellIndex}`} className="px-4 py-3 align-top">
+                              {cell}
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            )}
+
+            <section id="common-mistakes" className="scroll-mt-28">
+              <h2>Common mistakes</h2>
+              <ul className="mt-4 list-disc space-y-2 pl-5">
+                {post.content.commonMistakes.map((mistake) => (
+                  <li key={mistake}>{mistake}</li>
+                ))}
+              </ul>
+            </section>
+
+            <section id="final-tips" className="scroll-mt-28">
+              <h2>Final tips</h2>
+              <ul className="mt-4 list-disc space-y-2 pl-5">
+                {post.content.finalTips.map((tip) => (
+                  <li key={tip}>{tip}</li>
+                ))}
+              </ul>
+              <p className="mt-6">
+                <Link href={internalDestination} className="font-semibold text-blue-700 hover:underline">
+                  Take the next step from this guide →
+                </Link>
+              </p>
+            </section>
+          </div>
+        </div>
 
         <div id="faqs">
           <FAQSection faqs={post.content.faqs} />

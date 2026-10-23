@@ -49,6 +49,15 @@ th {
   color: var(--site-text-muted);
 }
 
+/* Blog articles: darker body text for long reading. */
+.article-prose :is(p, li, td) {
+  color: #1e293b;
+}
+
+.dark .article-prose :is(p, li, td) {
+  color: var(--site-text);
+}
+
 h1,
 h2,
 h3,
