@@ -1,4 +1,6 @@
-﻿import { aiSkillsPracticeSets } from "@/data/aiSkillsPractice";
+﻿import { aviationKnowledgeSets } from "@/data/aviationKnowledge";
+import { createQuestion } from "@/data/questionHelpers";
+import { aiSkillsPracticeSets } from "@/data/aiSkillsPractice";
 import type { ExamTest } from "@/lib/exam";
 import { ieltsReadingTests } from "@/data/ieltsReading";
 import { ieltsListeningTests } from "@/data/ieltsListening";
@@ -185,30 +187,6 @@ const toeflPracticeGroupMeta = [
   },
 ];
 
-function createQuestion(
-  id: string,
-  question: string,
-  options: [string, string, string, string],
-  correctAnswer: "A" | "B" | "C" | "D",
-  explanation: string,
-  topic: string,
-  difficulty: "easy" | "medium" | "hard"
-): PracticeQuestion {
-  return {
-    id,
-    question,
-    options: [
-      { id: "A", text: options[0] },
-      { id: "B", text: options[1] },
-      { id: "C", text: options[2] },
-      { id: "D", text: options[3] },
-    ],
-    correctAnswer,
-    explanation,
-    topic,
-    difficulty,
-  };
-}
 
 
 
@@ -404,6 +382,7 @@ const ieltsReadingPracticeSets: PracticeSet[] = ieltsReadingTests.map((item) => 
 
 export const practiceSets: PracticeSet[] = [
   ...aiSkillsPracticeSets,
+  ...aviationKnowledgeSets,
   {
     id: "aviation-cabin-crew-set-1",
     slug: "aviation-cabin-crew-practice-set-1",

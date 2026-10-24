@@ -68,6 +68,15 @@ export default async function PracticeCategoryPage({ params }: Props) {
   const aviationPracticeGroups = isAviation
     ? [
         {
+          examType: "Aviation Knowledge",
+          title: "Aviation Knowledge Tests",
+          description:
+            "The basics every candidate should know: phonetic alphabet, 24-hour clock and airport codes, cabin safety rules, and airport and airline terms. 3 sets, 15 questions each.",
+          sets: nonGovSets
+            .filter((set) => set.examType === "Aviation Knowledge")
+            .sort(sortBySetNumber),
+        },
+        {
           examType: "Aviation Cabin Crew",
           title: "Cabin Crew Practice Tests",
           description:

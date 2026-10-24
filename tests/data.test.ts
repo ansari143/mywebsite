@@ -49,6 +49,17 @@ describe("practice sets", () => {
   });
 });
 
+describe("answer positions", () => {
+  it("are spread across A–D, so no set can be passed by always picking one letter", () => {
+    for (const set of practiceSets.filter((item) => item.questions.length >= 8)) {
+      const counts = new Map<string, number>();
+      for (const question of set.questions) counts.set(question.correctAnswer, (counts.get(question.correctAnswer) ?? 0) + 1);
+      const most = Math.max(...counts.values());
+      expect(most / set.questions.length, `${set.slug}: ${JSON.stringify(Object.fromEntries(counts))}`).toBeLessThanOrEqual(0.5);
+    }
+  });
+});
+
 describe("AI interview questions", () => {
   it("have unique topic slugs and questions, each with an answer", () => {
     expect(duplicates(aiInterviewTopics.map((t) => t.slug))).toEqual([]);
