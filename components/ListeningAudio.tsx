@@ -175,9 +175,10 @@ export function useListeningPlayer(sections: ExamSection[], onSectionStart: (ind
     later(() => speakFrom(position.current + 1, run), 50);
   };
 
-  const reset = useCallback(() => {
-    setStarted([]);
-    setFinished([]);
+  // Starts a new attempt; when resuming one, parts that already played stay played.
+  const reset = useCallback((playedSections: number[] = []) => {
+    setStarted(playedSections);
+    setFinished(playedSections);
   }, []);
 
   return { status, supported, playingSection, progress, waiting, rate, setRate, play, pause, resume, stop, skipWait, started, finished, reset };

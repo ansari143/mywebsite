@@ -82,3 +82,103 @@ export function saveProgress(update: (progress: Progress) => Progress) {
     // Storage unavailable: progress just isn't remembered.
   }
 }
+
+// ─── Unfinished attempts ────────────────────────────────────────────────────
+// Answers are saved while a test is running so the visitor can close the tab and
+// continue later. Time away does not count: the timer resumes from what was left.
+
+const DRAFT_PREFIX = "ng-test-draft-v1:";
+const DRAFT_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
+
+export type TestDraft = {
+  questionCount: number;
+  timed: boolean;
+  /** Seconds of the attempt used so far. */
+  usedSeconds: number;
+  answers: Record<string, string>;
+  flagged: Record<string, boolean>;
+  sectionIndex: number;
+  /** Listening sections whose recording has fully played. */
+  audioFinished: number[];
+  savedAt: number;
+};
+
+export function parseDraft(raw: string | null, questionCount: number, now: number): TestDraft | null {
+  if (!raw) return null;
+  try {
+    const d = JSON.parse(raw) as Partial<TestDraft>;
+    if (
+      !d ||
+      d.questionCount !== questionCount ||
+      typeof d.timed !== "boolean" ||
+      typeof d.usedSeconds !== "number" ||
+      typeof d.sectionIndex !== "number" ||
+      typeof d.savedAt !== "number" ||
+      !d.answers ||
+      typeof d.answers !== "object" ||
+      now - d.savedAt > DRAFT_MAX_AGE_MS
+    ) {
+      return null;
+    }
+    return {
+      questionCount,
+      timed: d.timed,
+      usedSeconds: Math.max(0, d.usedSeconds),
+      answers: d.answers,
+      flagged: d.flagged && typeof d.flagged === "object" ? d.flagged : {},
+      sectionIndex: d.sectionIndex,
+      audioFinished: Array.isArray(d.audioFinished) ? d.audioFinished.filter((n) => typeof n === "number") : [],
+      savedAt: d.savedAt,
+    };
+  } catch {
+    return null;
+  }
+}
+
+/** A draft is worth offering if the visitor answered something and, when timed, has time left. */
+export function isResumable(draft: TestDraft | null, durationSeconds: number): draft is TestDraft {
+  if (!draft) return false;
+  const answered = Object.values(draft.answers).some((value) => value?.trim());
+  return answered && (!draft.timed || draft.usedSeconds < durationSeconds);
+}
+
+export function loadDraft(key: string, questionCount: number): TestDraft | null {
+  try {
+    return parseDraft(window.localStorage.getItem(DRAFT_PREFIX + key), questionCount, Date.now());
+  } catch {
+    return null;
+  }
+}
+
+/** Returns false if the browser would not store it (then nothing is saved). */
+export function saveDraft(key: string, draft: TestDraft): boolean {
+  try {
+    window.localStorage.setItem(DRAFT_PREFIX + key, JSON.stringify(draft));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function clearDraft(key: string) {
+  try {
+    window.localStorage.removeItem(DRAFT_PREFIX + key);
+  } catch {
+    // Storage unavailable: nothing was saved.
+  }
+}
+
+/** Whether a recent unfinished attempt with at least one answer is saved for this test. */
+export function hasDraft(key: string): boolean {
+  try {
+    const d = JSON.parse(window.localStorage.getItem(DRAFT_PREFIX + key) ?? "null") as Partial<TestDraft> | null;
+    return (
+      !!d &&
+      typeof d.savedAt === "number" &&
+      Date.now() - d.savedAt <= DRAFT_MAX_AGE_MS &&
+      Object.values(d.answers ?? {}).some((value) => typeof value === "string" && value.trim() !== "")
+    );
+  } catch {
+    return false;
+  }
+}

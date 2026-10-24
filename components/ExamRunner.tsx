@@ -21,7 +21,16 @@ import {
   type ExamQuestion,
   type ExamTest,
 } from "@/lib/exam";
-import { saveProgress, withResult, withStart } from "@/lib/progress";
+import {
+  clearDraft,
+  isResumable,
+  loadDraft,
+  saveDraft,
+  saveProgress,
+  withResult,
+  withStart,
+  type TestDraft,
+} from "@/lib/progress";
 
 type Phase = "intro" | "running" | "finished";
 
@@ -61,6 +70,9 @@ export default function ExamRunner({
   const [sectionIndex, setSectionIndex] = useState(0);
   const [mobilePane, setMobilePane] = useState<"passage" | "questions">("passage");
   const [confirming, setConfirming] = useState(false);
+  // An unfinished attempt saved in this browser, offered on the intro screen.
+  const [draft, setDraft] = useState<TestDraft | null>(null);
+  const draftSaved = useRef(true);
   const topRef = useRef<HTMLDivElement>(null);
   const hasAudio = test.sections.some((section) => section.audio);
   const perSection = test.audioFlow === "per-section";
@@ -69,13 +81,23 @@ export default function ExamRunner({
 
   const answeredCount = all.filter((item) => answers[item.question.id]?.trim()).length;
 
+  const durationSeconds = test.durationMinutes * 60;
+  const draftKey = progress?.key;
+
+  useEffect(() => {
+    if (!draftKey) return;
+    const saved = loadDraft(draftKey, total);
+    if (isResumable(saved, durationSeconds)) setDraft(saved);
+  }, [draftKey, total, durationSeconds]);
+
   const finish = useCallback(() => {
+    if (draftKey) clearDraft(draftKey);
     stopAudio();
     setPhase("finished");
     setConfirming(false);
     setElapsed(Math.round((Date.now() - startedAt) / 1000));
     topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-  }, [startedAt, stopAudio]);
+  }, [startedAt, stopAudio, draftKey]);
 
   // Countdown; the test submits itself when time runs out, as in the real exam.
   useEffect(() => {
@@ -91,13 +113,53 @@ export default function ExamRunner({
     return () => window.clearInterval(id);
   }, [phase, timed, startedAt, test.durationMinutes, finish]);
 
-  // Warn before leaving mid-test so answers aren't lost by accident.
+  // Save the attempt as it goes: on every answer, flag or part change, every
+  // 10 seconds for the timer, and when the page is hidden or closed.
+  const snapshot = (): TestDraft => ({
+    questionCount: total,
+    timed,
+    usedSeconds: Math.round((Date.now() - startedAt) / 1000),
+    answers,
+    flagged,
+    sectionIndex,
+    audioFinished: player.finished,
+    savedAt: Date.now(),
+  });
+  const latest = useRef(snapshot);
+  latest.current = snapshot;
+
+  useEffect(() => {
+    if (phase !== "running" || !draftKey) return;
+    draftSaved.current = saveDraft(draftKey, latest.current());
+  }, [phase, draftKey, answers, flagged, sectionIndex, player.finished]);
+
+  useEffect(() => {
+    if (phase !== "running" || !draftKey) return;
+    const persist = () => {
+      draftSaved.current = saveDraft(draftKey, latest.current());
+    };
+    const onHide = () => {
+      if (document.visibilityState === "hidden") persist();
+    };
+    const id = window.setInterval(persist, 10000);
+    window.addEventListener("pagehide", persist);
+    document.addEventListener("visibilitychange", onHide);
+    return () => {
+      window.clearInterval(id);
+      window.removeEventListener("pagehide", persist);
+      document.removeEventListener("visibilitychange", onHide);
+    };
+  }, [phase, draftKey]);
+
+  // Warn before leaving mid-test only if this browser could not save the answers.
   useEffect(() => {
     if (phase !== "running") return;
-    const warn = (event: BeforeUnloadEvent) => event.preventDefault();
+    const warn = (event: BeforeUnloadEvent) => {
+      if (!draftKey || !draftSaved.current) event.preventDefault();
+    };
     window.addEventListener("beforeunload", warn);
     return () => window.removeEventListener("beforeunload", warn);
-  }, [phase]);
+  }, [phase, draftKey]);
 
   const results = useMemo(() => {
     if (phase !== "finished") return null;
@@ -133,6 +195,8 @@ export default function ExamRunner({
   }, [results, title, timed, progress]);
 
   const start = (withTimer: boolean) => {
+    if (draftKey) clearDraft(draftKey);
+    setDraft(null);
     setTimed(withTimer);
     setAnswers({});
     setFlagged({});
@@ -145,6 +209,32 @@ export default function ExamRunner({
     // Like the real test, the recording starts with the timer. IELTS plays straight
     // through every part; TOEFL plays each section's recording when you reach it.
     if (hasAudio && withTimer) player.play(0, !perSection);
+    topRef.current?.scrollIntoView({ block: "start" });
+  };
+
+  // Continue a saved attempt with the time that was left. In timed listening tests
+  // the recording restarts from the beginning of the part that was interrupted.
+  const resumeAttempt = (saved: TestDraft) => {
+    const used = Math.min(saved.usedSeconds, durationSeconds);
+    setDraft(null);
+    setTimed(saved.timed);
+    setAnswers(saved.answers);
+    setFlagged(saved.flagged);
+    setSectionIndex(Math.min(saved.sectionIndex, test.sections.length - 1));
+    setSecondsLeft(durationSeconds - used);
+    setStartedAt(Date.now() - used * 1000);
+    setPhase("running");
+    if (progress) saveProgress((p) => withStart(p, progress.key, title, progress.href, Date.now()));
+    player.reset(saved.audioFinished);
+    if (hasAudio && saved.timed) {
+      if (perSection) {
+        const current = test.sections[saved.sectionIndex];
+        if (current?.audio && !saved.audioFinished.includes(saved.sectionIndex)) player.play(saved.sectionIndex, false);
+      } else {
+        const next = test.sections.findIndex((item, index) => item.audio && !saved.audioFinished.includes(index));
+        if (next >= 0) player.play(next, true);
+      }
+    }
     topRef.current?.scrollIntoView({ block: "start" });
   };
 
@@ -190,6 +280,24 @@ export default function ExamRunner({
       <div ref={topRef} className="rounded-3xl border border-slate-200 bg-white p-6 text-slate-800 shadow-sm sm:p-8">
         <p className="text-sm font-semibold uppercase tracking-wide text-blue-700">{examLabel}</p>
         <h2 className="mt-2 text-2xl font-bold text-slate-900">{title}</h2>
+        {draft && (
+          <div className="mt-5 rounded-2xl border border-emerald-300 bg-emerald-50 p-5">
+            <p className="font-semibold text-slate-900">Continue where you left off</p>
+            <p className="mt-1 text-sm leading-6 text-slate-700">
+              {Object.values(draft.answers).filter((value) => value?.trim()).length} of {total} answered
+              {draft.timed ? `, ${formatClock(durationSeconds - draft.usedSeconds)} left on the timer` : ", practice mode"}.
+              {hasAudio && draft.timed ? " The recording restarts at the beginning of the part you were on." : ""}
+            </p>
+            <div className="mt-4 flex flex-wrap gap-3">
+              <button type="button" onClick={() => resumeAttempt(draft)} className="site-btn-primary px-6 py-3 text-base">
+                Continue test
+              </button>
+              <button type="button" onClick={() => setDraft(null)} className="site-btn-secondary px-6 py-3 text-base">
+                Start over
+              </button>
+            </div>
+          </div>
+        )}
         <dl className="mt-5 grid gap-3 sm:grid-cols-3">
           <div className="rounded-2xl border border-slate-200 p-4">
             <dt className="text-xs font-semibold uppercase tracking-wide text-slate-500">Questions</dt>
@@ -220,8 +328,9 @@ export default function ExamRunner({
           <li>Use the numbered navigator to move between questions, and flag any you want to come back to.</li>
           <li>For typed answers, keep within the word limit. Answers over the limit are marked wrong, as in the real test.</li>
           <li>You can submit early. Your score, the correct answers and explanations appear straight away.</li>
+          {draftKey && <li>Your answers are saved in this browser as you go, so you can close the page and continue later.</li>}
         </ul>
-        <div className="mt-6 flex flex-wrap gap-3">
+        <div className={draft ? "hidden" : "mt-6 flex flex-wrap gap-3"}>
           <button type="button" onClick={() => start(true)} className="site-btn-primary px-6 py-3 text-base">
             Start timed test ({test.durationMinutes} min)
           </button>

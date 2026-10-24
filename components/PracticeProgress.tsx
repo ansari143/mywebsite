@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { PROGRESS_EVENT, PROGRESS_KEY, loadProgress, recentActivity, type Progress } from "@/lib/progress";
+import { PROGRESS_EVENT, PROGRESS_KEY, hasDraft, loadProgress, recentActivity, type Progress } from "@/lib/progress";
 
 // Reads saved progress after hydration, and refreshes when another tab or test updates it.
 function useProgress(): Progress | null {
@@ -60,7 +60,7 @@ export function ContinuePractice() {
             </span>
             <span className="mt-1 block font-semibold text-slate-900">{item.title}</span>
             <span className="mt-2 block text-sm font-semibold text-blue-700">
-              {item.unfinished ? "Start again →" : "Try again →"}
+              {item.unfinished ? (hasDraft(item.key) ? "Continue →" : "Start again →") : "Try again →"}
             </span>
           </Link>
         ))}
