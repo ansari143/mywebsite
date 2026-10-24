@@ -48,16 +48,16 @@ function HeroSection({
   tags?: string[];
 }) {
   return (
-    <section className="rounded-3xl border border-slate-700 bg-[#0b1220] p-6 shadow-sm sm:p-8 lg:p-10">
-      <span className="inline-flex rounded-full border border-blue-500 bg-blue-950/60 px-3 py-1 text-sm font-semibold text-blue-200">
+    <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 lg:p-10">
+      <span className="inline-flex rounded-full border border-blue-500 bg-blue-50 px-3 py-1 text-sm font-semibold text-blue-800">
         {badge}
       </span>
 
-      <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+      <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
         {title}
       </h1>
 
-      <p className="mt-5 max-w-4xl text-base leading-8 text-slate-300 sm:text-lg">
+      <p className="mt-5 max-w-4xl text-base leading-8 text-slate-700 sm:text-lg">
         {description}
       </p>
 
@@ -66,7 +66,7 @@ function HeroSection({
           {tags.map((tag) => (
             <span
               key={tag}
-              className="rounded-full border border-blue-500 bg-blue-950/50 px-3 py-1 text-blue-200"
+              className="rounded-full border border-blue-500 bg-blue-50 px-3 py-1 text-blue-800"
             >
               {tag}
             </span>
@@ -85,9 +85,9 @@ function StatCard({
   value?: string | number | null;
 }) {
   return (
-    <div className="rounded-2xl border border-slate-700 bg-slate-800/70 p-4 text-sm">
-      <div className="font-semibold text-white">{title}</div>
-      <div className="mt-1 text-slate-300">{value ?? "N/A"}</div>
+    <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm">
+      <div className="font-semibold text-slate-900">{title}</div>
+      <div className="mt-1 text-slate-700">{value ?? "N/A"}</div>
     </div>
   );
 }
@@ -115,28 +115,28 @@ export default async function PracticeSetPage({ params }: Props) {
         />
 
         {group && (
-          <section className="rounded-3xl border border-slate-700 bg-[#111827] p-6 shadow-sm sm:p-8">
-            <h2 className="text-xl font-bold text-white">
+          <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+            <h2 className="text-xl font-bold text-slate-900">
               How this practice matches real {examLabel} use
             </h2>
 
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
               <StatCard title="Real-test format" value={group.format} />
               <StatCard title="Real-test timing" value={group.duration} />
-              <div className="rounded-2xl border border-slate-700 bg-slate-800/70 p-4 text-sm sm:col-span-2">
-                <div className="font-semibold text-white">Best for</div>
-                <div className="mt-1 text-slate-300">{group.bestFor}</div>
+              <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 text-sm sm:col-span-2">
+                <div className="font-semibold text-slate-900">Best for</div>
+                <div className="mt-1 text-slate-700">{group.bestFor}</div>
               </div>
             </div>
 
-            <p className="mt-5 rounded-2xl border border-slate-700 bg-[#0b1220] p-5 text-sm leading-7 text-slate-300">
+            <p className="mt-5 rounded-2xl border border-slate-200 bg-white p-5 text-sm leading-7 text-slate-700">
               {group.note}
             </p>
           </section>
         )}
 
-        <section className="rounded-3xl border border-slate-700 bg-[#0b1220] p-6 shadow-sm sm:p-8">
-          <h2 className="text-xl font-bold text-white">How to use this practice set</h2>
+        <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+          <h2 className="text-xl font-bold text-slate-900">How to use this practice set</h2>
 
           <div className="mt-5 grid gap-4 md:grid-cols-3">
             {[
@@ -155,10 +155,10 @@ export default async function PracticeSetPage({ params }: Props) {
             ].map(([title, desc]) => (
               <div
                 key={title}
-                className="rounded-2xl border border-slate-700 bg-slate-800/70 p-5"
+                className="rounded-2xl border border-slate-200 bg-slate-50 p-5"
               >
-                <p className="font-semibold text-white">{title}</p>
-                <p className="mt-2 text-sm leading-7 text-slate-300">{desc}</p>
+                <p className="font-semibold text-slate-900">{title}</p>
+                <p className="mt-2 text-sm leading-7 text-slate-700">{desc}</p>
               </div>
             ))}
           </div>
@@ -168,8 +168,8 @@ export default async function PracticeSetPage({ params }: Props) {
 
         <ExamReview title={set.title} test={examFor(set)} />
 
-        <section className="rounded-3xl border border-amber-700 bg-amber-950/40 p-5 text-sm leading-7 text-slate-300">
-          <span className="font-semibold text-white">Important note:</span>{" "}
+        <section className="rounded-3xl border border-amber-200 bg-amber-50 p-5 text-sm leading-7 text-slate-700">
+          <span className="font-semibold text-slate-900">Important note:</span>{" "}
           {isIelts
             ? "These are original IELTS-style practice questions for self-assessment. They are not official IELTS or Cambridge materials, and the band shown is an estimate from the published raw-score guide. Writing and speaking improvement still benefits from teacher review, examiner-style feedback, or recorded practice."
             : "These are original TOEFL-style practice questions for self-assessment. They are not official ETS materials. Speaking and writing improvement still benefits from mentor feedback, rubric-based review, or recorded response analysis."}

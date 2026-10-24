@@ -279,7 +279,7 @@ export default function ExamRunner({
     return (
       <div ref={topRef} className="rounded-3xl border border-slate-200 bg-white p-6 text-slate-800 shadow-sm sm:p-8">
         <p className="text-sm font-semibold uppercase tracking-wide text-blue-700">{examLabel}</p>
-        <h2 className="mt-2 text-2xl font-bold text-slate-900">{title}</h2>
+        <h2 className="mt-2 text-2xl font-bold text-slate-900">Before you start</h2>
         {draft && (
           <div className="mt-5 rounded-2xl border border-emerald-300 bg-emerald-50 p-5">
             <p className="font-semibold text-slate-900">Continue where you left off</p>

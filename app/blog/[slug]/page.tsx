@@ -199,7 +199,7 @@ export default async function BlogDetailPage({ params }: BlogPageParams) {
   };
 
   return (
-    <div className="space-y-8 dark:[&_.border-gray-200]:border-slate-700 dark:[&_.border-slate-200]:border-slate-700 dark:[&_.bg-[#15233d]]:bg-slate-900 dark:[&_.bg-[#15233d]]:bg-slate-800 dark:[&_.bg-[#15233d]]:bg-emerald-900/20 dark:[&_.bg-[#15233d]]:bg-rose-900/20 dark:[&_.text-white]:text-slate-100 dark:[&_.text-white]:text-slate-300 dark:[&_.text-white]:text-slate-300 dark:[&_.text-slate-300]:text-slate-300 dark:[&_.text-emerald-900]:text-slate-300 dark:[&_.text-rose-900]:text-slate-300">
+    <div className="space-y-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(blogSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
@@ -373,9 +373,9 @@ export default async function BlogDetailPage({ params }: BlogPageParams) {
 
         <RelatedBlogs slugs={post.relatedSlugs ?? []} />
 
-        <section className="mt-8 rounded-2xl border border-amber-100 bg-[#15233d] p-4 text-sm leading-7 text-white">
-          <h2 className="text-xl font-bold text-white">Content trust note</h2>
-          <p className="mt-3 text-sm leading-7 text-white sm:text-base">
+        <section className="mt-8 rounded-2xl border border-amber-100 bg-white p-4 text-sm leading-7 text-slate-900">
+          <h2 className="text-xl font-bold text-slate-900">Content trust note</h2>
+          <p className="mt-3 text-sm leading-7 text-slate-900 sm:text-base">
             This article is for educational guidance and student planning support. Verify final admission, fee, scholarship, and visa decisions from official sources before taking action.
           </p>
           <div className="mt-2 flex flex-wrap gap-x-5 text-sm font-semibold">

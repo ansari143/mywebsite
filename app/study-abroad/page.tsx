@@ -66,18 +66,18 @@ const faqs = [
 export default function StudyAbroadPage() {
   return (
     <div className="site-page">
-      <section className="rounded-3xl border border-slate-700 bg-[#0b1220] p-6 shadow-sm sm:p-8 lg:p-10">
-        <span className="inline-flex rounded-full border border-blue-500 bg-blue-950/60 px-3 py-1 text-sm font-semibold text-blue-200">
+      <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 lg:p-10">
+        <span className="inline-flex rounded-full border border-blue-500 bg-blue-50 px-3 py-1 text-sm font-semibold text-blue-800">
           Global Education
         </span>
 
-        <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+        <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
           Study Abroad Guidance for Students Worldwide
         </h1>
 
-        <p className="mt-3 text-sm font-semibold text-slate-300">Updated: June 2026</p>
+        <p className="mt-3 text-sm font-semibold text-slate-700">Updated: June 2026</p>
 
-        <p className="mt-5 max-w-4xl text-base leading-8 text-slate-300 sm:text-lg">
+        <p className="mt-5 max-w-4xl text-base leading-8 text-slate-700 sm:text-lg">
           Use this section to compare study destinations based on your academic goals,
           budget, and career plans. Each country has specific strengths and requirements
           that may or may not align with your situation.
@@ -96,9 +96,9 @@ export default function StudyAbroadPage() {
         </div>
       </section>
 
-      <section className="rounded-3xl border border-slate-700 bg-[#111827] p-6 shadow-sm sm:p-8">
-        <h2 className="text-2xl font-bold text-white">Quick Country Comparison</h2>
-        <p className="mt-2 text-slate-300">Overview of key factors for top study destinations.</p>
+      <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+        <h2 className="text-2xl font-bold text-slate-900">Quick Country Comparison</h2>
+        <p className="mt-2 text-slate-700">Overview of key factors for top study destinations.</p>
 
         <div className="mt-6 overflow-x-auto">
           <table className="site-table">
@@ -131,27 +131,27 @@ export default function StudyAbroadPage() {
           </table>
         </div>
 
-        <p className="mt-4 text-sm text-slate-300">
+        <p className="mt-4 text-sm text-slate-700">
           *Approximate figures; check official sources for current rates and requirements.
         </p>
       </section>
 
-      <section className="rounded-3xl border border-slate-700 bg-[#0b1220] p-6 shadow-sm sm:p-8">
-        <h2 className="text-2xl font-bold text-white">Step-by-Step Roadmap for Studying Abroad</h2>
+      <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+        <h2 className="text-2xl font-bold text-slate-900">Step-by-Step Roadmap for Studying Abroad</h2>
 
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           {roadmap.map(([title, desc]) => (
-            <div key={title} className="rounded-2xl border border-slate-700 bg-slate-800/70 p-5">
-              <h3 className="text-lg font-semibold text-white">{title}</h3>
-              <p className="mt-2 text-sm leading-7 text-slate-300">{desc}</p>
+            <div key={title} className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+              <h3 className="text-lg font-semibold text-slate-900">{title}</h3>
+              <p className="mt-2 text-sm leading-7 text-slate-700">{desc}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="rounded-3xl border border-slate-700 bg-[#111827] p-6 shadow-sm sm:p-8">
-        <h2 className="text-2xl font-bold text-white">Country Study Guides</h2>
-        <p className="mt-2 text-slate-300">
+      <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+        <h2 className="text-2xl font-bold text-slate-900">Country Study Guides</h2>
+        <p className="mt-2 text-slate-700">
           Explore detailed study abroad guidance by destination.
         </p>
 
@@ -160,21 +160,21 @@ export default function StudyAbroadPage() {
             <Link
               key={item.href}
               href={item.href}
-              className="rounded-2xl border border-slate-700 bg-[#0b1220] p-5 transition hover:-translate-y-1 hover:border-blue-500"
+              className="rounded-2xl border border-slate-200 bg-white p-5 transition hover:-translate-y-1 hover:border-blue-500"
             >
-              <h3 className="text-xl font-bold text-white">{item.title}</h3>
-              <p className="mt-3 text-sm leading-7 text-slate-300">{item.desc}</p>
+              <h3 className="text-xl font-bold text-slate-900">{item.title}</h3>
+              <p className="mt-3 text-sm leading-7 text-slate-700">{item.desc}</p>
 
               <div className="mt-4 space-y-2">
-                <p className="text-xs leading-6 text-slate-300">
+                <p className="text-xs leading-6 text-slate-700">
                   <strong>Best for:</strong> {item.for}
                 </p>
-                <p className="text-xs leading-6 text-slate-300">
+                <p className="text-xs leading-6 text-slate-700">
                   <strong>Less ideal if:</strong> {item.avoid}
                 </p>
               </div>
 
-              <span className="mt-5 inline-flex text-sm font-semibold text-blue-300">
+              <span className="mt-5 inline-flex text-sm font-semibold text-blue-800">
                 Read full guide →
               </span>
             </Link>
@@ -182,8 +182,8 @@ export default function StudyAbroadPage() {
         </div>
       </section>
 
-      <section className="rounded-3xl border border-amber-700 bg-amber-950/40 p-6 shadow-sm sm:p-8">
-        <h2 className="text-2xl font-bold text-white">Important Study Abroad Checklist</h2>
+      <section className="rounded-3xl border border-amber-200 bg-amber-50 p-6 shadow-sm sm:p-8">
+        <h2 className="text-2xl font-bold text-slate-900">Important Study Abroad Checklist</h2>
 
         <div className="mt-6 grid gap-4 md:grid-cols-3">
           {[
@@ -191,22 +191,22 @@ export default function StudyAbroadPage() {
             ["Understand exams", "Know which English and admission tests may apply to your target course."],
             ["Plan outcomes", "Compare work options, long-term pathways, and skills needed for global employability."],
           ].map(([title, desc]) => (
-            <div key={title} className="rounded-2xl border border-amber-800 bg-[#0b1220] p-5">
-              <h3 className="text-lg font-semibold text-white">{title}</h3>
-              <p className="mt-3 text-sm leading-7 text-slate-300">{desc}</p>
+            <div key={title} className="rounded-2xl border border-amber-200 bg-white p-5">
+              <h3 className="text-lg font-semibold text-slate-900">{title}</h3>
+              <p className="mt-3 text-sm leading-7 text-slate-700">{desc}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="rounded-3xl border border-slate-700 bg-[#0b1220] p-6 shadow-sm sm:p-8">
-        <h2 className="text-2xl font-bold text-white">Frequently Asked Questions</h2>
+      <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+        <h2 className="text-2xl font-bold text-slate-900">Frequently Asked Questions</h2>
 
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           {faqs.map(([q, a]) => (
-            <div key={q} className="rounded-2xl border border-slate-700 bg-slate-800/70 p-5">
-              <h3 className="text-lg font-semibold text-white">{q}</h3>
-              <p className="mt-2 text-sm leading-7 text-slate-300">{a}</p>
+            <div key={q} className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
+              <h3 className="text-lg font-semibold text-slate-900">{q}</h3>
+              <p className="mt-2 text-sm leading-7 text-slate-700">{a}</p>
             </div>
           ))}
         </div>

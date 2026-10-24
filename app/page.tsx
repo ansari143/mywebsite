@@ -5,6 +5,7 @@ import { ContinuePractice } from "@/components/PracticeProgress";
 import HomeFeaturedVideo, { type FeaturedVideo } from "@/components/HomeFeaturedVideo";
 import { getLatestBlogs } from "@/data/blogs";
 import { practiceCategories, practiceSets } from "@/data/practiceTests";
+import { accentFor } from "@/lib/categoryAccent";
 import { DAILY_EXAMS } from "@/lib/dailyPractice";
 import { aiInterviewQuestionCount } from "@/data/aiInterviewQuestions";
 import { COURSE, allCourseVideos, courseChapters } from "@/data/aiAgentsCourse";
@@ -16,13 +17,6 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://www.nishaglobaleducation.com",
   },
-};
-
-const categoryIcons: Record<string, string> = {
-  ielts: "🎧",
-  toefl: "📖",
-  "ai-skills": "🤖",
-  aviation: "✈️",
 };
 
 const sections = [
@@ -100,9 +94,11 @@ export default function HomePage() {
             <Link
               key={category.slug}
               href={`/practice-tests/${category.slug}`}
-              className="rounded-2xl border border-slate-200 bg-white p-4 transition hover:border-blue-300 hover:bg-blue-50"
+              className={`rounded-2xl border border-slate-200 bg-white p-4 transition ${accentFor(category.slug).hover}`}
             >
-              <p className="text-2xl" aria-hidden="true">{categoryIcons[category.slug]}</p>
+              <span aria-hidden="true" className={`flex h-11 w-11 items-center justify-center rounded-xl text-2xl ${accentFor(category.slug).tile}`}>
+                {accentFor(category.slug).icon}
+              </span>
               <p className="mt-2 font-semibold text-slate-900">{category.shortTitle}</p>
               <p className="mt-1 text-sm leading-6 text-slate-600">{setCount(category.slug)} practice sets</p>
             </Link>

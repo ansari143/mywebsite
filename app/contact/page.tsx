@@ -58,7 +58,7 @@ export default function ContactPage() {
 
       <section className={heroClass}>
         <div className="max-w-4xl">
-          <div className="inline-flex rounded-full border border-blue-500 bg-blue-950/60 px-3 py-1 text-sm font-semibold text-blue-200">
+          <div className="inline-flex rounded-full border border-blue-500 bg-blue-50 px-3 py-1 text-sm font-semibold text-blue-800">
             Contact Nishaglobal Education
           </div>
 

@@ -39,18 +39,18 @@ export default function ResourcesPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }} />
 
-      <section className="rounded-3xl border border-slate-700 bg-[#0b1220] p-6 shadow-sm sm:p-8 lg:p-10">
-        <span className="inline-flex rounded-full border border-blue-500 bg-blue-950/60 px-3 py-1 text-sm font-semibold text-blue-200">
+      <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 lg:p-10">
+        <span className="inline-flex rounded-full border border-blue-500 bg-blue-50 px-3 py-1 text-sm font-semibold text-blue-800">
           Country-Based Resource Library
         </span>
 
-        <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+        <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
           Career Resources: Country-Specific Guidance for Global Students
         </h1>
 
-        <p className="mt-3 text-sm font-semibold text-slate-300">Updated: June 2026</p>
+        <p className="mt-3 text-sm font-semibold text-slate-700">Updated: June 2026</p>
 
-        <p className="mt-5 max-w-4xl text-base leading-8 text-slate-300 sm:text-lg">
+        <p className="mt-5 max-w-4xl text-base leading-8 text-slate-700 sm:text-lg">
           Navigate international education and career opportunities with targeted resources organized
           by destination country. Explore study abroad options, scholarships, exams, job markets, and
           practical decision guides across the USA, Canada, the UK, Australia and Europe.
@@ -58,9 +58,9 @@ export default function ResourcesPage() {
 
       </section>
 
-      <section className="rounded-3xl border border-slate-700 bg-[#0b1220] p-6 shadow-sm sm:p-8">
-        <h2 className="text-2xl font-bold text-white">Explore by Country</h2>
-        <p className="mt-2 text-slate-300">
+      <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+        <h2 className="text-2xl font-bold text-slate-900">Explore by Country</h2>
+        <p className="mt-2 text-slate-700">
           Country-specific resources provide localized insights on education systems, immigration
           policies, job markets, and cultural adaptation.
         </p>
@@ -70,27 +70,27 @@ export default function ResourcesPage() {
             <Link
               key={item.slug}
               href={`/resources/country/${item.slug}`}
-              className="rounded-2xl border border-slate-700 bg-slate-800/70 p-5 transition hover:-translate-y-1 hover:border-blue-500"
+              className="rounded-2xl border border-slate-200 bg-slate-50 p-5 transition hover:-translate-y-1 hover:border-blue-500"
             >
-              <span className="inline-flex rounded-xl border border-blue-500 bg-blue-950/50 px-3 py-2 text-sm font-semibold text-blue-200">
+              <span className="inline-flex rounded-xl border border-blue-500 bg-blue-50 px-3 py-2 text-sm font-semibold text-blue-800">
                 {item.flag} {item.name}
               </span>
 
-              <h3 className="mt-4 text-lg font-semibold leading-7 text-white">
+              <h3 className="mt-4 text-lg font-semibold leading-7 text-slate-900">
                 {item.heroTitle}
               </h3>
 
-              <p className="mt-3 text-sm leading-7 text-slate-300">{item.description}</p>
+              <p className="mt-3 text-sm leading-7 text-slate-700">{item.description}</p>
 
               <div className="mt-4 flex flex-wrap gap-2">
                 {item.popularTopics.slice(0, 3).map((topic) => (
-                  <span key={topic.slug} className="rounded-full border border-slate-600 bg-[#0b1220] px-3 py-1 text-xs text-slate-300">
+                  <span key={topic.slug} className="rounded-full border border-slate-300 bg-white px-3 py-1 text-xs text-slate-700">
                     {topic.label}
                   </span>
                 ))}
               </div>
 
-              <span className="mt-5 inline-flex text-sm font-semibold text-blue-300">
+              <span className="mt-5 inline-flex text-sm font-semibold text-blue-800">
                 Open country hub →
               </span>
             </Link>
@@ -98,9 +98,9 @@ export default function ResourcesPage() {
         </div>
       </section>
 
-      <section className="rounded-3xl border border-slate-700 bg-[#111827] p-6 shadow-sm sm:p-8">
-        <h2 className="text-2xl font-bold text-white">Prepare Alongside Your Research</h2>
-        <p className="mt-2 text-slate-300">
+      <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+        <h2 className="text-2xl font-bold text-slate-900">Prepare Alongside Your Research</h2>
+        <p className="mt-2 text-slate-700">
           Most destinations ask for an English test score, and employers everywhere now look for AI skills.
         </p>
 
@@ -113,11 +113,11 @@ export default function ResourcesPage() {
             <Link
               key={href}
               href={href}
-              className="rounded-2xl border border-slate-700 bg-[#0b1220] p-5 transition hover:-translate-y-1 hover:border-blue-500"
+              className="rounded-2xl border border-slate-200 bg-white p-5 transition hover:-translate-y-1 hover:border-blue-500"
             >
-              <h3 className="text-lg font-semibold leading-7 text-white">{title}</h3>
-              <p className="mt-3 text-sm leading-7 text-slate-300">{description}</p>
-              <span className="mt-5 inline-flex text-sm font-semibold text-blue-300">
+              <h3 className="text-lg font-semibold leading-7 text-slate-900">{title}</h3>
+              <p className="mt-3 text-sm leading-7 text-slate-700">{description}</p>
+              <span className="mt-5 inline-flex text-sm font-semibold text-blue-800">
                 Start practising →
               </span>
             </Link>
@@ -125,8 +125,8 @@ export default function ResourcesPage() {
         </div>
       </section>
 
-      <section className="rounded-3xl border border-slate-700 bg-[#0b1220] p-6 shadow-sm sm:p-8">
-        <h2 className="text-2xl font-bold text-white">How to Use These Resources Effectively</h2>
+      <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+        <h2 className="text-2xl font-bold text-slate-900">How to Use These Resources Effectively</h2>
 
         <div className="mt-6 space-y-4">
           {[
@@ -134,14 +134,14 @@ export default function ResourcesPage() {
             ["2", "Check Each Topic", "Open the study options, visa, scholarship and work topics for each country to compare requirements side by side."],
             ["3", "Create a Personal Action Plan", "Document deadlines, requirements, and next steps for each country you are considering."],
           ].map(([step, title, desc]) => (
-            <div key={step} className="rounded-2xl border border-slate-700 bg-slate-800/70 p-5">
+            <div key={step} className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
               <div className="flex gap-4">
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-600 text-sm font-bold text-white">
                   {step}
                 </div>
                 <div>
-                  <h3 className="font-semibold text-white">{title}</h3>
-                  <p className="mt-1 text-sm leading-7 text-slate-300">{desc}</p>
+                  <h3 className="font-semibold text-slate-900">{title}</h3>
+                  <p className="mt-1 text-sm leading-7 text-slate-700">{desc}</p>
                 </div>
               </div>
             </div>
@@ -149,8 +149,8 @@ export default function ResourcesPage() {
         </div>
       </section>
 
-      <section className="rounded-3xl border border-slate-700 bg-[#111827] p-6 shadow-sm sm:p-8">
-        <h2 className="text-2xl font-bold text-white">Frequently Asked Questions</h2>
+      <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+        <h2 className="text-2xl font-bold text-slate-900">Frequently Asked Questions</h2>
 
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           {[
@@ -158,17 +158,17 @@ export default function ResourcesPage() {
             ["Can I contribute to these resources?", "We welcome feedback from students and educators. Contact us with suggestions for new topics or corrections."],
             ["Are these resources free to use?", "Yes, all resources are completely free and designed to help students make informed decisions."],
           ].map(([q, a]) => (
-            <div key={q} className="rounded-2xl border border-slate-700 bg-[#0b1220] p-5">
-              <h3 className="text-base font-semibold text-white">{q}</h3>
-              <p className="mt-2 text-sm leading-7 text-slate-300">{a}</p>
+            <div key={q} className="rounded-2xl border border-slate-200 bg-white p-5">
+              <h3 className="text-base font-semibold text-slate-900">{q}</h3>
+              <p className="mt-2 text-sm leading-7 text-slate-700">{a}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="rounded-3xl border border-amber-700 bg-amber-950/40 p-6 shadow-sm sm:p-8">
-        <h2 className="text-2xl font-bold text-white">Ready to Start Your Research?</h2>
-        <p className="mt-4 text-slate-300">
+      <section className="rounded-3xl border border-amber-200 bg-amber-50 p-6 shadow-sm sm:p-8">
+        <h2 className="text-2xl font-bold text-slate-900">Ready to Start Your Research?</h2>
+        <p className="mt-4 text-slate-700">
           Choose your target country to begin building your international education and career plan.
         </p>
 
@@ -182,10 +182,10 @@ export default function ResourcesPage() {
         </div>
       </section>
 
-      <section className="rounded-3xl border border-slate-700 bg-[#0b1220] p-6 shadow-sm sm:p-8">
-        <h2 className="text-xl font-semibold text-white">Educational Disclaimer</h2>
+      <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+        <h2 className="text-xl font-semibold text-slate-900">Educational Disclaimer</h2>
 
-        <div className="mt-4 space-y-3 text-sm leading-7 text-slate-300">
+        <div className="mt-4 space-y-3 text-sm leading-7 text-slate-700">
           <p>
             Nishaglobal Education provides educational and informational content to help students and
             parents understand career options, academic pathways, English tests, scholarships, global

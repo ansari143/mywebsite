@@ -234,28 +234,28 @@ export default function SkillsRoadmapPortal({
         </div>
       </section>
 
-      <section className="rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm leading-7 text-amber-900 dark:border-amber-700 dark:bg-amber-950/40 dark:text-amber-100">
+      <section className="rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm leading-7 text-amber-900">
         <p>{disclaimer}</p>
       </section>
 
       <section
         id="roadmaps"
-        className="scroll-mt-24 space-y-6 rounded-3xl border border-slate-200 bg-[#15233d]/70 p-4 backdrop-blur-sm sm:p-6 dark:border-slate-700 dark:bg-slate-950/70"
+        className="scroll-mt-24 space-y-6 rounded-3xl border border-slate-200 bg-white p-4 backdrop-blur-sm sm:p-6"
       >
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h2 className="text-2xl font-bold text-white sm:text-3xl dark:text-slate-100">AI Career Roadmaps</h2>
-            <p className="mt-2 max-w-3xl text-sm leading-7 text-white dark:text-slate-300">
+            <h2 className="text-2xl font-bold text-slate-900 sm:text-3xl">AI Career Roadmaps</h2>
+            <p className="mt-2 max-w-3xl text-sm leading-7 text-slate-900">
               Explore role-specific pathways with educational milestones, suggested tools, practice projects, and resource placeholders.
             </p>
           </div>
-          <p className="rounded-full border border-slate-300 bg-[#15233d] px-3 py-1 text-xs font-semibold text-white dark:border-slate-600 dark:bg-slate-800/90 dark:text-slate-100">
+          <p className="rounded-full border border-slate-300 bg-white px-3 py-1 text-xs font-semibold text-slate-900">
             {filteredRoadmaps.length} role roadmap{filteredRoadmaps.length === 1 ? "" : "s"} matched
           </p>
         </div>
 
         {filteredRoadmaps.length === 0 ? (
-          <div className="rounded-2xl border border-slate-200 bg-[#15233d] p-6 text-sm text-white dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">
+          <div className="rounded-2xl border border-slate-200 bg-white p-6 text-sm text-slate-900">
             No roadmaps matched your search and filters. Adjust role, category, or search terms.
           </div>
         ) : null}
@@ -266,26 +266,26 @@ export default function SkillsRoadmapPortal({
             const selectedResources = roadmap.resources[providerToKey[selectedTab]];
 
             return (
-              <article key={roadmap.id} className="overflow-hidden rounded-3xl border border-slate-200 bg-[#15233d] shadow-sm dark:border-slate-700 dark:bg-slate-900">
+              <article key={roadmap.id} className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
                 <button
                   suppressHydrationWarning
                   type="button"
                   onClick={() =>
                     setExpandedRoleId((current) => (current === roadmap.id ? null : roadmap.id))
                   }
-                  className="flex w-full items-center justify-between gap-3 bg-gradient-to-r from-slate-50 via-white to-blue-50 px-5 py-4 text-left dark:from-slate-900 dark:via-slate-900 dark:to-slate-800"
+                  className="flex w-full items-center justify-between gap-3 bg-gradient-to-r from-slate-50 via-white to-blue-50 px-5 py-4 text-left"
                 >
                   {/* Buttons may only contain phrasing content, so these are spans. */}
                   <span className="block">
-                    <span className="block text-xs font-semibold uppercase tracking-wide text-slate-300 dark:text-slate-300">
+                    <span className="block text-xs font-semibold uppercase tracking-wide text-slate-700">
                       {roadmap.currentRole} to {roadmap.futureRole}
                     </span>
-                    <span className="mt-1 block text-xl font-bold text-white dark:text-slate-100">{roadmap.futureRole}</span>
-                    <span className="mt-2 inline-flex rounded-full border border-emerald-200 bg-[#15233d] px-2 py-0.5 text-xs font-semibold text-emerald-700">
+                    <span className="mt-1 block text-xl font-bold text-slate-900">{roadmap.futureRole}</span>
+                    <span className="mt-2 inline-flex rounded-full border border-emerald-200 bg-white px-2 py-0.5 text-xs font-semibold text-emerald-700">
                       🚀 Future Ready 2026
                     </span>
                   </span>
-                  <span className="rounded-full border border-slate-300 bg-[#15233d] px-3 py-1 text-xs font-semibold text-white dark:border-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                  <span className="rounded-full border border-slate-300 bg-white px-3 py-1 text-xs font-semibold text-slate-900">
                     {expandedRoleId === roadmap.id ? "Collapse" : "Expand"}
                   </span>
                 </button>
@@ -293,25 +293,25 @@ export default function SkillsRoadmapPortal({
                 {expandedRoleId === roadmap.id ? (
                   <div className="space-y-6 p-5 sm:p-6">
                     <div className="grid gap-4 md:grid-cols-2">
-                      <div className="rounded-2xl border border-slate-200 bg-[#15233d] p-4 dark:border-slate-700 dark:bg-slate-800">
-                        <p className="text-xs font-semibold uppercase tracking-wide text-slate-300 dark:text-slate-300">Current Role</p>
-                        <p className="mt-2 text-sm font-semibold text-white dark:text-slate-100">{roadmap.currentRole}</p>
+                      <div className="rounded-2xl border border-slate-200 bg-white p-4">
+                        <p className="text-xs font-semibold uppercase tracking-wide text-slate-700">Current Role</p>
+                        <p className="mt-2 text-sm font-semibold text-slate-900">{roadmap.currentRole}</p>
                       </div>
-                      <div className="rounded-2xl border border-slate-200 bg-[#15233d] p-4 dark:border-slate-700 dark:bg-slate-800">
-                        <p className="text-xs font-semibold uppercase tracking-wide text-slate-300 dark:text-slate-300">Future Role</p>
-                        <p className="mt-2 text-sm font-semibold text-white dark:text-slate-100">{roadmap.futureRole}</p>
+                      <div className="rounded-2xl border border-slate-200 bg-white p-4">
+                        <p className="text-xs font-semibold uppercase tracking-wide text-slate-700">Future Role</p>
+                        <p className="mt-2 text-sm font-semibold text-slate-900">{roadmap.futureRole}</p>
                       </div>
                     </div>
 
-                    <div className="rounded-2xl border border-slate-200 bg-[#15233d] p-4 dark:border-slate-700 dark:bg-slate-900">
-                      <h3 className="text-base font-semibold text-white dark:text-slate-100">Career Overview</h3>
-                      <p className="mt-2 text-sm leading-7 text-white dark:text-slate-300">{roadmap.careerOverview}</p>
+                    <div className="rounded-2xl border border-slate-200 bg-white p-4">
+                      <h3 className="text-base font-semibold text-slate-900">Career Overview</h3>
+                      <p className="mt-2 text-sm leading-7 text-slate-900">{roadmap.careerOverview}</p>
                       {roadmap.id === "ai-engineer" ? (
-                        <div className="mt-4 rounded-2xl border border-blue-100 bg-[#15233d] p-4 dark:border-blue-700 dark:bg-blue-900/30">
-                          <p className="text-xs font-semibold uppercase tracking-wide text-blue-700 dark:text-blue-200">
+                        <div className="mt-4 rounded-2xl border border-blue-100 bg-white p-4">
+                          <p className="text-xs font-semibold uppercase tracking-wide text-blue-700">
                             Recommended next step
                           </p>
-                          <p className="mt-2 text-sm leading-7 text-white dark:text-slate-300">
+                          <p className="mt-2 text-sm leading-7 text-slate-900">
                             If you are starting the AI Engineer path, begin with AI Agents to understand tool use, step-by-step reasoning, and practical workflow design.
                           </p>
                           <Link
@@ -325,13 +325,13 @@ export default function SkillsRoadmapPortal({
                     </div>
 
                     <div className="grid gap-4 lg:grid-cols-2">
-                      <div className="rounded-2xl border border-slate-200 bg-[#15233d] p-4 dark:border-slate-700 dark:bg-slate-900">
-                        <h3 className="text-base font-semibold text-white dark:text-slate-100">Skills Needed</h3>
+                      <div className="rounded-2xl border border-slate-200 bg-white p-4">
+                        <h3 className="text-base font-semibold text-slate-900">Skills Needed</h3>
                         <div className="mt-3 flex flex-wrap gap-2">
                           {roadmap.skillsNeeded.map((skill) => (
                             <span
                               key={skill}
-                              className="rounded-full border border-blue-200 bg-[#15233d] px-3 py-1 text-xs font-medium text-blue-800 dark:border-blue-700 dark:bg-blue-900/30 dark:text-blue-200"
+                              className="rounded-full border border-blue-200 bg-white px-3 py-1 text-xs font-medium text-blue-800"
                             >
                               {skill}
                             </span>
@@ -339,21 +339,21 @@ export default function SkillsRoadmapPortal({
                         </div>
                       </div>
 
-                      <div className="rounded-2xl border border-slate-200 bg-[#15233d] p-4 dark:border-slate-700 dark:bg-slate-900">
-                        <h3 className="text-base font-semibold text-white dark:text-slate-100">Estimated Duration</h3>
-                        <p className="mt-2 text-sm leading-7 text-white dark:text-slate-300">{roadmap.learningTimeline}</p>
-                        <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-indigo-600 dark:text-indigo-300">8-14 Weeks per role</p>
+                      <div className="rounded-2xl border border-slate-200 bg-white p-4">
+                        <h3 className="text-base font-semibold text-slate-900">Estimated Duration</h3>
+                        <p className="mt-2 text-sm leading-7 text-slate-900">{roadmap.learningTimeline}</p>
+                        <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-indigo-600">8-14 Weeks per role</p>
                         <div className="mt-4 space-y-3">
-                          <p className="text-xs font-semibold uppercase tracking-wide text-slate-300 dark:text-slate-300">Progress Tracker</p>
+                          <p className="text-xs font-semibold uppercase tracking-wide text-slate-700">Progress Tracker</p>
                           {roadmap.skillLevels.map((level) => (
                             <div key={level.label}>
-                              <div className="mb-1 flex items-center justify-between text-xs font-semibold text-white dark:text-slate-300">
-                                <span className="rounded-full border border-slate-300 bg-[#15233d] px-2 py-0.5 dark:border-slate-600 dark:bg-slate-800">
+                              <div className="mb-1 flex items-center justify-between text-xs font-semibold text-slate-900">
+                                <span className="rounded-full border border-slate-300 bg-white px-2 py-0.5">
                                   {level.label}
                                 </span>
                                 <span>{level.estimatedDuration}</span>
                               </div>
-                              <div className="h-2 rounded-full bg-slate-100 dark:bg-slate-700">
+                              <div className="h-2 rounded-full bg-slate-100">
                                 <div
                                   className="h-2 rounded-full bg-gradient-to-r from-blue-500 to-indigo-600"
                                   style={{ width: `${level.percentage}%` }}
@@ -366,13 +366,13 @@ export default function SkillsRoadmapPortal({
                     </div>
 
                     <div className="grid gap-4 lg:grid-cols-2">
-                      <div className="rounded-2xl border border-slate-200 bg-[#15233d] p-4 dark:border-slate-700 dark:bg-slate-900">
-                        <h3 className="text-base font-semibold text-white dark:text-slate-100">Tools Used</h3>
+                      <div className="rounded-2xl border border-slate-200 bg-white p-4">
+                        <h3 className="text-base font-semibold text-slate-900">Tools Used</h3>
                         <div className="mt-3 flex flex-wrap gap-2">
                           {roadmap.toolsUsed.map((tool) => (
                             <span
                               key={tool}
-                              className="rounded-full border border-emerald-200 bg-[#15233d] px-3 py-1 text-xs font-medium text-emerald-800 dark:border-emerald-700 dark:bg-emerald-900/30 dark:text-slate-300"
+                              className="rounded-full border border-emerald-200 bg-white px-3 py-1 text-xs font-medium text-emerald-800"
                             >
                               {tool}
                             </span>
@@ -380,42 +380,42 @@ export default function SkillsRoadmapPortal({
                         </div>
                       </div>
 
-                      <div className="rounded-2xl border border-slate-200 bg-[#15233d] p-4 dark:border-slate-700 dark:bg-slate-900">
-                        <h3 className="text-base font-semibold text-white dark:text-slate-100">Recommended Certifications</h3>
+                      <div className="rounded-2xl border border-slate-200 bg-white p-4">
+                        <h3 className="text-base font-semibold text-slate-900">Recommended Certifications</h3>
                         <div className="mt-3 space-y-3">
                           {roadmap.recommendedCertifications.map((certification) => (
-                            <div key={certification.name} className="rounded-xl border border-slate-200 bg-[#15233d] p-3 dark:border-slate-700 dark:bg-slate-800">
-                              <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">{certification.name}</p>
-                              <p className="mt-1 text-sm leading-6 text-white dark:text-slate-300">{certification.description}</p>
+                            <div key={certification.name} className="rounded-xl border border-slate-200 bg-white p-3">
+                              <p className="text-sm font-semibold text-slate-800">{certification.name}</p>
+                              <p className="mt-1 text-sm leading-6 text-slate-900">{certification.description}</p>
                             </div>
                           ))}
                         </div>
                       </div>
                     </div>
 
-                    <div className="rounded-2xl border border-slate-200 bg-[#15233d] p-4 dark:border-slate-700 dark:bg-slate-900">
-                      <h3 className="text-base font-semibold text-white dark:text-slate-100">Roadmap Table</h3>
+                    <div className="rounded-2xl border border-slate-200 bg-white p-4">
+                      <h3 className="text-base font-semibold text-slate-900">Roadmap Table</h3>
                       <div className="mt-4 overflow-x-auto" tabIndex={0} role="region" aria-label="Roadmap table (scrolls sideways)">
                         <table className="min-w-[980px] border-collapse text-left text-sm">
                           <thead>
-                            <tr className="bg-slate-100 text-white dark:bg-slate-800 dark:text-slate-300">
-                              <th className="border border-slate-200 px-3 py-2.5 font-semibold dark:border-slate-700/70">Step</th>
-                              <th className="border border-slate-200 px-3 py-2.5 font-semibold dark:border-slate-700/70">Phase / Week</th>
-                              <th className="border border-slate-200 px-3 py-2.5 font-semibold dark:border-slate-700/70">Skill Area</th>
-                              <th className="border border-slate-200 px-3 py-2.5 font-semibold dark:border-slate-700/70">What You Learn</th>
-                              <th className="border border-slate-200 px-3 py-2.5 font-semibold dark:border-slate-700/70">Why It Matters</th>
-                              <th className="border border-slate-200 px-3 py-2.5 font-semibold dark:border-slate-700/70">Recommended Resource</th>
+                            <tr className="bg-slate-100 text-slate-900">
+                              <th className="border border-slate-200 px-3 py-2.5 font-semibold">Step</th>
+                              <th className="border border-slate-200 px-3 py-2.5 font-semibold">Phase / Week</th>
+                              <th className="border border-slate-200 px-3 py-2.5 font-semibold">Skill Area</th>
+                              <th className="border border-slate-200 px-3 py-2.5 font-semibold">What You Learn</th>
+                              <th className="border border-slate-200 px-3 py-2.5 font-semibold">Why It Matters</th>
+                              <th className="border border-slate-200 px-3 py-2.5 font-semibold">Recommended Resource</th>
                             </tr>
                           </thead>
                           <tbody>
                             {roadmap.roadmapSteps.map((step) => (
                               <tr key={`${roadmap.id}-${step.step}`} className="odd:bg-white even:bg-slate-50/70">
-                                <td className="border border-slate-200 px-3 py-2.5 font-semibold leading-6 text-slate-800 dark:border-slate-700/70 dark:text-slate-100">{step.step}</td>
-                                <td className="border border-slate-200 px-3 py-2.5 leading-6 text-white dark:border-slate-700/70 dark:text-slate-300">{step.phase}</td>
-                                <td className="border border-slate-200 px-3 py-2.5 leading-6 text-white dark:border-slate-700/70 dark:text-slate-300">{step.skillArea}</td>
-                                <td className="border border-slate-200 px-3 py-2.5 leading-6 text-white dark:border-slate-700/70 dark:text-slate-300">{step.whatYouLearn}</td>
-                                <td className="border border-slate-200 px-3 py-2.5 leading-6 text-white dark:border-slate-700/70 dark:text-slate-300">{step.whyItMatters}</td>
-                                <td className="border border-slate-200 px-3 py-2.5 leading-6 text-white dark:border-slate-700/70 dark:text-slate-300">{step.recommendedResource}</td>
+                                <td className="border border-slate-200 px-3 py-2.5 font-semibold leading-6 text-slate-800">{step.step}</td>
+                                <td className="border border-slate-200 px-3 py-2.5 leading-6 text-slate-900">{step.phase}</td>
+                                <td className="border border-slate-200 px-3 py-2.5 leading-6 text-slate-900">{step.skillArea}</td>
+                                <td className="border border-slate-200 px-3 py-2.5 leading-6 text-slate-900">{step.whatYouLearn}</td>
+                                <td className="border border-slate-200 px-3 py-2.5 leading-6 text-slate-900">{step.whyItMatters}</td>
+                                <td className="border border-slate-200 px-3 py-2.5 leading-6 text-slate-900">{step.recommendedResource}</td>
                               </tr>
                             ))}
                           </tbody>
@@ -423,8 +423,8 @@ export default function SkillsRoadmapPortal({
                       </div>
                     </div>
 
-                    <div className="rounded-2xl border border-slate-200 bg-[#15233d] p-4 dark:border-slate-700 dark:bg-slate-900">
-                      <h3 className="text-base font-semibold text-white dark:text-slate-100">Recommended Learning Resources</h3>
+                    <div className="rounded-2xl border border-slate-200 bg-white p-4">
+                      <h3 className="text-base font-semibold text-slate-900">Recommended Learning Resources</h3>
                       <div className="mt-3 flex flex-wrap gap-2">
                         {RESOURCE_TABS.map((tab) => (
                           <button
@@ -440,7 +440,7 @@ export default function SkillsRoadmapPortal({
                             className={`rounded-full border px-4 py-2 text-sm font-semibold transition ${
                               selectedTab === tab
                                 ? "border-blue-600 bg-blue-600 text-white"
-                                : "border-slate-300 bg-[#15233d] text-white hover:bg-[#15233d] dark:border-slate-600 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+                                : "border-slate-300 bg-white text-slate-900 hover:bg-white"
                             }`}
                           >
                             {tab}
@@ -455,13 +455,13 @@ export default function SkillsRoadmapPortal({
                             href={resource.url}
                             target="_blank"
                             rel="nofollow sponsored noopener noreferrer"
-                            className="rounded-2xl border border-slate-200 bg-[#15233d] p-4 transition hover:border-blue-300 hover:bg-[#15233d] dark:border-slate-700 dark:bg-slate-800 dark:hover:border-blue-500 dark:hover:bg-slate-700"
+                            className="rounded-2xl border border-slate-200 bg-white p-4 transition hover:border-blue-300 hover:bg-white"
                           >
-                            <p className="text-xs font-semibold uppercase tracking-wide text-slate-300 dark:text-slate-300">
+                            <p className="text-xs font-semibold uppercase tracking-wide text-slate-700">
                               {resource.provider}
                             </p>
-                            <p className="mt-1 text-sm font-semibold text-white dark:text-slate-100">{resource.title}</p>
-                            <p className="mt-2 inline-flex rounded-full border border-slate-300 bg-[#15233d] px-2 py-0.5 text-xs font-semibold text-white dark:border-slate-600 dark:bg-slate-900 dark:text-slate-300">
+                            <p className="mt-1 text-sm font-semibold text-slate-900">{resource.title}</p>
+                            <p className="mt-2 inline-flex rounded-full border border-slate-300 bg-white px-2 py-0.5 text-xs font-semibold text-slate-900">
                               {resource.level}
                             </p>
                             <span className="mt-3 inline-flex rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white">
@@ -474,20 +474,20 @@ export default function SkillsRoadmapPortal({
                       <div className="mt-5 overflow-x-auto">
                         <table className="min-w-[760px] border-collapse text-left text-sm">
                           <thead>
-                            <tr className="bg-slate-100 text-white dark:bg-slate-800 dark:text-slate-300">
-                              <th className="border border-slate-200 px-3 py-2.5 font-semibold dark:border-slate-700/70">#</th>
-                              <th className="border border-slate-200 px-3 py-2.5 font-semibold dark:border-slate-700/70">Course</th>
-                              <th className="border border-slate-200 px-3 py-2.5 font-semibold dark:border-slate-700/70">Level</th>
-                              <th className="border border-slate-200 px-3 py-2.5 font-semibold dark:border-slate-700/70">Action</th>
+                            <tr className="bg-slate-100 text-slate-900">
+                              <th className="border border-slate-200 px-3 py-2.5 font-semibold">#</th>
+                              <th className="border border-slate-200 px-3 py-2.5 font-semibold">Course</th>
+                              <th className="border border-slate-200 px-3 py-2.5 font-semibold">Level</th>
+                              <th className="border border-slate-200 px-3 py-2.5 font-semibold">Action</th>
                             </tr>
                           </thead>
                           <tbody>
                             {selectedResources.map((resource, resourceIndex) => (
                               <tr key={`${roadmap.id}-${selectedTab}-table-${resource.title}`} className="odd:bg-white even:bg-slate-50/70">
-                                <td className="border border-slate-200 px-3 py-2.5 font-semibold leading-6 text-white dark:border-slate-700/70 dark:text-slate-300">{resourceIndex + 1}</td>
-                                <td className="border border-slate-200 px-3 py-2.5 leading-6 text-white dark:border-slate-700/70 dark:text-slate-300">{resource.title}</td>
-                                <td className="border border-slate-200 px-3 py-2.5 leading-6 text-white dark:border-slate-700/70 dark:text-slate-300">{resource.level}</td>
-                                <td className="border border-slate-200 px-3 py-2.5 dark:border-slate-700/70">
+                                <td className="border border-slate-200 px-3 py-2.5 font-semibold leading-6 text-slate-900">{resourceIndex + 1}</td>
+                                <td className="border border-slate-200 px-3 py-2.5 leading-6 text-slate-900">{resource.title}</td>
+                                <td className="border border-slate-200 px-3 py-2.5 leading-6 text-slate-900">{resource.level}</td>
+                                <td className="border border-slate-200 px-3 py-2.5">
                                   <a
                                     href={resource.url}
                                     target="_blank"
@@ -504,13 +504,13 @@ export default function SkillsRoadmapPortal({
                       </div>
                     </div>
 
-                    <div className="rounded-2xl border border-slate-200 bg-[#15233d] p-4 dark:border-slate-700 dark:bg-slate-900">
-                      <h3 className="text-base font-semibold text-white dark:text-slate-100">Final Capstone Project</h3>
+                    <div className="rounded-2xl border border-slate-200 bg-white p-4">
+                      <h3 className="text-base font-semibold text-slate-900">Final Capstone Project</h3>
                       <div className="mt-3 grid gap-2 sm:grid-cols-2">
                         {roadmap.practiceProjects.map((project) => (
                           <div
                             key={`${roadmap.id}-${project}`}
-                            className="rounded-xl border border-indigo-200 bg-[#15233d] px-3 py-2 text-sm font-medium text-indigo-900 dark:border-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-200"
+                            className="rounded-xl border border-indigo-200 bg-white px-3 py-2 text-sm font-medium text-indigo-900"
                           >
                             {project}
                           </div>
@@ -525,11 +525,11 @@ export default function SkillsRoadmapPortal({
         </div>
       </section>
 
-      <section className="rounded-3xl border border-emerald-200 bg-gradient-to-r from-emerald-50 via-white to-cyan-50 p-6 shadow-sm sm:p-8 dark:border-emerald-700 dark:from-emerald-900/30 dark:via-slate-900 dark:to-cyan-900/30">
+      <section className="rounded-3xl border border-emerald-200 bg-gradient-to-r from-emerald-50 via-white to-cyan-50 p-6 shadow-sm sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h2 className="text-2xl font-bold text-white dark:text-slate-100">Become AI Driven</h2>
-            <p className="mt-2 text-sm leading-7 text-white dark:text-slate-300">
+            <h2 className="text-2xl font-bold text-slate-900">Become AI Driven</h2>
+            <p className="mt-2 text-sm leading-7 text-slate-900">
               Pick your role, start with beginner milestones, and move to capstone delivery with a portfolio-ready roadmap.
             </p>
           </div>
@@ -542,18 +542,18 @@ export default function SkillsRoadmapPortal({
         </div>
       </section>
 
-      <section id="seo-content" className="scroll-mt-24 space-y-5 rounded-3xl border border-slate-200 bg-[#15233d] p-6 shadow-sm sm:p-8 dark:border-slate-700 dark:bg-slate-900">
+      <section id="seo-content" className="scroll-mt-24 space-y-5 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
         <div>
-          <h2 className="text-2xl font-bold text-white sm:text-3xl dark:text-slate-100">AI career guidance</h2>
-          <p className="mt-2 text-sm leading-7 text-white dark:text-slate-300">
+          <h2 className="text-2xl font-bold text-slate-900 sm:text-3xl">AI career guidance</h2>
+          <p className="mt-2 text-sm leading-7 text-slate-900">
             Use this educational guidance to understand role transitions and choose a roadmap that matches your current baseline.
           </p>
         </div>
 
         {seoSections.map((section) => (
-          <details key={section.id} className="rounded-2xl border border-slate-200 bg-[#15233d] p-5 dark:border-slate-700 dark:bg-slate-800">
-            <summary className="cursor-pointer text-lg font-semibold text-white dark:text-slate-100">{section.title}</summary>
-            <div className="mt-3 space-y-4 text-sm leading-8 text-white dark:text-slate-300">
+          <details key={section.id} className="rounded-2xl border border-slate-200 bg-white p-5">
+            <summary className="cursor-pointer text-lg font-semibold text-slate-900">{section.title}</summary>
+            <div className="mt-3 space-y-4 text-sm leading-8 text-slate-900">
               {section.paragraphs.map((paragraph) => (
                 <p key={`${section.id}-${paragraph.slice(0, 24)}`}>{paragraph}</p>
               ))}
@@ -562,9 +562,9 @@ export default function SkillsRoadmapPortal({
         ))}
       </section>
 
-      <section className="rounded-3xl border border-blue-200 bg-gradient-to-br from-blue-50 via-white to-indigo-50 p-6 shadow-sm sm:p-8 dark:border-blue-700 dark:from-blue-900/30 dark:via-slate-900 dark:to-indigo-900/30">
-        <h2 className="text-2xl font-bold text-white dark:text-slate-100">Related guides</h2>
-        <p className="mt-2 text-sm leading-7 text-white dark:text-slate-300">
+      <section className="rounded-3xl border border-blue-200 bg-gradient-to-br from-blue-50 via-white to-indigo-50 p-6 shadow-sm sm:p-8">
+        <h2 className="text-2xl font-bold text-slate-900">Related guides</h2>
+        <p className="mt-2 text-sm leading-7 text-slate-900">
           Explore more educational resources and guidance pages.
         </p>
         <div className="mt-4 flex flex-wrap gap-3">
@@ -583,13 +583,13 @@ export default function SkillsRoadmapPortal({
         </div>
       </section>
 
-      <section id="faq" className="scroll-mt-24 rounded-3xl border border-slate-200 bg-[#15233d] p-6 shadow-sm sm:p-8 dark:border-slate-700 dark:bg-slate-900">
-        <h2 className="text-2xl font-bold text-white dark:text-slate-100">Frequently Asked Questions</h2>
+      <section id="faq" className="scroll-mt-24 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+        <h2 className="text-2xl font-bold text-slate-900">Frequently Asked Questions</h2>
         <div className="mt-5 space-y-3">
           {faqItems.map((item) => (
-            <details key={item.question} className="rounded-2xl border border-slate-200 bg-[#15233d] p-4 dark:border-slate-700 dark:bg-slate-800">
-              <summary className="cursor-pointer text-base font-semibold text-white dark:text-slate-100">{item.question}</summary>
-              <p className="mt-2 text-sm leading-7 text-white dark:text-slate-300">{item.answer}</p>
+            <details key={item.question} className="rounded-2xl border border-slate-200 bg-white p-4">
+              <summary className="cursor-pointer text-base font-semibold text-slate-900">{item.question}</summary>
+              <p className="mt-2 text-sm leading-7 text-slate-900">{item.answer}</p>
             </details>
           ))}
         </div>

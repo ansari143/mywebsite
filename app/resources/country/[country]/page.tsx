@@ -75,44 +75,44 @@ export default async function CountryResourcePage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
 
-      <section className="rounded-3xl border border-slate-700 bg-[#0b1220] p-6 shadow-sm sm:p-8 lg:p-10">
+      <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 lg:p-10">
         <Link
           href="/resources"
-          className="inline-flex text-sm font-semibold text-blue-300 hover:text-blue-200 hover:underline"
+          className="inline-flex text-sm font-semibold text-blue-800 hover:text-blue-800 hover:underline"
         >
           ← Back to Resources
         </Link>
 
         <div className="mt-5 max-w-4xl">
-          <span className="inline-flex rounded-full border border-blue-500 bg-blue-950/60 px-3 py-1 text-sm font-semibold text-blue-200">
+          <span className="inline-flex rounded-full border border-blue-500 bg-blue-50 px-3 py-1 text-sm font-semibold text-blue-800">
             {item.flag} {item.name} Resource Hub
           </span>
 
-          <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+          <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
             {item.heroTitle}
           </h1>
 
-          <p className="mt-5 text-base leading-8 text-slate-300 sm:text-lg">
+          <p className="mt-5 text-base leading-8 text-slate-700 sm:text-lg">
             {item.description}
           </p>
         </div>
       </section>
 
       <section className="grid gap-6 lg:grid-cols-[1.5fr,1fr]">
-        <div className="rounded-3xl border border-slate-700 bg-[#111827] p-6 shadow-sm sm:p-8">
-          <h2 className="text-2xl font-bold text-white">Overview</h2>
+        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+          <h2 className="text-2xl font-bold text-slate-900">Overview</h2>
 
-          <div className="mt-4 space-y-4 text-sm leading-7 text-slate-300 sm:text-base">
+          <div className="mt-4 space-y-4 text-sm leading-7 text-slate-700 sm:text-base">
             {item.overview.map((paragraph) => (
-              <p key={paragraph} className="text-slate-300">
+              <p key={paragraph} className="text-slate-700">
                 {paragraph}
               </p>
             ))}
           </div>
         </div>
 
-        <div className="rounded-3xl border border-slate-700 bg-[#0b1220] p-6 shadow-sm sm:p-8">
-          <h2 className="text-2xl font-bold text-white">
+        <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+          <h2 className="text-2xl font-bold text-slate-900">
             Why students explore {item.name}
           </h2>
 
@@ -120,11 +120,11 @@ export default async function CountryResourcePage({ params }: Props) {
             {item.highlights.map((highlight) => (
               <li
                 key={highlight}
-                className="rounded-2xl border border-slate-700 bg-slate-800/70 p-4"
+                className="rounded-2xl border border-slate-200 bg-slate-50 p-4"
               >
                 <div className="flex gap-3">
                   <span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-blue-500" />
-                  <span className="text-slate-300">{highlight}</span>
+                  <span className="text-slate-700">{highlight}</span>
                 </div>
               </li>
             ))}
@@ -132,14 +132,14 @@ export default async function CountryResourcePage({ params }: Props) {
         </div>
       </section>
 
-      <section className="rounded-3xl border border-slate-700 bg-[#111827] p-6 shadow-sm sm:p-8">
+      <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h2 className="text-2xl font-bold text-white">
+            <h2 className="text-2xl font-bold text-slate-900">
               Popular resource topics
             </h2>
 
-            <p className="mt-2 text-sm leading-6 text-slate-300 sm:text-base">
+            <p className="mt-2 text-sm leading-6 text-slate-700 sm:text-base">
               Use country-specific pages so visitors can find study, visa,
               scholarship, and work guidance faster.
             </p>
@@ -147,7 +147,7 @@ export default async function CountryResourcePage({ params }: Props) {
 
           <Link
             href="/study-abroad"
-            className="text-sm font-semibold text-blue-300 hover:text-blue-200 hover:underline"
+            className="text-sm font-semibold text-blue-800 hover:text-blue-800 hover:underline"
           >
             Explore full study abroad section →
           </Link>
@@ -158,17 +158,17 @@ export default async function CountryResourcePage({ params }: Props) {
             <Link
               key={topic.slug}
               href={`/resources/country/${item.slug}/${topic.slug}`}
-              className="rounded-2xl border border-slate-700 bg-[#0b1220] p-5 transition hover:-translate-y-1 hover:border-blue-500"
+              className="rounded-2xl border border-slate-200 bg-white p-5 transition hover:-translate-y-1 hover:border-blue-500"
             >
-              <h3 className="text-lg font-semibold text-white">
+              <h3 className="text-lg font-semibold text-slate-900">
                 {topic.label}
               </h3>
 
-              <p className="mt-2 text-sm leading-7 text-slate-300">
+              <p className="mt-2 text-sm leading-7 text-slate-700">
                 {topic.short}
               </p>
 
-              <div className="mt-4 text-sm font-semibold text-blue-300">
+              <div className="mt-4 text-sm font-semibold text-blue-800">
                 Open guide →
               </div>
             </Link>
@@ -176,10 +176,10 @@ export default async function CountryResourcePage({ params }: Props) {
         </div>
       </section>
 
-      <section className="rounded-3xl border border-amber-700 bg-amber-950/40 p-6 shadow-sm sm:p-8">
-        <h2 className="text-xl font-bold text-white">Important note</h2>
+      <section className="rounded-3xl border border-amber-200 bg-amber-50 p-6 shadow-sm sm:p-8">
+        <h2 className="text-xl font-bold text-slate-900">Important note</h2>
 
-        <div className="mt-3 space-y-3 text-sm leading-7 text-slate-300">
+        <div className="mt-3 space-y-3 text-sm leading-7 text-slate-700">
           <p>
             Country requirements can change. Tuition, visa rules, scholarships,
             work rights, living costs, and program eligibility should always be

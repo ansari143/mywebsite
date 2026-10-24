@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { accentFor } from "@/lib/categoryAccent";
 import type { Metadata } from "next";
 import { practiceCategories, practiceSets } from "@/data/practiceTests";
 
@@ -35,20 +36,27 @@ const faqs = [
 export default function PracticeTestsHubPage() {
   const renderCard = (category: (typeof practiceCategories)[number]) => {
     const count = practiceSets.filter((item) => item.category === category.slug).length;
+    const accent = accentFor(category.slug);
 
     return (
       <div
         key={category.slug}
-        className="site-card"
+        className="site-card relative overflow-hidden"
       >
-        <h3 className="text-xl font-bold text-slate-900">{category.title}</h3>
+        <div aria-hidden="true" className={`absolute inset-x-0 top-0 h-1.5 ${accent.bar}`} />
+        <div className="flex items-center gap-3">
+          <span aria-hidden="true" className={`flex h-11 w-11 items-center justify-center rounded-xl text-2xl ${accent.tile}`}>
+            {accent.icon}
+          </span>
+          <h3 className="text-xl font-bold text-slate-900">{category.title}</h3>
+        </div>
 
         <p className="mt-3 text-sm leading-7 text-slate-600">
           {category.description}
         </p>
 
         <div className="mt-4 flex flex-wrap gap-2 text-sm">
-          <span className="rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-blue-800">
+          <span className={`rounded-full border px-3 py-1 ${accent.chip}`}>
             {count} practice set{count > 1 ? "s" : ""}
           </span>
 

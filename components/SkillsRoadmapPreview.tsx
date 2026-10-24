@@ -100,7 +100,7 @@ export default function SkillsRoadmapPreview() {
               </div>
 
               {index < roadmapSteps.length - 1 && (
-                <span className="hidden text-slate-300 lg:block">→</span>
+                <span className="hidden text-slate-700 lg:block">→</span>
               )}
             </div>
 
