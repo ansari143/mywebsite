@@ -2665,8 +2665,8 @@ export const practiceSets: PracticeSet[] = [
       "Advanced cabin crew scenario practice for service recovery, escalation judgment, and interview pressure rounds.",
     examType: "Aviation Cabin Crew",
     level: "advanced",
-    questionCount: 8,
-    estimatedMinutes: 16,
+    questionCount: 15,
+    estimatedMinutes: 18,
     seoTitle:
       "Cabin Crew Advanced Practice Questions - Set 3 | Nishaglobal Education",
     seoDescription:
@@ -2793,6 +2793,69 @@ export const practiceSets: PracticeSet[] = [
         "career strategy",
         "medium"
       ),
+      createQuestion(
+        "aviation-cc3-9",
+        "A passenger with a nut allergy asks if the meal is safe. What should you do?",
+        ["Share the ingredient information you have, avoid promising it is nut-free, and follow the airline's allergy procedure", "Tell them all meals are nut-free", "Tell them to avoid eating for the whole flight", "Ignore the question because it is the caterer's job"],
+        "A",
+        "Crew should not guarantee a meal is allergen-free. They share the information they have and follow the airline's allergy procedure.",
+        "medical",
+        "medium"
+      ),
+      createQuestion(
+        "aviation-cc3-10",
+        "A passenger faints in the aisle. What is the right first action?",
+        ["Check them, give first aid as trained and alert the senior crew member", "Wait to see if they wake up on their own", "Ask other passengers to carry them to their seat", "Continue the service and check later"],
+        "A",
+        "Crew are trained in first aid. They assess the passenger, act straight away and inform the senior crew, who can ask for medical help on board or from the ground.",
+        "medical",
+        "medium"
+      ),
+      createQuestion(
+        "aviation-cc3-11",
+        "Before take-off, a passenger in an exit row refuses to put their bag in the overhead locker. What should you do?",
+        ["Explain that the exit row must be kept clear for safety, and involve the senior crew if they still refuse", "Let them keep it under their feet", "Move the bag without speaking to them", "Leave it, as take-off is soon"],
+        "A",
+        "Exit rows must be clear so an evacuation is not blocked. If a passenger will not comply, senior crew and the captain decide what happens next.",
+        "exits",
+        "medium"
+      ),
+      createQuestion(
+        "aviation-cc3-12",
+        "A passenger moves to an empty exit row seat without asking. What should you do?",
+        ["Check they meet the exit row requirements and brief them, or ask them to return to their seat", "Let them stay because the seat is empty", "Ask them to pay later", "Move another passenger there instead"],
+        "A",
+        "Exit row passengers must meet the airline's requirements and receive a briefing, so crew must check before anyone sits there.",
+        "exits",
+        "medium"
+      ),
+      createQuestion(
+        "aviation-cc3-13",
+        "A passenger who has had several drinks asks for another and is becoming loud. The best response is:",
+        ["Politely refuse more alcohol, offer a soft drink or water, and inform the senior crew", "Serve one more to keep them calm", "Ask a nearby passenger to watch them", "Ignore them until they stop"],
+        "A",
+        "Crew should not serve passengers who appear intoxicated. Refusing politely and informing senior crew prevents a bigger problem later.",
+        "disruptive passengers",
+        "medium"
+      ),
+      createQuestion(
+        "aviation-cc3-14",
+        "Your first meal choice runs out before you reach a passenger. What is the best service recovery?",
+        ["Apologise, explain the options available and make the alternative sound appealing", "Tell them they should have booked earlier", "Say nothing and serve the alternative", "Offer them a meal from the crew supply without asking the senior crew"],
+        "A",
+        "A sincere apology and a positive offer usually keep the passenger satisfied, even when their first choice is not available.",
+        "service recovery",
+        "easy"
+      ),
+      createQuestion(
+        "aviation-cc3-15",
+        "An elderly passenger cannot lift a heavy bag into the overhead locker. What should you do?",
+        ["Help safely, using proper lifting, or find another place for the bag", "Lift it quickly with one arm", "Tell them they should not have brought it", "Leave it in the aisle"],
+        "A",
+        "Crew help passengers but must avoid injuring themselves. If a bag is too heavy, it can be placed elsewhere or checked in.",
+        "service",
+        "easy"
+      ),
     ],
   },
   {
@@ -2804,8 +2867,8 @@ export const practiceSets: PracticeSet[] = [
       "Advanced interview-round set with judgment, communication depth, and multi-passenger scenario analysis.",
     examType: "Aviation Cabin Crew",
     level: "advanced",
-    questionCount: 8,
-    estimatedMinutes: 17,
+    questionCount: 15,
+    estimatedMinutes: 18,
     seoTitle:
       "Cabin Crew Advanced Mock Interview Set 4 | Nishaglobal Education",
     seoDescription:
@@ -2932,6 +2995,69 @@ export const practiceSets: PracticeSet[] = [
         "career strategy",
         "hard"
       ),
+      createQuestion(
+        "aviation-cc4-9",
+        "In interviews, the STAR method stands for:",
+        ["Situation, Task, Action, Result", "Skills, Training, Attitude, Results", "Speak, Think, Act, Reflect", "Service, Teamwork, Accuracy, Respect"],
+        "A",
+        "STAR helps you tell a clear story: the situation, your task, what you did, and the result.",
+        "interview",
+        "easy"
+      ),
+      createQuestion(
+        "aviation-cc4-10",
+        "In a cabin crew group exercise, assessors are mainly looking for candidates who:",
+        ["Listen, include others and contribute ideas", "Speak the most", "Agree with everyone", "Finish the task alone"],
+        "A",
+        "Cabin crew work as a team. Assessors watch how you communicate and cooperate, not just who talks most.",
+        "assessment",
+        "medium"
+      ),
+      createQuestion(
+        "aviation-cc4-11",
+        "Why do many airlines include a reach test in cabin crew assessments?",
+        ["To check you can reach safety equipment stored in overhead areas", "To measure your weight", "To test your fitness for long flights", "To check your uniform size"],
+        "A",
+        "Safety equipment is stored in overhead lockers, so crew must be able to reach it quickly.",
+        "assessment",
+        "medium"
+      ),
+      createQuestion(
+        "aviation-cc4-12",
+        "Why do some airlines ask cabin crew candidates about their swimming ability?",
+        ["Crew may need to help passengers in a water evacuation", "Crew must swim to the aircraft", "For hotel pool rules", "It is part of the grooming check"],
+        "A",
+        "Training includes water evacuation (ditching) procedures, so some airlines set a swimming requirement.",
+        "assessment",
+        "medium"
+      ),
+      createQuestion(
+        "aviation-cc4-13",
+        "You are unsure if a visible tattoo meets an airline's appearance rules. What should you do?",
+        ["Check that airline's published appearance policy before applying", "Assume every airline has the same rules", "Hide it on the day and hope", "Do not apply to any airline"],
+        "A",
+        "Appearance rules differ between airlines, so check the specific airline's policy.",
+        "grooming",
+        "easy"
+      ),
+      createQuestion(
+        "aviation-cc4-14",
+        "Three call bells ring at once. One passenger reports feeling unwell. Who do you go to first?",
+        ["The passenger feeling unwell", "The one nearest the galley", "The one who rang first", "The one in the most expensive seat"],
+        "A",
+        "Safety and medical needs come first. You can acknowledge the others and come back to them.",
+        "priorities",
+        "easy"
+      ),
+      createQuestion(
+        "aviation-cc4-15",
+        "In an interview, you are asked something you do not know. The best response is:",
+        ["Say honestly that you are not sure, and explain how you would find out", "Make up a confident answer", "Stay silent until they move on", "Change the subject"],
+        "A",
+        "Honesty and a sensible plan show the judgment airlines want on board.",
+        "interview",
+        "easy"
+      ),
     ],
   },
   {
@@ -2943,7 +3069,7 @@ export const practiceSets: PracticeSet[] = [
       "Final advanced cabin crew mock set for interview mastery, communication precision, and difficult scenario readiness.",
     examType: "Aviation Cabin Crew",
     level: "advanced",
-    questionCount: 8,
+    questionCount: 15,
     estimatedMinutes: 18,
     seoTitle:
       "Cabin Crew Final Mock Set 5 | Nishaglobal Education",
@@ -3071,6 +3197,69 @@ export const practiceSets: PracticeSet[] = [
         "interview strategy",
         "medium"
       ),
+      createQuestion(
+        "aviation-cc5-9",
+        "Who has final authority on board an aircraft?",
+        ["The captain", "The senior cabin crew member", "The airline's station manager", "The most senior passenger"],
+        "A",
+        "The captain (pilot in command) is responsible for the safety of the aircraft and everyone on board.",
+        "authority",
+        "easy"
+      ),
+      createQuestion(
+        "aviation-cc5-10",
+        "A passenger threatens a crew member. What should the crew do?",
+        ["Follow the airline's disruptive passenger procedure and inform the captain", "Argue back to show authority", "Ignore it if it stops", "Ask other passengers to deal with it"],
+        "A",
+        "Threats are taken seriously. Crew follow procedure, inform the captain, and the passenger may be met by police on arrival.",
+        "disruptive passengers",
+        "medium"
+      ),
+      createQuestion(
+        "aviation-cc5-11",
+        "What is the main purpose of the pre-flight crew briefing?",
+        ["To review safety duties, roles, the service plan and any special passengers", "To choose meal breaks", "To check uniforms only", "To meet the passengers"],
+        "A",
+        "The briefing makes sure every crew member knows their role, including safety duties and passengers needing assistance.",
+        "teamwork",
+        "medium"
+      ),
+      createQuestion(
+        "aviation-cc5-12",
+        "Crew Resource Management (CRM) is about:",
+        ["Teamwork and communication between crew to improve safety", "Managing the catering stock", "Booking crew hotels", "Handling passenger complaints"],
+        "A",
+        "CRM trains crew and pilots to communicate clearly and speak up, which helps prevent errors.",
+        "teamwork",
+        "medium"
+      ),
+      createQuestion(
+        "aviation-cc5-13",
+        "Why do aviation rules limit crew duty hours and require rest?",
+        ["Tired crew are less alert, which affects safety", "To reduce salary costs", "So crew can shop at destinations", "Because aircraft need cleaning"],
+        "A",
+        "Fatigue slows reactions and judgment, so rest rules protect safety.",
+        "fatigue",
+        "easy"
+      ),
+      createQuestion(
+        "aviation-cc5-14",
+        "A good answer to \"Tell me about yourself\" in a cabin crew interview is:",
+        ["A short summary of relevant experience and strengths, ending with why you want the role", "Your full life story", "A list of your hobbies only", "Your salary expectations"],
+        "A",
+        "Keep it to about a minute and link your experience to the job.",
+        "interview",
+        "easy"
+      ),
+      createQuestion(
+        "aviation-cc5-15",
+        "A passenger who needs help in an emergency is on board. Who should know?",
+        ["The crew members responsible for that area, briefed before departure", "Only the captain", "No one, to protect privacy", "Every passenger in the cabin"],
+        "A",
+        "The crew who will help need to know in advance so they can plan, and the passenger is told what to expect.",
+        "special passengers",
+        "medium"
+      ),
     ],
   },
   {
@@ -3082,8 +3271,8 @@ export const practiceSets: PracticeSet[] = [
       "Advanced ground staff practice for queue pressure, escalation quality, and interview situation handling.",
     examType: "Aviation Ground Staff",
     level: "advanced",
-    questionCount: 8,
-    estimatedMinutes: 16,
+    questionCount: 15,
+    estimatedMinutes: 18,
     seoTitle:
       "Ground Staff Advanced Practice Set 3 | Nishaglobal Education",
     seoDescription:
@@ -3210,6 +3399,69 @@ export const practiceSets: PracticeSet[] = [
         "career strategy",
         "medium"
       ),
+      createQuestion(
+        "aviation-gs3-9",
+        "A passenger arrives after check-in has closed. What should you do?",
+        ["Explain the check-in deadline and refer them to a supervisor or rebooking options", "Check them in anyway", "Tell them to run to the gate", "Ignore them"],
+        "A",
+        "Check-in deadlines allow time for security, baggage and boarding. Staff follow policy and help with the next options.",
+        "check-in",
+        "easy"
+      ),
+      createQuestion(
+        "aviation-gs3-10",
+        "A checked bag is very heavy. Why do many airlines set a maximum weight for a single bag, often 32 kg?",
+        ["To protect baggage handlers from injury", "To save fuel only", "Because bags cannot be scanned over that weight", "To sell more tickets"],
+        "A",
+        "Heavy single items injure handlers, so many airlines ask passengers to repack or split very heavy bags.",
+        "baggage",
+        "medium"
+      ),
+      createQuestion(
+        "aviation-gs3-11",
+        "At check-in, a passenger says there is a power bank in their checked bag. What should happen?",
+        ["Ask them to remove it and carry it in their cabin bag", "Accept the bag", "Remove the power bank and keep it", "Tape the bag closed"],
+        "A",
+        "Spare lithium batteries and power banks must travel in the cabin, not in checked bags, because of the fire risk.",
+        "dangerous goods",
+        "medium"
+      ),
+      createQuestion(
+        "aviation-gs3-12",
+        "The name on the ticket does not match the passport. What should you do?",
+        ["Do not complete check-in and follow the airline's name correction process with a supervisor", "Check them in if the photo matches", "Change the name yourself", "Ask them to come back tomorrow"],
+        "A",
+        "Names must match the travel document. Airlines have specific rules for corrections.",
+        "documents",
+        "medium"
+      ),
+      createQuestion(
+        "aviation-gs3-13",
+        "Why must check-in staff confirm that passengers have the right visa for their destination?",
+        ["Passengers without valid documents may be refused entry, and airlines can be fined and must fly them back", "To collect visa fees", "Because visas show the seat number", "It is not their job"],
+        "A",
+        "Airlines are responsible for carrying properly documented passengers, so document checks protect the passenger and the airline.",
+        "documents",
+        "medium"
+      ),
+      createQuestion(
+        "aviation-gs3-14",
+        "You see an unattended bag in the terminal. What should you do?",
+        ["Do not touch it, and report it to security straight away", "Take it to lost property", "Open it to find the owner", "Move it out of the way"],
+        "A",
+        "Unattended bags are treated as a possible security risk, so staff report them and do not handle them.",
+        "security",
+        "easy"
+      ),
+      createQuestion(
+        "aviation-gs3-15",
+        "A passenger asks for wheelchair assistance at check-in. What should you do?",
+        ["Confirm what help they need and arrange it through the airline's assistance process", "Tell them to ask at the gate", "Push them yourself without telling anyone", "Say it must be booked online"],
+        "A",
+        "Assistance is recorded on the booking so every team along the journey knows what is needed.",
+        "special assistance",
+        "easy"
+      ),
     ],
   },
   {
@@ -3221,8 +3473,8 @@ export const practiceSets: PracticeSet[] = [
       "Advanced mock set for interview finals with complex queue, service, and policy communication decisions.",
     examType: "Aviation Ground Staff",
     level: "advanced",
-    questionCount: 8,
-    estimatedMinutes: 17,
+    questionCount: 15,
+    estimatedMinutes: 18,
     seoTitle:
       "Ground Staff Advanced Mock Interview Set 4 | Nishaglobal Education",
     seoDescription:
@@ -3349,6 +3601,69 @@ export const practiceSets: PracticeSet[] = [
         "interview strategy",
         "easy"
       ),
+      createQuestion(
+        "aviation-gs4-9",
+        "A flight is overbooked. What do airlines usually do first?",
+        ["Ask for volunteers to take a later flight in exchange for agreed benefits", "Remove the last passengers to check in", "Cancel the flight", "Ask crew to stand"],
+        "A",
+        "Most airlines look for volunteers before refusing anyone boarding. Compensation rules depend on the airline and country.",
+        "boarding",
+        "medium"
+      ),
+      createQuestion(
+        "aviation-gs4-10",
+        "A passenger misses their connection because the first flight was late. What should you do?",
+        ["Rebook them on the next available option and explain what care the airline provides", "Tell them to buy a new ticket", "Send them to another airline's desk", "Ask them to wait at the gate"],
+        "A",
+        "When the airline's delay causes a missed connection, staff rebook and explain the support available under airline policy and local rules.",
+        "disruption",
+        "medium"
+      ),
+      createQuestion(
+        "aviation-gs4-11",
+        "The departure gate changes. What is the best way to inform passengers?",
+        ["Announce the old and new gate clearly, update screens and redirect passengers", "Only update the screens", "Tell passengers who ask", "Wait until boarding time"],
+        "A",
+        "Clear announcements and updated screens reduce missed flights and crowding.",
+        "boarding",
+        "easy"
+      ),
+      createQuestion(
+        "aviation-gs4-12",
+        "In airline systems, SSR stands for:",
+        ["Special Service Request", "Seat Selection Record", "Security Screening Report", "Standby Seat Reservation"],
+        "A",
+        "SSRs record needs such as wheelchairs, special meals or unaccompanied minors on the booking.",
+        "codes",
+        "medium"
+      ),
+      createQuestion(
+        "aviation-gs4-13",
+        "The SSR code WCHR means the passenger:",
+        ["Needs a wheelchair for long distances but can manage steps and walk to their seat", "Cannot walk at all", "Is travelling with their own wheelchair only", "Needs a stretcher"],
+        "A",
+        "WCHR passengers need help over distances such as the terminal, but can climb steps and move in the cabin.",
+        "codes",
+        "hard"
+      ),
+      createQuestion(
+        "aviation-gs4-14",
+        "Which passengers are usually invited to board first?",
+        ["Passengers needing assistance and families with young children", "Passengers with the most luggage", "Passengers at the back of the queue", "Passengers who arrived last"],
+        "A",
+        "Early boarding gives extra time to those who need it, which keeps boarding smooth for everyone.",
+        "boarding",
+        "easy"
+      ),
+      createQuestion(
+        "aviation-gs4-15",
+        "A checked-in passenger does not board an international flight. What usually happens to their checked bag?",
+        ["It is removed from the aircraft before departure", "It flies anyway", "It is sent on the next flight", "It is given to lost property"],
+        "A",
+        "Security rules require that bags do not travel without the passenger who checked them, so the bag is offloaded.",
+        "security",
+        "medium"
+      ),
     ],
   },
   {
@@ -3360,7 +3675,7 @@ export const practiceSets: PracticeSet[] = [
       "Final advanced ground staff readiness set for high-pressure customer scenarios and final interview decision rounds.",
     examType: "Aviation Ground Staff",
     level: "advanced",
-    questionCount: 8,
+    questionCount: 15,
     estimatedMinutes: 18,
     seoTitle:
       "Ground Staff Final Mock Set 5 | Nishaglobal Education",
@@ -3488,6 +3803,69 @@ export const practiceSets: PracticeSet[] = [
         "mock preparation",
         "medium"
       ),
+      createQuestion(
+        "aviation-gs5-9",
+        "Airline staff use Timatic to:",
+        ["Check passport, visa and health entry requirements for a destination", "Book hotel rooms", "Track baggage", "Plan crew rosters"],
+        "A",
+        "Timatic is the database airlines use to check what travel documents a passenger needs.",
+        "documents",
+        "medium"
+      ),
+      createQuestion(
+        "aviation-gs5-10",
+        "A passenger's passport has expired. Can they travel on an international flight?",
+        ["No, they need a valid travel document", "Yes, if it expired recently", "Yes, with a photocopy", "Yes, if they have a return ticket"],
+        "A",
+        "An expired passport is not a valid travel document for international travel.",
+        "documents",
+        "easy"
+      ),
+      createQuestion(
+        "aviation-gs5-11",
+        "Some countries require a passport to be valid for several months beyond the stay. How should staff check this?",
+        ["Check the destination's entry rules, for example in Timatic", "Assume six months for every country", "Ask the passenger", "Only check the expiry date"],
+        "A",
+        "Rules differ by destination, so staff check the official requirements rather than guessing.",
+        "documents",
+        "medium"
+      ),
+      createQuestion(
+        "aviation-gs5-12",
+        "A bag tag shows the wrong destination code. What should you do?",
+        ["Remove it and re-tag the bag before it goes to the baggage system", "Leave it, as the passenger knows where they are going", "Write the right code on the bag", "Send it and inform the destination"],
+        "A",
+        "The tag routes the bag. A wrong code sends it to the wrong airport.",
+        "baggage",
+        "easy"
+      ),
+      createQuestion(
+        "aviation-gs5-13",
+        "After a cancellation, a passenger demands a hotel. You are not sure what they are entitled to. What should you do?",
+        ["Explain what you know, check the policy with a supervisor, and do not promise what you cannot give", "Promise a hotel to calm them", "Tell them nothing can be done", "Send them to another airline"],
+        "A",
+        "Entitlements depend on the airline and country rules. Clear, honest updates build trust.",
+        "disruption",
+        "medium"
+      ),
+      createQuestion(
+        "aviation-gs5-14",
+        "A passenger asks about liquids in hand luggage. What is the best answer?",
+        ["Explain the security rules at that airport, which often limit liquid containers to 100 ml", "Say there are no limits", "Tell them to pack everything in hand luggage", "Say rules are the same everywhere"],
+        "A",
+        "Liquid rules depend on the airport's security equipment and country, so give the local rule.",
+        "security",
+        "medium"
+      ),
+      createQuestion(
+        "aviation-gs5-15",
+        "In a ground staff interview you are asked about a time you followed a rule even though a customer was unhappy. The best answer:",
+        ["Describes the situation, how you explained the rule politely and what alternatives you offered", "Says you always break rules to help customers", "Avoids giving an example", "Blames the customer"],
+        "A",
+        "Interviewers want to see you can apply policy and still treat the customer with respect.",
+        "interview",
+        "easy"
+      ),
     ],
   },
   {
@@ -3499,8 +3877,8 @@ export const practiceSets: PracticeSet[] = [
       "Advanced support-staff scenarios for risk reporting, shift continuity, and accountability-focused interviews.",
     examType: "Airport Support Staff",
     level: "advanced",
-    questionCount: 8,
-    estimatedMinutes: 16,
+    questionCount: 15,
+    estimatedMinutes: 18,
     seoTitle:
       "Airport Support Staff Advanced Set 3 | Nishaglobal Education",
     seoDescription:
@@ -3627,6 +4005,69 @@ export const practiceSets: PracticeSet[] = [
         "career strategy",
         "medium"
       ),
+      createQuestion(
+        "aviation-ss3-9",
+        "In airport operations, FOD stands for:",
+        ["Foreign object debris", "Flight operations department", "Fuel on deck", "Final operational duty"],
+        "A",
+        "FOD is loose debris, such as bolts or plastic, that can be sucked into engines or damage tyres.",
+        "safety",
+        "easy"
+      ),
+      createQuestion(
+        "aviation-ss3-10",
+        "You see a loose bolt on the apron. What should you do?",
+        ["Pick it up if it is safe to do so, put it in a FOD bin, and report it as required", "Kick it to the side", "Leave it for cleaners", "Wait until the shift ends"],
+        "A",
+        "Removing FOD quickly prevents engine and tyre damage.",
+        "safety",
+        "easy"
+      ),
+      createQuestion(
+        "aviation-ss3-11",
+        "Why must staff wear high-visibility vests on the apron?",
+        ["So drivers and other staff can see them", "To show their job title", "To keep warm", "For airline branding"],
+        "A",
+        "The apron is busy with vehicles and aircraft, so being seen keeps you safe.",
+        "safety",
+        "easy"
+      ),
+      createQuestion(
+        "aviation-ss3-12",
+        "Why is ear protection required near running aircraft engines?",
+        ["Engine noise can permanently damage hearing", "To block radio messages", "To keep ears warm", "It is part of the uniform"],
+        "A",
+        "Repeated exposure to loud engine noise causes lasting hearing loss.",
+        "safety",
+        "easy"
+      ),
+      createQuestion(
+        "aviation-ss3-13",
+        "Why must staff keep clear of the area behind a running jet engine?",
+        ["Jet blast can throw people and objects with great force", "It is too noisy", "The area is reserved for pilots", "It is where fuel is stored"],
+        "A",
+        "Jet blast and engine intake are among the most serious hazards on the apron.",
+        "safety",
+        "medium"
+      ),
+      createQuestion(
+        "aviation-ss3-14",
+        "Why is reporting near misses important?",
+        ["It helps fix hazards before someone is hurt", "It is only needed when someone is injured", "It is used to punish staff", "It slows operations"],
+        "A",
+        "A reporting culture where staff report without fear helps airports find and fix risks early.",
+        "reporting",
+        "medium"
+      ),
+      createQuestion(
+        "aviation-ss3-15",
+        "Why may apron work be stopped when there is lightning near the airport?",
+        ["Staff outside near aircraft and metal equipment are at risk", "Aircraft cannot be seen", "Radios stop working", "To save fuel"],
+        "A",
+        "Many airports suspend outdoor ramp work during nearby lightning to protect staff.",
+        "weather",
+        "medium"
+      ),
     ],
   },
   {
@@ -3638,8 +4079,8 @@ export const practiceSets: PracticeSet[] = [
       "Advanced support-staff interview mock with high-accountability scenarios and operational communication checks.",
     examType: "Airport Support Staff",
     level: "advanced",
-    questionCount: 8,
-    estimatedMinutes: 17,
+    questionCount: 15,
+    estimatedMinutes: 18,
     seoTitle:
       "Airport Support Staff Advanced Interview Set 4 | Nishaglobal Education",
     seoDescription:
@@ -3766,6 +4207,69 @@ export const practiceSets: PracticeSet[] = [
         "mock preparation",
         "medium"
       ),
+      createQuestion(
+        "aviation-ss4-9",
+        "On the apron, who has right of way?",
+        ["Aircraft", "Baggage vehicles", "Fuel trucks", "Staff on foot"],
+        "A",
+        "Aircraft always have right of way on the apron. Vehicles stop and wait.",
+        "apron rules",
+        "easy"
+      ),
+      createQuestion(
+        "aviation-ss4-10",
+        "Why must all tools be counted back in after work near an aircraft?",
+        ["A forgotten tool can become FOD and damage an aircraft", "To prevent theft only", "To charge for lost tools", "It is not needed"],
+        "A",
+        "Tool control makes sure nothing is left behind on the aircraft or apron.",
+        "safety",
+        "medium"
+      ),
+      createQuestion(
+        "aviation-ss4-11",
+        "Fuel is spilled on the apron. What should you do first?",
+        ["Stop nearby work, keep ignition sources away and report it following the spill procedure", "Wipe it up with a cloth", "Ignore small spills", "Drive through it carefully"],
+        "A",
+        "Fuel spills are a fire risk, so staff secure the area and follow the procedure.",
+        "safety",
+        "medium"
+      ),
+      createQuestion(
+        "aviation-ss4-12",
+        "What should you do with your airside ID badge?",
+        ["Display it at all times and never lend it to anyone", "Keep it in your bag", "Lend it to colleagues who forgot theirs", "Wear it only when asked"],
+        "A",
+        "Airside passes control who can enter secure areas; misuse is a serious security breach.",
+        "security",
+        "easy"
+      ),
+      createQuestion(
+        "aviation-ss4-13",
+        "When escorting a visitor airside, you must:",
+        ["Keep them in sight and with you at all times", "Let them walk ahead alone", "Leave them at the aircraft", "Give them your pass"],
+        "A",
+        "Escorts are responsible for the visitor for the whole time they are airside.",
+        "security",
+        "easy"
+      ),
+      createQuestion(
+        "aviation-ss4-14",
+        "Is smoking allowed on the apron?",
+        ["No, except in designated areas", "Yes, away from aircraft", "Yes, during breaks", "Only at night"],
+        "A",
+        "Fuel vapours make smoking airside very dangerous, so it is banned outside designated areas.",
+        "safety",
+        "easy"
+      ),
+      createQuestion(
+        "aviation-ss4-15",
+        "Apron vehicles must follow speed limits mainly because:",
+        ["Slow speeds reduce the risk of collisions with aircraft, people and equipment", "It saves fuel", "Aircraft are fragile only at night", "It makes shifts longer"],
+        "A",
+        "Collisions with aircraft are costly and dangerous, so speeds near aircraft are kept low.",
+        "apron rules",
+        "easy"
+      ),
     ],
   },
   {
@@ -3777,7 +4281,7 @@ export const practiceSets: PracticeSet[] = [
       "Final advanced support-staff mock set for interview readiness and safety-critical reporting judgment.",
     examType: "Airport Support Staff",
     level: "advanced",
-    questionCount: 8,
+    questionCount: 15,
     estimatedMinutes: 18,
     seoTitle:
       "Airport Support Staff Final Mock Set 5 | Nishaglobal Education",
@@ -3904,6 +4408,69 @@ export const practiceSets: PracticeSet[] = [
         "Structured final practice improves response quality and confidence.",
         "mock preparation",
         "medium"
+      ),
+      createQuestion(
+        "aviation-ss5-9",
+        "What does a marshaller or wing walker do?",
+        ["Guides a moving aircraft so it keeps clear of obstacles", "Loads baggage into the hold", "Checks passengers' boarding passes", "Cleans the aircraft wings"],
+        "A",
+        "Marshallers use set signals to guide pilots; wing walkers watch wingtip clearance.",
+        "operations",
+        "medium"
+      ),
+      createQuestion(
+        "aviation-ss5-10",
+        "What are wheel chocks used for?",
+        ["To stop a parked aircraft from rolling", "To lift the aircraft", "To mark the parking stand", "To store tools"],
+        "A",
+        "Chocks are placed against the wheels once the aircraft has stopped.",
+        "operations",
+        "easy"
+      ),
+      createQuestion(
+        "aviation-ss5-11",
+        "The red anti-collision beacon on an aircraft is flashing. What does it mean?",
+        ["The engines are about to start or are running, so stay clear", "The aircraft is ready for cleaning", "Boarding has started", "The aircraft is being refuelled"],
+        "A",
+        "Ground staff must not approach an aircraft while its beacon is on.",
+        "operations",
+        "medium"
+      ),
+      createQuestion(
+        "aviation-ss5-12",
+        "You notice a damaged or leaking package with a dangerous goods label. What should you do?",
+        ["Stop handling it, keep people away and report it following dangerous goods procedures", "Load it anyway", "Tape it up", "Open it to check the contents"],
+        "A",
+        "Damaged dangerous goods can cause fire or injury and must be handled only by trained staff.",
+        "dangerous goods",
+        "medium"
+      ),
+      createQuestion(
+        "aviation-ss5-13",
+        "During a night shift you feel too tired to work safely. What should you do?",
+        ["Tell your supervisor, following the fatigue reporting process", "Keep going without telling anyone", "Take a nap in a vehicle", "Drink coffee and drive faster"],
+        "A",
+        "Fatigue causes mistakes. Reporting it is the safe and expected action.",
+        "fatigue",
+        "easy"
+      ),
+      createQuestion(
+        "aviation-ss5-14",
+        "A hazard you reported is still not fixed at the end of your shift. What should you do?",
+        ["Record it and hand it over in person to the next shift", "Assume someone else will fix it", "Fix it quickly without telling anyone", "Report it again next week"],
+        "A",
+        "A clear written and verbal handover makes sure the next shift knows about open risks.",
+        "reporting",
+        "easy"
+      ),
+      createQuestion(
+        "aviation-ss5-15",
+        "A colleague asks you for a security door code you were given. What should you do?",
+        ["Refuse and refer them to the supervisor", "Share it because they work here", "Write it on the wall", "Open the door for them every time"],
+        "A",
+        "Security codes are given only to authorised people. Sharing them is a security breach.",
+        "security",
+        "easy"
       ),
     ],
   },
