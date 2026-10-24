@@ -409,3 +409,40 @@ button[class*="rounded-xl"][class*="border-slate-300"][class*="text-white"]:hove
 [class*="bg-emerald-7"].text-white {
   color: #ffffff !important;
 }
+
+/* ─── Readability and tap targets (design round 1, Oct 2026) ─────────────── */
+
+/* Body text: at least 16px and a darker grey. Small UI text (labels, chips,
+   buttons) keeps its own size; article text sets its own size and colour. */
+:root {
+  --site-text-muted: #334155;
+}
+
+main p.text-sm,
+main li.text-sm,
+main dd.text-sm,
+main summary.text-sm,
+main .text-sm.leading-7,
+main .text-sm.leading-8,
+main :is(div, section, ul, ol).text-sm > :is(p, li) {
+  font-size: 1rem;
+  line-height: 1.75rem;
+}
+
+main p.text-slate-600,
+main li.text-slate-600,
+main dd.text-slate-600 {
+  color: #334155;
+}
+
+/* The site is light-only: old dark-theme borders render as the standard light border. */
+:where(:root:not(.dark)) .border-slate-700 {
+  border-color: var(--site-border);
+}
+
+/* Links that stand alone in a list (tables of contents, link lists) get room to tap.
+   :where() keeps this at zero specificity, so components with their own padding win. */
+:where(main li > a:only-child) {
+  display: inline-block;
+  padding-block: 0.5rem;
+}

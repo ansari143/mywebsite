@@ -342,7 +342,7 @@ export default async function PracticeCategoryPage({ params }: Props) {
         )}
         {guide && (
           <p className="mt-5 text-sm sm:text-base">
-            <Link href={guide.href} className="font-semibold text-blue-700 hover:underline">
+            <Link href={guide.href} className="inline-block py-2 font-semibold text-blue-700 hover:underline">
               {guide.label} →
             </Link>
           </p>

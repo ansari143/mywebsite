@@ -56,43 +56,6 @@ export default function ResourcesPage() {
           practical decision guides across the USA, Canada, the UK, Australia and Europe.
         </p>
 
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
-          <div className="rounded-2xl border border-slate-700 bg-slate-800/70 p-5">
-            <h2 className="text-lg font-semibold text-white">Who This Resource Hub Is For</h2>
-            <p className="mt-2 text-sm leading-7 text-slate-300">
-              Students researching countries for education or work, parents seeking location-specific
-              guidance, and professionals planning international career moves.
-            </p>
-          </div>
-
-          <div className="rounded-2xl border border-slate-700 bg-slate-800/70 p-5">
-            <h2 className="text-lg font-semibold text-white">Who Should Look Elsewhere</h2>
-            <p className="mt-2 text-sm leading-7 text-slate-300">
-              Those seeking only quick overviews may prefer the main career guides first. This hub is
-              designed for deeper country and topic research.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="rounded-3xl border border-slate-700 bg-[#111827] p-6 shadow-sm sm:p-8">
-        <h2 className="text-2xl font-bold text-white">Resource Organization Strategy</h2>
-        <p className="mt-3 text-slate-300">
-          Most students start with country intent, then explore specific topics. This structure helps
-          users reach relevant guidance faster.
-        </p>
-
-        <div className="mt-6 grid gap-4 sm:grid-cols-2">
-          {[
-            ["Country-First Approach", "Start with destination-specific hubs covering education systems, visa requirements, job markets, and cultural insights."],
-            ["Topic-Deep Dives", "Explore specialized guides on scholarships, entrance exams, career planning, and skill development."],
-          ].map(([title, desc]) => (
-            <div key={title} className="rounded-2xl border border-slate-700 bg-[#0b1220] p-5">
-              <h3 className="font-semibold text-white">{title}</h3>
-              <p className="mt-2 text-sm leading-7 text-slate-300">{desc}</p>
-            </div>
-          ))}
-        </div>
       </section>
 
       <section className="rounded-3xl border border-slate-700 bg-[#0b1220] p-6 shadow-sm sm:p-8">

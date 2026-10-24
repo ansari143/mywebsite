@@ -82,31 +82,8 @@ export default function PracticeTestsHubPage() {
 
         <p className="mt-5 max-w-4xl text-base leading-8 text-slate-600 sm:text-lg">
           Access original practice question sets with instant scoring, detailed explanations,
-          and performance analytics. Focus your preparation on specific exam patterns and
-          question types.
+          and a breakdown of your results by question type.
         </p>
-
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
-          <div className="site-card">
-            <h2 className="text-lg font-semibold text-slate-900">
-              Who These Practice Tests Are For
-            </h2>
-            <p className="mt-2 text-sm leading-7 text-slate-600">
-              Students preparing for IELTS or TOEFL, learners building AI skills, and job seekers
-              who want realistic practice with detailed feedback.
-            </p>
-          </div>
-
-          <div className="site-card">
-            <h2 className="text-lg font-semibold text-slate-900">
-              Who Should Consider Alternatives
-            </h2>
-            <p className="mt-2 text-sm leading-7 text-slate-600">
-              Learners seeking full video courses or complete study materials should combine
-              these tests with structured lessons and official resources.
-            </p>
-          </div>
-        </div>
 
         <div className="mt-5 flex flex-wrap gap-2 text-sm font-semibold">
           {["100% Free", "Original Questions", "Instant Scoring", "Detailed Explanations"].map(
@@ -119,6 +96,20 @@ export default function PracticeTestsHubPage() {
               </span>
             )
           )}
+        </div>
+      </section>
+
+      <section className="site-section p-6 sm:p-8">
+        <h2 className="text-2xl font-bold text-slate-900">
+          Available Practice Categories
+        </h2>
+
+        <p className="mt-2 text-slate-600">
+          Choose a category below. Each one includes question sets at different difficulty levels.
+        </p>
+
+        <div className="mt-6 grid gap-5 md:grid-cols-2">
+          {practiceCategories.map((category) => renderCard(category))}
         </div>
       </section>
 
@@ -135,12 +126,12 @@ export default function PracticeTestsHubPage() {
 
       <section className="site-section-muted p-6 sm:p-8">
         <h2 className="text-2xl font-bold text-slate-900">
-          Practice Test Methodology
+          How the tests work
         </h2>
 
         <p className="mt-3 text-slate-600">
-          Our practice tests mirror exam-style conditions with original questions, accurate
-          timing, and answer explanations. Each test helps identify improvement areas.
+          Every test uses original questions, real exam timing and an explanation for each answer,
+          so you can see exactly where to improve.
         </p>
 
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -154,20 +145,6 @@ export default function PracticeTestsHubPage() {
               <p className="mt-2 text-sm leading-6 text-slate-600">{desc}</p>
             </div>
           ))}
-        </div>
-      </section>
-
-      <section className="site-section p-6 sm:p-8">
-        <h2 className="text-2xl font-bold text-slate-900">
-          Available Practice Categories
-        </h2>
-
-        <p className="mt-2 text-slate-600">
-          Choose a category below. Each one includes question sets at different difficulty levels.
-        </p>
-
-        <div className="mt-6 grid gap-5 md:grid-cols-2">
-          {practiceCategories.map((category) => renderCard(category))}
         </div>
       </section>
 

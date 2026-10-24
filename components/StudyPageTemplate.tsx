@@ -42,11 +42,11 @@ export default function StudyPageTemplate({ guide }: { guide: CountryGuide }) {
         </div>
       </section>
 
-      {(guide.whoShouldChoose?.length || guide.whoShouldAvoid?.length) && (
-        <section className="grid gap-6 lg:grid-cols-2">
+      {guide.whoShouldChoose?.length ? (
+        <section>
           {guide.whoShouldChoose?.length ? (
             <div className="site-section p-6">
-              <h2 className="text-2xl font-bold text-slate-900">Who Should Choose {guide.country}</h2>
+              <h2 className="text-2xl font-bold text-slate-900">Who {guide.country} suits</h2>
               <ul className="mt-4 space-y-3 text-sm leading-7 text-slate-600 sm:text-base">
                 {guide.whoShouldChoose.map((item) => (
                   <li key={item} className="flex gap-3">
@@ -57,22 +57,8 @@ export default function StudyPageTemplate({ guide }: { guide: CountryGuide }) {
               </ul>
             </div>
           ) : null}
-
-          {guide.whoShouldAvoid?.length ? (
-            <div className="site-section p-6">
-              <h2 className="text-2xl font-bold text-slate-900">Who Should Avoid This Path</h2>
-              <ul className="mt-4 space-y-3 text-sm leading-7 text-slate-600 sm:text-base">
-                {guide.whoShouldAvoid.map((item) => (
-                  <li key={item} className="flex gap-3">
-                    <span className="mt-2 h-2.5 w-2.5 rounded-full bg-rose-600" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
         </section>
-      )}
+      ) : null}
 
       <section className="grid gap-6 lg:grid-cols-2">
         <div className="site-section p-6">

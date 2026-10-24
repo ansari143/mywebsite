@@ -140,7 +140,7 @@ export default function HomePage() {
       <section className="site-section">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <h2 className="text-2xl font-bold text-slate-900">Study and career guides</h2>
-          <Link href="/blog" className="text-sm font-semibold text-blue-700 hover:underline">
+          <Link href="/blog" className="inline-block py-2 text-sm font-semibold text-blue-700 hover:underline">
             All articles →
           </Link>
         </div>

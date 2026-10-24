@@ -290,7 +290,7 @@ export default function ContactPage() {
             </h2>
             <a
               href="mailto:nishaglobaleducation@gmail.com"
-              className="mt-3 block text-sm font-medium text-blue-700 hover:underline"
+              className="mt-2 inline-block py-2 text-base font-medium text-blue-700 hover:underline"
             >
               nishaglobaleducation@gmail.com
             </a>

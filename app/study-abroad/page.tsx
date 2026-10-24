@@ -83,24 +83,6 @@ export default function StudyAbroadPage() {
           that may or may not align with your situation.
         </p>
 
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
-          <div className="rounded-2xl border border-slate-700 bg-slate-800/70 p-5">
-            <h2 className="text-lg font-semibold text-white">Who This Guide Is For</h2>
-            <p className="mt-2 text-sm leading-7 text-slate-300">
-              Students researching specific countries, comparing practical factors like costs
-              and work rights, and seeking realistic international education options.
-            </p>
-          </div>
-
-          <div className="rounded-2xl border border-slate-700 bg-slate-800/70 p-5">
-            <h2 className="text-lg font-semibold text-white">Who Should Avoid This Path</h2>
-            <p className="mt-2 text-sm leading-7 text-slate-300">
-              Students who are not prepared for additional costs, visa complexity, or
-              international study planning should explore local education options first.
-            </p>
-          </div>
-        </div>
-
         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
           <Link href="/international-students" className="site-btn-primary text-center">
             International Student Guide
@@ -185,10 +167,10 @@ export default function StudyAbroadPage() {
 
               <div className="mt-4 space-y-2">
                 <p className="text-xs leading-6 text-slate-300">
-                  <strong>For:</strong> {item.for}
+                  <strong>Best for:</strong> {item.for}
                 </p>
                 <p className="text-xs leading-6 text-slate-300">
-                  <strong>Avoid if:</strong> {item.avoid}
+                  <strong>Less ideal if:</strong> {item.avoid}
                 </p>
               </div>
 

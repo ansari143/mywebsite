@@ -332,7 +332,7 @@ export default async function BlogDetailPage({ params }: BlogPageParams) {
                 ))}
               </ul>
               <p className="mt-6">
-                <Link href={post.nextStep?.href ?? internalDestination} className="font-semibold text-blue-700 hover:underline">
+                <Link href={post.nextStep?.href ?? internalDestination} className="inline-block py-2 font-semibold text-blue-700 hover:underline">
                   {post.nextStep?.label ?? "Take the next step from this guide"} →
                 </Link>
               </p>
@@ -378,10 +378,10 @@ export default async function BlogDetailPage({ params }: BlogPageParams) {
           <p className="mt-3 text-sm leading-7 text-white sm:text-base">
             This article is for educational guidance and student planning support. Verify final admission, fee, scholarship, and visa decisions from official sources before taking action.
           </p>
-          <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold">
-            <Link href="/about" className="text-blue-700 hover:underline">About Nishaglobal Education</Link>
-            <Link href="/contact" className="text-blue-700 hover:underline">Contact our team</Link>
-            <Link href="/disclaimer" className="text-blue-700 hover:underline">Read full disclaimer</Link>
+          <div className="mt-2 flex flex-wrap gap-x-5 text-sm font-semibold">
+            <Link href="/about" className="inline-block py-2.5 text-blue-700 hover:underline">About Nishaglobal Education</Link>
+            <Link href="/contact" className="inline-block py-2.5 text-blue-700 hover:underline">Contact our team</Link>
+            <Link href="/disclaimer" className="inline-block py-2.5 text-blue-700 hover:underline">Read full disclaimer</Link>
           </div>
         </section>
       </article>

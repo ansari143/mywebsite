@@ -60,7 +60,6 @@ interface CareerGuideTemplateProps {
 
 export default function CareerGuideTemplate({ guide }: CareerGuideTemplateProps) {
   const chooseSection = guide.sections.find((s) => s.type === "who-should-choose");
-  const avoidSection = guide.sections.find((s) => s.type === "who-should-avoid");
   const faqSection = guide.sections.find((s) => s.type === "faq");
   const ctaSection = guide.sections.find((s) => s.type === "cta");
 
@@ -98,19 +97,12 @@ export default function CareerGuideTemplate({ guide }: CareerGuideTemplateProps)
           {guide.intro}
         </p>
 
-        {(chooseSection || avoidSection) && (
-          <div className="mt-6 grid gap-4 md:grid-cols-2">
+        {chooseSection && (
+          <div className="mt-6 max-w-3xl">
             {chooseSection && (
               <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-                <h2 className="text-lg font-semibold text-slate-900">Who Should Choose This Path</h2>
+                <h2 className="text-lg font-semibold text-slate-900">Who this path suits</h2>
                 <p className="mt-2 text-sm leading-7 text-slate-600">{chooseSection.content}</p>
-              </div>
-            )}
-
-            {avoidSection && (
-              <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-                <h2 className="text-lg font-semibold text-slate-900">Who Should Avoid This Path</h2>
-                <p className="mt-2 text-sm leading-7 text-slate-600">{avoidSection.content}</p>
               </div>
             )}
           </div>

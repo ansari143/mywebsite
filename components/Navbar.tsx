@@ -23,7 +23,7 @@ export default function Navbar() {
         <Link href="/" className="flex items-center gap-3">
           <Image
             src="/logo.png"
-            alt="Nisha Global Logo"
+            alt="Nishaglobal Education logo"
             width={44}
             height={44}
             priority
@@ -31,7 +31,7 @@ export default function Navbar() {
           />
           <div className="hidden sm:block">
             <span className="block text-lg font-semibold text-slate-900">
-              Nisha Global
+              Nishaglobal Education
             </span>
             <span className="block text-xs text-slate-500">
               English Tests • AI Skills • Study Abroad
@@ -53,10 +53,10 @@ export default function Navbar() {
           </nav>
 
           <Link
-            href="/education"
+            href="/practice-tests"
             className="site-btn-primary"
           >
-            Explore Hub
+            Start practising
           </Link>
         </div>
 
@@ -72,13 +72,13 @@ export default function Navbar() {
 
       {open && (
         <div className="border-t border-slate-200 bg-white md:hidden">
-          <div className="site-container flex flex-col gap-3 py-3 text-sm">
+          <div className="site-container flex flex-col gap-1 py-3 text-base">
             <Link
-              href="/education"
+              href="/practice-tests"
               onClick={() => setOpen(false)}
               className="site-btn-primary text-center"
             >
-              Explore Education Hub
+              Start practising
             </Link>
 
             {navLinks.map((item) => (
@@ -86,7 +86,7 @@ export default function Navbar() {
                 key={item.href}
                 onClick={() => setOpen(false)}
                 href={item.href}
-                className="text-slate-700"
+                className="block rounded-lg px-2 py-2.5 text-slate-700 hover:bg-slate-50"
               >
                 {item.label}
               </Link>
