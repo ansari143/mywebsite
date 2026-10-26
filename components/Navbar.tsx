@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { InstallAppButton } from "@/components/AppInstall";
 import Image from "next/image";
 import { useState } from "react";
 
@@ -81,6 +82,7 @@ export default function Navbar() {
               Start practising
             </Link>
 
+            <InstallAppButton className="block rounded-lg px-2 py-2.5 text-left font-semibold text-blue-700 hover:bg-slate-50" />
             {navLinks.map((item) => (
               <Link
                 key={item.href}

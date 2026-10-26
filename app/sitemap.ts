@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/education",
     "/about",
+    "/install",
     "/blog",
     "/editorial-policy",
     "/resources",

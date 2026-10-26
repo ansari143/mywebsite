@@ -1,6 +1,7 @@
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import { ServiceWorkerRegistration } from "@/components/AppInstall";
 import BackToTop from "@/components/BackToTop";
 import ConsentManager from "@/components/ConsentManager";
 import { Analytics } from "@vercel/analytics/next";
@@ -27,7 +28,13 @@ export const metadata = {
   icons: {
     icon: "/icon.png",
     shortcut: "/icon.png",
-    apple: "/icon.png",
+    apple: "/icons/apple-touch-icon.png",
+  },
+  // Installed app on iPhone: full screen with its own name.
+  appleWebApp: {
+    capable: true,
+    title: "Nishaglobal",
+    statusBarStyle: "default",
   },
   openGraph: {
     title: "Nishaglobal Education | IELTS, TOEFL & AI Skills Practice",
@@ -67,6 +74,7 @@ export const metadata = {
 export const generateViewport = () => ({
   width: "device-width",
   initialScale: 1,
+  themeColor: "#ffffff",
 });
 
 const organizationSchema = {
@@ -143,6 +151,7 @@ export default function RootLayout({
 
         <Footer />
         <BackToTop />
+        <ServiceWorkerRegistration />
         <ConsentManager />
         {/* Cookieless page-view analytics; does not depend on the ad consent choice. */}
         <Analytics />

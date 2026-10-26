@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { InstallAppButton } from "@/components/AppInstall";
 
 function MailIcon() {
   return (
@@ -37,6 +38,9 @@ export default function Footer() {
             >
               <MailIcon /> nishaglobaleducation@gmail.com
             </a>
+            <div className="mt-4">
+              <InstallAppButton className="inline-flex items-center rounded-xl border border-blue-200 bg-blue-50 px-4 py-2.5 text-sm font-semibold text-blue-800 hover:bg-blue-100" />
+            </div>
           </div>
 
           <div>
