@@ -1,287 +1,297 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { CookieSettingsButton } from "@/components/ConsentManager";
+
 export const metadata = {
   title: "Privacy Policy | Nishaglobal Education",
   description:
-    "Privacy Policy for Nishaglobal Education covering data collection, usage, cookies, and user rights for our global career guidance platform.",
-  robots: {
-    index: false,
-    follow: true,
-  },
+    "How Nishaglobal Education handles your information: what we collect, what stays on your device, cookies and advertising, your rights and how to contact us.",
   alternates: {
     canonical: "https://www.nishaglobaleducation.com/privacy-policy",
   },
 };
 
-export const generateViewport = () => ({
-  width: "device-width",
-  initialScale: 1,
-});
+const EFFECTIVE_DATE = "October 26, 2026";
+const EMAIL = "nishaglobaleducation@gmail.com";
+
+function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+  return (
+    <section id={id} className="scroll-mt-28">
+      <h2>{title}</h2>
+      <div className="mt-4">{children}</div>
+    </section>
+  );
+}
+
+const storage = [
+  ["nishaglobal-consent", "Nishaglobal (your browser)", "Remembers your cookie choice", "Until you change it or clear site data"],
+  ["ng-practice-progress-v1", "Nishaglobal (your browser)", "Tests you have started and finished, with your scores", "Until you clear site data"],
+  ["ng-test-draft-v1:…", "Nishaglobal (your browser)", "Answers to an unfinished test, so you can continue later", "Deleted when you submit or start over; expires after 30 days"],
+  ["nge_daily_streak_…", "Nishaglobal (your browser)", "Your daily practice streak", "Until you clear site data"],
+  ["home-featured-video, home-featured-video-seen", "Nishaglobal (your browser)", "Which course lesson to show on the home page", "Until you clear site data"],
+  ["Offline copies (service worker cache)", "Nishaglobal (your browser)", "Pages and tests you have opened, so they work offline", "Replaced as you browse; until you clear site data"],
+  ["Google advertising cookies (for example __gads, __gpi)", "Google", "Showing and measuring ads", "Only after you choose Accept; up to about 13 months"],
+  ["YouTube cookies", "Google", "Playing course videos", "Only after you press play on a video"],
+];
 
 export default function PrivacyPolicyPage() {
-  const effectiveDate = "August 10, 2026";
-
   const privacySchema = {
     "@context": "https://schema.org",
     "@type": "WebPage",
     name: "Privacy Policy",
-    description:
-      "Privacy Policy for Nishaglobal Education covering data collection, usage, cookies, and user rights for our global career guidance platform.",
+    description: metadata.description,
     url: "https://www.nishaglobaleducation.com/privacy-policy",
-    isPartOf: {
-      "@type": "WebSite",
-      name: "Nishaglobal Education",
-      url: "https://www.nishaglobaleducation.com",
-    },
+    dateModified: "2026-10-26",
+    isPartOf: { "@type": "WebSite", name: "Nishaglobal Education", url: "https://www.nishaglobaleducation.com" },
   };
 
   return (
     <div className="site-page">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(privacySchema) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(privacySchema) }} />
 
-      <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8 lg:p-10">
-        <span className="inline-flex rounded-full border border-blue-500 bg-blue-50 px-3 py-1 text-sm font-semibold text-blue-800">
+      <header className="site-section">
+        <p className="inline-flex rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-sm font-semibold text-blue-800">
           Legal & Privacy
-        </span>
-
-        <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-          Privacy Policy
-        </h1>
-
-        <p className="mt-3 text-sm font-medium text-slate-600">Effective date: {effectiveDate}</p>
-
-        <p className="mt-5 max-w-4xl text-base leading-8 text-slate-700 sm:text-lg">
-          Nishaglobal Education respects your privacy and is committed to protecting your information.
-          This Privacy Policy explains what data may be collected, how it is used, and how it is handled
-          across our global education platform.
         </p>
-      </section>
-
-      <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-        <h2 className="text-2xl font-bold text-slate-900">Information We May Collect</h2>
-
-        <p className="mt-4 text-sm leading-7 text-slate-700 sm:text-base">
-          We may collect limited information when you use our website, including:
+        <h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Privacy Policy</h1>
+        <p className="mt-3 text-sm text-slate-500">Effective date: {EFFECTIVE_DATE}</p>
+        <p className="mt-5 max-w-3xl text-base leading-8 text-slate-700 sm:text-lg">
+          This policy explains what information Nishaglobal Education collects when you use{" "}
+          <span className="whitespace-nowrap">nishaglobaleducation.com</span> and the installable app, what stays only on your
+          device, how advertising and cookies work, and the choices and rights you have.
         </p>
+      </header>
 
-        <ul className="mt-4 grid gap-3 text-sm leading-7 text-slate-700 sm:text-base md:grid-cols-2">
-          {[
-            "Device type, browser, and operating system",
-            "General location, such as country-level location, not exact location",
-            "Pages visited, time spent, and website interaction",
-            "Information submitted through contact forms, such as name, email, and message",
-            "Educational preferences, such as interests, career choices, or test responses",
-          ].map((item) => (
-            <li key={item} className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-              {item}
-            </li>
-          ))}
-        </ul>
-      </section>
+      <div className="site-section">
+        <div className="article-prose mx-auto max-w-[68ch] text-[17px] leading-8 text-slate-800 [&_h2]:mt-12 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-slate-900 [&_li+li]:mt-2 [&_p+p]:mt-4 [&_ul]:list-disc [&_ul]:pl-5">
+          <div className="rounded-2xl border border-blue-200 bg-blue-50 p-5 text-base">
+            <p className="font-semibold text-slate-900">The short version</p>
+            <ul className="mt-2">
+              <li>You do not need an account. Practice tests, scores and progress are saved only in your own browser.</li>
+              <li>Speaking recordings never leave your device.</li>
+              <li>We collect personal information only when you contact us.</li>
+              <li>Ads are loaded only if you choose Accept, and you can change your choice at any time.</li>
+              <li>We do not sell your personal information.</li>
+            </ul>
+          </div>
 
-      <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-        <h2 className="text-2xl font-bold text-slate-900">How We Use Information</h2>
+          <Section id="who-we-are" title="Who we are">
+            <p>
+              Nishaglobal Education is an independent education website offering free IELTS, TOEFL, AI skills and aviation
+              practice tests, guides and courses. We are responsible for the personal information described in this policy.
+              You can contact us at <a href={`mailto:${EMAIL}`} className="text-blue-700 hover:underline">{EMAIL}</a>.
+            </p>
+          </Section>
 
-        <p className="mt-4 text-sm leading-7 text-slate-700 sm:text-base">
-          Collected information may be used to:
-        </p>
+          <Section id="what-we-collect" title="Information we collect">
+            <p>
+              <strong>When you contact us.</strong> The contact form asks for your name, email address, country, the role that
+              best describes you, a subject and your message. The form is processed by our form provider, Formspree, which
+              forwards it to us by email. If you email us directly, we receive your email address and message.
+            </p>
+            <p>
+              <strong>Website analytics.</strong> We use Vercel Web Analytics to count page views and a few actions: finishing a
+              practice test, finishing or sharing daily practice, choosing a suggested next test, and playing a course video.
+              It does not use cookies, does not store IP addresses and does not identify individual visitors. It records
+              details such as the page, the referring site, the country, and the browser, operating system and device type.
+            </p>
+            <p>
+              <strong>Hosting and security logs.</strong> Our website is hosted by Vercel. Like any web host, Vercel processes
+              technical information such as your IP address, browser and the pages requested, so the site can be delivered and
+              protected from misuse. These logs are kept for a limited period.
+            </p>
+            <p>
+              <strong>Advertising.</strong> If you choose Accept on our cookie banner, Google AdSense is loaded to show ads.
+              Google and its partners may then use cookies and similar technologies to show ads based on your visits to this
+              and other websites, and to measure them. If you choose Decline, the AdSense code is not loaded at all.
+            </p>
+            <p>
+              <strong>Course videos.</strong> Videos are embedded from YouTube in privacy-enhanced mode. Nothing is loaded from
+              YouTube until you press play. After that, YouTube (Google) may set cookies and collect information under its own
+              privacy policy.
+            </p>
+          </Section>
 
-        <ul className="mt-4 grid gap-3 text-sm leading-7 text-slate-700 sm:text-base md:grid-cols-2">
-          {[
-            "Provide career guidance and study abroad information",
-            "Respond to user enquiries and support requests",
-            "Improve website performance, content, and user experience",
-            "Understand audience behavior and usage trends",
-            "Ensure platform security and prevent misuse",
-          ].map((item) => (
-            <li key={item} className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
-              {item}
-            </li>
-          ))}
-        </ul>
+          <Section id="on-your-device" title="What stays on your device">
+            <p>Many features work without sending anything to us. This information is stored only in your browser:</p>
+            <ul>
+              <li>Your practice test progress and scores, unfinished test answers, and your daily practice streak.</li>
+              <li>Your cookie choice.</li>
+              <li>Copies of pages and tests you have opened, so the site and the installed app work offline.</li>
+            </ul>
+            <p>
+              <strong>Microphone and recordings.</strong> Speaking tasks ask for microphone access only when you press Record.
+              Recordings stay on your device for you to play back and are never uploaded. Listening audio is produced by your
+              device&apos;s built-in voices.
+            </p>
+            <p>
+              You can delete all of this at any time by clearing this website&apos;s data in your browser settings, or by
+              uninstalling the app.
+            </p>
+          </Section>
 
-        <p className="mt-5 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm leading-7 text-slate-700 sm:text-base">
-          We do not sell or rent personal data submitted through this website.
-        </p>
-      </section>
+          <Section id="cookies" title="Cookies and similar storage">
+            <p>
+              We use browser storage for the features above. Advertising cookies are set only after you choose Accept. You can
+              change your choice at any time:
+            </p>
+            <p>
+              <CookieSettingsButton className="site-btn-secondary px-5 py-2.5" />
+            </p>
+            <div className="mt-5 overflow-x-auto rounded-xl border border-slate-200">
+              <table className="w-full border-collapse text-left text-[15px] leading-6">
+                <thead className="bg-slate-50">
+                  <tr>
+                    {["Name", "Set by", "Purpose", "How long"].map((header) => (
+                      <th key={header} className="border-b border-slate-200 px-4 py-3 font-semibold text-slate-900">
+                        {header}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {storage.map((row) => (
+                    <tr key={row[0]} className="border-b border-slate-100 last:border-0">
+                      {row.map((cell, index) => (
+                        <td key={index} className="px-4 py-3 align-top">
+                          {cell}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="mt-5">
+              You can also manage personalised ads from Google at{" "}
+              <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer" className="text-blue-700 hover:underline">
+                Google Ad Settings
+              </a>{" "}
+              and read how Google uses information from sites that use its services at{" "}
+              <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" className="text-blue-700 hover:underline">
+                policies.google.com
+              </a>
+              .
+            </p>
+          </Section>
 
-      <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-        <h2 className="text-2xl font-bold text-slate-900">Practice Tests and Educational Inputs</h2>
+          <Section id="how-we-use" title="How we use information and our legal bases">
+            <ul>
+              <li>
+                <strong>To reply to your enquiries</strong>, because you asked us to (and our legitimate interest in answering
+                questions about our content).
+              </li>
+              <li>
+                <strong>To understand which pages and tests are useful and improve them</strong>, using anonymous analytics
+                (legitimate interest).
+              </li>
+              <li>
+                <strong>To keep the website secure and working</strong>, using hosting logs (legitimate interest).
+              </li>
+              <li>
+                <strong>To show ads that keep the site free</strong>, only with your consent, which you can withdraw at any time
+                in Cookie settings.
+              </li>
+            </ul>
+            <p>We do not use your information for automated decisions that have legal or similarly significant effects on you.</p>
+          </Section>
 
-        <p className="mt-4 text-sm leading-7 text-slate-700 sm:text-base">
-          When you use practice tests or tools on this website, your inputs are used only to show
-          scores, explanations and general guidance. These results are for informational purposes only and
-          do not represent professional advice, official evaluation, or guaranteed outcomes.
-        </p>
-      </section>
+          <Section id="sharing" title="Who we share information with">
+            <p>We do not sell your personal information. We share it only with service providers that help run the site:</p>
+            <ul>
+              <li><strong>Vercel</strong>: website hosting and anonymous analytics.</li>
+              <li><strong>Formspree</strong>: processing the contact form.</li>
+              <li><strong>Google</strong>: advertising (only after you choose Accept) and YouTube videos (only when you press play).</li>
+            </ul>
+            <p>
+              We may also disclose information if required by law or to protect the rights and safety of our users or the site.
+            </p>
+          </Section>
 
-      <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-        <h2 className="text-2xl font-bold text-slate-900">Cookies, Analytics, and Tracking</h2>
+          <Section id="transfers" title="International transfers">
+            <p>
+              Our providers may process information outside your country, including in the United States. Where the law
+              requires it, they use recognised safeguards such as the European Commission&apos;s Standard Contractual Clauses.
+            </p>
+          </Section>
 
-        <p className="mt-4 text-sm leading-7 text-slate-700 sm:text-base">
-          This website may use cookies and similar technologies to improve functionality, analyze usage,
-          and enhance user experience. A cookie preference banner is shown on first visit so you can
-          choose whether you want to allow non-essential advertising-related cookies.
-        </p>
+          <Section id="retention" title="How long we keep information">
+            <ul>
+              <li>Contact messages: while we handle your enquiry and any follow-up, and normally no longer than two years.</li>
+              <li>Analytics: aggregated, anonymous counts with no personal identifiers.</li>
+              <li>Hosting logs: for a limited period set by our host for security and troubleshooting.</li>
+              <li>Information stored in your browser: until you clear it, as described above.</li>
+            </ul>
+          </Section>
 
-        <p className="mt-3 text-sm leading-7 text-slate-700 sm:text-base">
-          Your preference is stored locally in your browser. You can change it later by clearing site data
-          or using the browser settings for cookies.
-        </p>
+          <Section id="your-rights" title="Your rights and choices">
+            <p>Depending on where you live, you may have the right to:</p>
+            <ul>
+              <li>ask for a copy of the personal information we hold about you;</li>
+              <li>ask us to correct or delete it;</li>
+              <li>object to or restrict how we use it, or ask to receive it in a portable format;</li>
+              <li>withdraw your consent to advertising cookies at any time, using Cookie settings.</li>
+            </ul>
+            <p>
+              <strong>EEA, UK and Switzerland.</strong> You can also complain to your local data protection authority, although
+              we would appreciate the chance to resolve your concern first.
+            </p>
+            <p>
+              <strong>United States.</strong> We do not sell personal information for money. Advertising cookies may count as
+              &quot;selling&quot; or &quot;sharing&quot; for targeted advertising under some state laws, such as California&apos;s.
+              You can opt out by choosing Decline in Cookie settings. We also treat a Global Privacy Control signal from your
+              browser as an opt-out, and do not load advertising for that browser.
+            </p>
+            <p>
+              To make a request, email <a href={`mailto:${EMAIL}`} className="text-blue-700 hover:underline">{EMAIL}</a>. We
+              will reply within one month and may ask you to confirm your identity. Because we hold so little information,
+              there is often nothing to return beyond any messages you sent us.
+            </p>
+          </Section>
 
-        <p className="mt-3 text-sm leading-7 text-slate-700 sm:text-base">
-          We use Vercel Web Analytics to count page views and a few actions, such as completing a career
-          test, downloading a result PDF, or sharing a result. It does not use cookies and does not
-          identify individual visitors.
-        </p>
+          <Section id="children" title="Children">
+            <p>
+              Our content is meant for students and adults and is not directed at children under 13. We do not knowingly collect
+              personal information from children under 13. If you believe a child has sent us personal information, for
+              example through the contact form, please contact us and we will delete it. Younger students should use the site
+              with a parent or guardian, and in the EEA and UK users under 16 should ask a parent or guardian before accepting
+              advertising cookies.
+            </p>
+          </Section>
 
-        <p className="mt-3 text-sm leading-7 text-slate-700 sm:text-base">
-          Course videos are embedded from YouTube in privacy-enhanced mode. Nothing is loaded from YouTube
-          until you press play. Once a video plays, YouTube (Google) may set cookies and collect data under
-          its own privacy policy.
-        </p>
-      </section>
+          <Section id="security" title="Security">
+            <p>
+              The site is served only over HTTPS, and we keep the information we collect to a minimum. No online service can be
+              completely secure, so please do not send sensitive personal information through the contact form.
+            </p>
+          </Section>
 
-      <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-        <h2 className="text-2xl font-bold text-slate-900">Contact Forms and Third-Party Services</h2>
+          <Section id="links" title="Links to other websites">
+            <p>
+              Our guides link to official and third-party websites, such as test providers, universities and course platforms.
+              Their privacy practices are their own, so please review their policies.
+            </p>
+          </Section>
 
-        <p className="mt-4 text-sm leading-7 text-slate-700 sm:text-base">
-          When you use the contact form, your name, email address, country, and message may be sent to
-          our contact processing provider, Formspree, so that we can review and reply to your enquiry.
-          Formspree may process your information according to its own privacy practices.
-        </p>
-      </section>
+          <Section id="changes" title="Changes to this policy">
+            <p>
+              We update this policy when our services or the law change. The effective date at the top shows the latest version.
+              If we make a significant change, we will show a notice on the website.
+            </p>
+          </Section>
 
-      <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-        <h2 className="text-2xl font-bold text-slate-900">
-          Google AdSense and Third-Party Advertising
-        </h2>
-
-        <p className="mt-4 text-sm leading-7 text-slate-700 sm:text-base">
-          Nishaglobal Education may display advertisements through Google AdSense or similar platforms.
-          These services may use cookies, including DoubleClick cookies, to serve ads based on your visits
-          to this and other websites.
-        </p>
-
-        <p className="mt-4 text-sm leading-7 text-slate-700 sm:text-base">
-          Users may opt out of personalized advertising by visiting{" "}
-          <a
-            href="https://adssettings.google.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-semibold text-blue-800 hover:text-blue-800 hover:underline"
-          >
-            Google Ads Settings
-          </a>
-          .
-        </p>
-
-        <p className="mt-4 text-sm leading-7 text-slate-700 sm:text-base">
-          Third-party services such as analytics providers and advertising partners operate under their own
-          privacy policies. We encourage users to review those policies separately.
-        </p>
-      </section>
-
-      <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-        <h2 className="text-2xl font-bold text-slate-900">Global Users</h2>
-
-        <p className="mt-4 text-sm leading-7 text-slate-700 sm:text-base">
-          Our platform is accessible worldwide. By using this website, you understand that your information
-          may be processed in accordance with this policy, regardless of your country of residence.
-        </p>
-      </section>
-
-      <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-        <h2 className="text-2xl font-bold text-slate-900">External Links</h2>
-
-        <p className="mt-4 text-sm leading-7 text-slate-700 sm:text-base">
-          This website may contain links to external websites, including universities, official portals,
-          and third-party platforms. We are not responsible for the privacy practices or content of these websites.
-        </p>
-      </section>
-
-      <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-        <h2 className="text-2xl font-bold text-slate-900">Children and Student Use</h2>
-
-        <p className="mt-4 text-sm leading-7 text-slate-700 sm:text-base">
-          Some content is designed for students. Users should avoid submitting sensitive personal data.
-          Parents or guardians are encouraged to guide younger users when using the platform.
-        </p>
-      </section>
-
-      <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-        <h2 className="text-2xl font-bold text-slate-900">Data Security</h2>
-
-        <p className="mt-4 text-sm leading-7 text-slate-700 sm:text-base">
-          We take reasonable steps to protect user data. However, no internet-based system is completely secure.
-          Users should avoid sharing highly sensitive information unless required through official and secure channels.
-        </p>
-      </section>
-
-      <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-        <h2 className="text-2xl font-bold text-slate-900">Data Retention</h2>
-
-        <p className="mt-4 text-sm leading-7 text-slate-700 sm:text-base">
-          We retain submitted data only for as long as needed to respond to enquiries,
-          improve services, meet legal obligations, and maintain basic security records.
-          When data is no longer needed for these purposes, we delete or anonymize it where practical.
-        </p>
-      </section>
-
-      <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-        <h2 className="text-2xl font-bold text-slate-900">Your Privacy Choices and Rights</h2>
-
-        <p className="mt-4 text-sm leading-7 text-slate-700 sm:text-base">
-          Depending on your location, you may have rights to request access, correction,
-          deletion, or restriction of your personal information. You may also request that
-          we stop using your information for specific communication purposes.
-        </p>
-
-        <p className="mt-3 text-sm leading-7 text-slate-700 sm:text-base">
-          To make a privacy request, contact us using the details in the Contact section below.
-          We may ask for verification details before processing sensitive requests.
-        </p>
-      </section>
-
-      <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-        <h2 className="text-2xl font-bold text-slate-900">Policy Updates</h2>
-
-        <p className="mt-4 text-sm leading-7 text-slate-700 sm:text-base">
-          This Privacy Policy may be updated from time to time to reflect changes in services,
-          legal requirements, or platform functionality. Continued use of the website indicates acceptance of updates.
-        </p>
-      </section>
-
-      <section className="rounded-3xl border border-amber-200 bg-amber-50 p-6 shadow-sm sm:p-8">
-        <h2 className="text-2xl font-bold text-slate-900">Contact</h2>
-
-        <p className="mt-4 text-sm leading-7 text-slate-700 sm:text-base">
-          For privacy-related questions or requests, please contact us via:
-        </p>
-
-        <ul className="mt-4 space-y-3 text-sm leading-7 text-slate-700 sm:text-base">
-          <li className="rounded-2xl border border-amber-200 bg-white p-4">
-            <span className="font-semibold text-slate-900">Email:</span>{" "}
-            <a
-              className="font-semibold text-blue-800 hover:text-blue-800 hover:underline"
-              href="mailto:nishaglobaleducation@gmail.com"
-            >
-              nishaglobaleducation@gmail.com
-            </a>
-          </li>
-
-          <li className="rounded-2xl border border-amber-200 bg-white p-4">
-            <span className="font-semibold text-slate-900">Contact Page:</span>{" "}
-            <a
-              className="font-semibold text-blue-800 hover:text-blue-800 hover:underline"
-              href="/contact"
-            >
-              /contact
-            </a>
-          </li>
-        </ul>
-      </section>
+          <Section id="contact" title="Contact">
+            <p>
+              Questions or requests about privacy: <a href={`mailto:${EMAIL}`} className="text-blue-700 hover:underline">{EMAIL}</a>, or
+              use our{" "}
+              <Link href="/contact" className="text-blue-700 hover:underline">
+                contact page
+              </Link>
+              .
+            </p>
+          </Section>
+        </div>
+      </div>
     </div>
   );
 }

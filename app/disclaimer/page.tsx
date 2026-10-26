@@ -17,7 +17,7 @@ export const generateViewport = () => ({
 });
 
 export default function DisclaimerPage() {
-  const effectiveDate = "August 10, 2026";
+  const effectiveDate = "October 26, 2026";
 
   const disclaimerSchema = {
     "@context": "https://schema.org",
@@ -84,6 +84,14 @@ export default function DisclaimerPage() {
           Nishaglobal Education is an independent educational guidance platform.
           We are not affiliated with any government body, immigration authority, examination board,
           university, recruiter, airline, hospital, or training institute unless explicitly stated.
+        </p>
+
+        <h2 className="font-semibold text-slate-900">Trademarks and Original Content</h2>
+        <p>
+          IELTS is a registered trademark of the University of Cambridge, the British Council and IDP Education Australia.
+          TOEFL and TOEFL iBT are registered trademarks of ETS. This website is not endorsed or approved by these
+          organisations. All practice questions, passages and model answers on this website are original and written for
+          self-study; they are not official test material.
         </p>
 
         <h2 className="font-semibold text-slate-900">Third-Party Content and Advertisements</h2>

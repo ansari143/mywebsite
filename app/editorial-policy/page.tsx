@@ -40,12 +40,14 @@ const principles = [
 ];
 
 const qualityChecklist = [
-  "Who should choose this path and who should avoid it",
+  "Who the guide is for, stated plainly",
   "Step-by-step roadmap with realistic sequence",
   "Cost and timeline context with practical ranges",
   "Typical mistakes and how to avoid them",
   "FAQs based on recurring student questions",
   "Clear CTA to related tools, guides, or support",
+  "Official sources listed for test, visa and policy facts",
+  "Original practice questions with an explanation for every answer",
 ];
 
 const updateWorkflow = [

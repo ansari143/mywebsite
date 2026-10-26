@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { InstallAppButton } from "@/components/AppInstall";
+import { CookieSettingsButton } from "@/components/ConsentManager";
 
 function MailIcon() {
   return (
@@ -91,7 +92,8 @@ export default function Footer() {
               <a href="mailto:nishaglobaleducation@gmail.com" className="flex items-center gap-2 hover:text-blue-700">
                 <MailIcon /> nishaglobaleducation@gmail.com
               </a>
-              <Link href="/privacy-policy" className="hover:text-blue-700">Privacy policy and cookie choices</Link>
+              <Link href="/privacy-policy" className="hover:text-blue-700">Privacy policy</Link>
+              <CookieSettingsButton className="text-left hover:text-blue-700" />
               <Link href="/contact" className="hover:text-blue-700">Go to Contact Page</Link>
             </div>
           </div>

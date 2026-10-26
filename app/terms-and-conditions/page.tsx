@@ -17,7 +17,7 @@ export const generateViewport = () => ({
 });
 
 export default function TermsAndConditionsPage() {
-  const effectiveDate = "August 10, 2026";
+  const effectiveDate = "October 26, 2026";
 
   const termsSchema = {
     "@context": "https://schema.org",
@@ -150,6 +150,20 @@ export default function TermsAndConditionsPage() {
     believe a user is misusing the platform, attempting unauthorized access, or violating these terms.
   </p>
 
+  <h2 className="font-semibold text-slate-900">Free Service and Availability</h2>
+  <p>
+    The website and the installable app are provided free of charge and &quot;as is&quot;. We may change, suspend or
+    remove any feature or content at any time, and we do not guarantee that the service will always be available or
+    error-free. Progress and answers saved in your browser can be lost if browser data is cleared.
+  </p>
+
+  <h2 className="font-semibold text-slate-900">Trademarks</h2>
+  <p>
+    IELTS is a registered trademark of the University of Cambridge, the British Council and IDP Education Australia.
+    TOEFL and TOEFL iBT are registered trademarks of ETS. Other names belong to their owners. Their use here describes the
+    tests our original practice material prepares for and does not imply endorsement.
+  </p>
+
   <h2 className="font-semibold text-slate-900">Limitation of Liability</h2>
   <p>
     Nishaglobal Education is not liable for any direct or indirect loss resulting from
@@ -172,8 +186,8 @@ export default function TermsAndConditionsPage() {
 
   <h2 className="font-semibold text-slate-900">Changes to Terms</h2>
   <p>
-    These Terms & Conditions may be updated periodically. Continued use of the website
-    indicates acceptance of any updates.
+    These Terms & Conditions may be updated periodically. The effective date above shows the latest
+    version, and continued use of the website after an update means you accept the updated terms.
   </p>
 
   <h2 className="font-semibold text-slate-900">Contact</h2>
