@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.nishaglobaleducation.app",
+      "sha256_cert_fingerprints": [
+        "A2:33:39:D0:9A:85:D4:C9:15:44:BB:A9:00:49:9B:B9:3F:B1:29:98:E4:E9:3C:C4:A5:A6:9A:A6:F6:08:03:09"
+      ]
+    }
+  }
+]

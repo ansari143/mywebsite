@@ -1,0 +1,68 @@
+{
+  "packageId": "com.nishaglobaleducation.app",
+  "host": "www.nishaglobaleducation.com",
+  "name": "Nishaglobal Education",
+  "launcherName": "Nishaglobal",
+  "display": "standalone",
+  "orientation": "portrait",
+  "themeColor": "#FFFFFF",
+  "themeColorDark": "#0F172A",
+  "navigationColor": "#FFFFFF",
+  "navigationColorDark": "#0F172A",
+  "navigationDividerColor": "#E2E8F0",
+  "navigationDividerColorDark": "#334155",
+  "backgroundColor": "#F8FAFC",
+  "enableNotifications": false,
+  "startUrl": "/?source=app",
+  "iconUrl": "https://www.nishaglobaleducation.com/icons/icon-512.png",
+  "maskableIconUrl": "https://www.nishaglobaleducation.com/icons/maskable-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "C:/Users/sadda/android-build/nishaglobal-upload.keystore",
+    "alias": "upload"
+  },
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [
+    {
+      "name": "Daily practice",
+      "shortName": "Daily",
+      "url": "/practice-tests/daily",
+      "chosenIconUrl": "https://www.nishaglobaleducation.com/icons/icon-192.png"
+    },
+    {
+      "name": "IELTS tests",
+      "shortName": "IELTS",
+      "url": "/practice-tests/ielts",
+      "chosenIconUrl": "https://www.nishaglobaleducation.com/icons/icon-192.png"
+    },
+    {
+      "name": "AI interview questions",
+      "shortName": "AI Q&A",
+      "url": "/ai-interview-questions",
+      "chosenIconUrl": "https://www.nishaglobaleducation.com/icons/icon-192.png"
+    }
+  ],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://www.nishaglobaleducation.com/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://www.nishaglobaleducation.com/",
+  "minSdkVersion": 21,
+  "orientationLock": "portrait",
+  "fingerprints": [
+    {
+      "name": "upload key",
+      "value": "A2:33:39:D0:9A:85:D4:C9:15:44:BB:A9:00:49:9B:B9:3F:B1:29:98:E4:E9:3C:C4:A5:A6:9A:A6:F6:08:03:09"
+    }
+  ],
+  "additionalTrustedOrigins": [],
+  "retainedBundles": [],
+  "appVersion": "1.0.0"
+}
