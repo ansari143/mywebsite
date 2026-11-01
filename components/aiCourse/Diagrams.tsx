@@ -653,6 +653,96 @@ export default function Diagram({ id, label }: { id: DiagramId; label: string })
           ))}
         </Svg>
       );
+    case "ai-project-stages":
+      return (
+        <Svg label={label} viewBox="0 0 640 280">
+          {[
+            ["Discovery", "worth solving?", 1],
+            ["Proof of concept", "can AI do it?", 2],
+            ["Pilot", "real users?", 3],
+            ["Production", "run reliably", 4],
+            ["Operate", "keep improving", 4],
+          ].map(([title, question, size], i) => {
+            const h = 40 + (size as number) * 24;
+            return (
+              <g key={title as string}>
+                <rect x={10 + i * 126} y={190 - h} width={104} height={h} rx={10} fill={["#dbeafe", "#ede9fe", "#fef3c7", "#dcfce7", "#dcfce7"][i]} stroke={["#93c5fd", "#c4b5fd", "#fcd34d", "#86efac", "#86efac"][i]} strokeWidth={2} />
+                <text x={62 + i * 126} y={212} textAnchor="middle" fontSize={14} fontWeight={700} fill={ink}>{title as string}</text>
+                <text x={62 + i * 126} y={232} textAnchor="middle" fontSize={12} fill={muted}>{question as string}</text>
+                {i < 3 && (
+                  <polygon points={`${118 + i * 126},${150} ${125 + i * 126},${139} ${132 + i * 126},${150} ${125 + i * 126},${161}`} fill="#f59e0b" />
+                )}
+              </g>
+            );
+          })}
+          <text x={20} y={30} fontSize={13} fill={muted}>investment grows only after each gate is passed</text>
+          <polygon points="468,25 475,15 482,25 475,35" fill="#f59e0b" />
+          <text x={490} y={30} fontSize={13} fontWeight={700} fill="#92400e">go/no-go gate</text>
+          <text x={320} y={264} textAnchor="middle" fontSize={12} fill={muted}>each gate: go · pivot · stop, decided on agreed evidence</text>
+        </Svg>
+      );
+    case "ai-plan-cone":
+      return (
+        <Svg label={label} viewBox="0 0 640 280">
+          <path d="M 40 40 L 600 120 L 600 150 L 40 230 Z" fill="#ede9fe" stroke="#c4b5fd" strokeWidth={2} />
+          <line x1={40} y1={135} x2={600} y2={135} stroke={muted} strokeWidth={1.5} strokeDasharray="5 4" />
+          {[
+            [40, "Idea", "± wide range"],
+            [200, "Discovery", ""],
+            [360, "PoC results", ""],
+            [520, "Pilot results", "firm estimate"],
+          ].map(([x, title, note]) => (
+            <g key={title as string}>
+              <line x1={x as number} y1={30} x2={x as number} y2={240} stroke="#cbd5e1" strokeWidth={1} />
+              <text x={(x as number) + 6} y={258} fontSize={13} fontWeight={700} fill={ink}>{title as string}</text>
+              {note && <text x={(x as number) + 6} y={274} fontSize={12} fill={muted}>{note as string}</text>}
+            </g>
+          ))}
+          <text x={230} y={92} fontSize={12} fill={muted}>optimistic</text>
+          <text x={230} y={190} fontSize={12} fill={muted}>pessimistic</text>
+          <text x={480} y={128} fontSize={12} fill={muted}>most likely</text>
+        </Svg>
+      );
+    case "ai-risk-matrix":
+      return (
+        <Svg label={label} viewBox="0 0 640 300">
+          {[0, 1, 2].map((row) =>
+            [0, 1, 2].map((col) => {
+              const score = (2 - row) + col;
+              const fill = score >= 3 ? "#fee2e2" : score === 2 ? "#fef3c7" : "#dcfce7";
+              const stroke = score >= 3 ? "#fca5a5" : score === 2 ? "#fcd34d" : "#86efac";
+              return <rect key={`${row}-${col}`} x={150 + col * 130} y={20 + row * 76} width={124} height={70} rx={8} fill={fill} stroke={stroke} strokeWidth={1.5} />;
+            })
+          )}
+          {["High", "Medium", "Low"].map((t, i) => (
+            <text key={t} x={140} y={60 + i * 76} textAnchor="end" fontSize={13} fill={ink}>{t}</text>
+          ))}
+          {["Low", "Medium", "High"].map((t, i) => (
+            <text key={t} x={212 + i * 130} y={268} textAnchor="middle" fontSize={13} fill={ink}>{t}</text>
+          ))}
+          <text x={30} y={135} fontSize={13} fontWeight={700} fill={muted} transform="rotate(-90 30 135)" textAnchor="middle">Likelihood</text>
+          <text x={345} y={292} textAnchor="middle" fontSize={13} fontWeight={700} fill={muted}>Impact</text>
+          <text x={472} y={128} textAnchor="middle" fontSize={12} fontWeight={700} fill={ink}>R1 wrong refunds</text>
+          <text x={342} y={52} textAnchor="middle" fontSize={12} fontWeight={700} fill={ink}>R2 model retired</text>
+          <text x={472} y={204} textAnchor="middle" fontSize={12} fontWeight={700} fill={ink}>unfair results</text>
+          <text x={212} y={204} textAnchor="middle" fontSize={12} fill={ink}>slow first reply</text>
+        </Svg>
+      );
+    case "value-metrics-tree":
+      return (
+        <Svg label={label} viewBox="0 0 640 300">
+          <ArrowDef />
+          <Box x={170} y={15} w={300} h={66} fill="#dcfce7" stroke="#86efac" label="Business outcome" sub="handling time −20%, same quality" />
+          <Box x={30} y={120} w={260} h={66} fill="#dbeafe" stroke="#93c5fd" label="Adoption" sub="drafts used · accepted vs edited" />
+          <Box x={350} y={120} w={260} h={66} fill="#fef3c7" stroke="#fcd34d" label="Cost" sub="model · platform · people" />
+          <Box x={30} y={222} w={260} h={66} fill="#ede9fe" stroke="#c4b5fd" label="AI quality" sub="eval score · groundedness · safety" />
+          <Arrow x1={160} y1={116} x2={250} y2={86} />
+          <Arrow x1={480} y1={116} x2={390} y2={86} />
+          <Arrow x1={160} y1={218} x2={160} y2={191} />
+          <text x={470} y={240} textAnchor="middle" fontSize={13} fill={muted}>ROI = (value − all costs)</text>
+          <text x={470} y={260} textAnchor="middle" fontSize={13} fill={muted}>÷ all costs</text>
+        </Svg>
+      );
     case "data-traffic-light":
       return (
         <Svg label={label} viewBox="0 0 640 250">

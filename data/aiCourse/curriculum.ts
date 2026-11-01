@@ -29,6 +29,10 @@ import { referenceArchitectures } from "@/data/aiCourse/lessons/24-reference-arc
 import { modelSelection } from "@/data/aiCourse/lessons/25-model-selection";
 import { securityPrivacyGovernance } from "@/data/aiCourse/lessons/26-security-privacy-governance";
 import { scalingAndLlmops } from "@/data/aiCourse/lessons/27-scaling-and-llmops";
+import { aiProjectLifecycle } from "@/data/aiCourse/lessons/28-ai-project-lifecycle";
+import { planningAiWork } from "@/data/aiCourse/lessons/29-planning-ai-work";
+import { aiRiskManagement } from "@/data/aiCourse/lessons/30-ai-risk-management";
+import { measuringAiValue } from "@/data/aiCourse/lessons/31-measuring-ai-value";
 
 export const COURSE_PATH = "/ai-skills-course";
 
@@ -131,10 +135,10 @@ export const MODULES: CourseModule[] = [
     summary: "Plan, run and deliver AI projects that actually reach production.",
     audience: "Project, program, technical project and delivery managers.",
     lessons: [
-      soon("ai-project-lifecycle", "The AI project lifecycle", "From idea to pilot to production, and why AI projects stall."),
-      soon("planning-ai-work", "Estimating and planning AI work", "Experiments, milestones, data work and evaluation in the plan."),
-      soon("ai-risk-management", "Managing AI risk and responsible AI", "Risk registers for AI, approvals, compliance and incident response."),
-      soon("measuring-ai-value", "Measuring value and ROI", "Choosing success metrics, baselines and reporting results honestly."),
+      published(aiProjectLifecycle),
+      published(planningAiWork),
+      published(aiRiskManagement),
+      published(measuringAiValue),
     ],
   },
   {

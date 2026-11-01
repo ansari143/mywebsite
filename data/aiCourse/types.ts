@@ -33,7 +33,11 @@ export type DiagramId =
   | "ai-platform"
   | "model-decision-ladder"
   | "governance-controls"
-  | "llm-gateway";
+  | "llm-gateway"
+  | "ai-project-stages"
+  | "ai-plan-cone"
+  | "ai-risk-matrix"
+  | "value-metrics-tree";
 
 /** One piece of lesson content. Text supports **bold** and `code`. */
 export type LessonBlock =
