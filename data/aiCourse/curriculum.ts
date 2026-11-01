@@ -38,6 +38,8 @@ import { requirementsForAi } from "@/data/aiCourse/lessons/33-requirements-for-a
 import { dataRequirements } from "@/data/aiCourse/lessons/34-data-requirements";
 import { agileForAi } from "@/data/aiCourse/lessons/35-agile-for-ai";
 import { aiForTeamCeremonies } from "@/data/aiCourse/lessons/36-ai-for-team-ceremonies";
+import { capstoneProjects } from "@/data/aiCourse/lessons/37-capstone-projects";
+import { aiCareerPlan } from "@/data/aiCourse/lessons/38-ai-career-plan";
 
 export const COURSE_PATH = "/ai-skills-course";
 
@@ -176,8 +178,8 @@ export const MODULES: CourseModule[] = [
     summary: "Put it all together, build proof of your skills and plan your next role.",
     audience: "Everyone who completes their track.",
     lessons: [
-      soon("capstone-projects", "Capstone projects by role", "A guided project for each role, with a checklist to show employers."),
-      soon("ai-career-plan", "Your AI career plan", "Portfolio, CV, interviews and the next 90 days of learning."),
+      published(capstoneProjects),
+      published(aiCareerPlan),
     ],
   },
 ];

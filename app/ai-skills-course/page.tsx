@@ -28,7 +28,7 @@ const faqs = [
   ["Is it really free?", "Yes. Every lesson and quiz is free, with no sign-up. Your progress is saved in your browser."],
   ["How long does it take?", "Each lesson takes 10 to 20 minutes. Foundations takes about an hour and a half. Doing one lesson a day is a great pace."],
   ["How is this different from the AI Agents video course?", "This is a text course with diagrams covering AI skills for every role in a tech team. The AI Agents course is a video series focused on building AI agents. They work well together."],
-  ["How often are new lessons added?", "New lessons are published regularly, in curriculum order. Lessons marked \"coming soon\" are next."],
+  ["Is the whole course available?", "Yes. All four levels are published, from Foundations to the role tracks and the capstone. Lessons are reviewed and updated as AI tools and good practice change."],
 ];
 
 export default function AiSkillsCoursePage() {
@@ -69,9 +69,9 @@ export default function AiSkillsCoursePage() {
         <dl className="mt-6 grid max-w-2xl grid-cols-2 gap-3 sm:grid-cols-4">
           {[
             ["4", "levels"],
-            [String(allLessons.length), "lessons planned"],
+            [String(allLessons.length), "lessons"],
             [String(ROLES.length), "role paths"],
-            [String(publishedLessons.length), "lessons live now"],
+            [String(Math.round(totalMinutes / 60)), "hours of learning"],
           ].map(([value, label]) => (
             <div key={label} className="rounded-2xl border border-slate-200 bg-white p-3 text-center">
               <dt className="sr-only">{label}</dt>

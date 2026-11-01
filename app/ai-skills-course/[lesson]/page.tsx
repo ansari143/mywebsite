@@ -167,6 +167,13 @@ export default async function LessonPage({ params }: Props) {
             <span className="mt-1 block font-semibold text-slate-900">{AI_COURSE.title}</span>
           </Link>
         )}
+        {!next && (
+          <Link href={COURSE_PATH} className="site-section block py-4 text-right hover:border-violet-300 sm:py-5">
+            <span className="text-sm text-slate-500">Course complete 🎉</span>
+            <span className="mt-1 block font-semibold text-slate-900">Back to {AI_COURSE.title}</span>
+            <span className="mt-1 block text-sm text-slate-500">Check your progress and revisit the lessons for your role.</span>
+          </Link>
+        )}
         {next &&
           (next.content ? (
             <Link href={`${COURSE_PATH}/${next.slug}`} className="site-section block py-4 text-right hover:border-violet-300 sm:py-5">

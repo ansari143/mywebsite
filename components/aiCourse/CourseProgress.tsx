@@ -48,7 +48,7 @@ export function CourseProgressSummary({
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <p className="font-semibold text-slate-900">Your progress</p>
         <p className="text-sm text-slate-700">
-          {done} of {lessons.length} published lessons completed
+          {done} of {lessons.length} lessons completed
         </p>
       </div>
       <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-white" role="progressbar" aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100} aria-label="Course progress">
@@ -60,7 +60,7 @@ export function CourseProgressSummary({
         </Link>
       ) : (
         <p className="mt-4 text-sm font-semibold text-emerald-800">
-          🎉 You have completed every published lesson. New lessons are added regularly, so check back soon.
+          🎉 You have completed every lesson in the course. Next, finish your capstone project and follow your 90-day plan.
         </p>
       )}
       <p className="mt-3 text-xs text-slate-600">Progress is saved in this browser. No account needed.</p>

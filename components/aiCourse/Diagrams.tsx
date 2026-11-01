@@ -850,6 +850,41 @@ export default function Diagram({ id, label }: { id: DiagramId; label: string })
           <text x={380} y={296} textAnchor="middle" fontSize={12} fill={muted}>green = human conversation and decisions</text>
         </Svg>
       );
+    case "capstone-flow":
+      return (
+        <Svg label={label} viewBox="0 0 640 230">
+          <ArrowDef />
+          {[
+            ["Real problem", "2-sentence statement", "#dbeafe", "#93c5fd"],
+            ["Build small", "about one week", "#ede9fe", "#c4b5fd"],
+            ["Measure", "realistic cases + failures", "#fef3c7", "#fcd34d"],
+            ["Write up", "results + limitations", "#dcfce7", "#86efac"],
+          ].map(([title, sub, fill, stroke], i) => (
+            <g key={title}>
+              <Box x={10 + i * 158} y={40} w={145} h={78} fill={fill} stroke={stroke} label={title} sub={sub} />
+              {i < 3 && <Arrow x1={157 + i * 158} y1={79} x2={166 + i * 158} y2={79} />}
+            </g>
+          ))}
+          <path d="M 398 122 C 398 175, 240 175, 240 126" fill="none" stroke={muted} strokeWidth={2} strokeDasharray="6 5" markerEnd="url(#arrow)" />
+          <text x={320} y={185} textAnchor="middle" fontSize={12} fill={muted}>improve once or twice</text>
+          <text x={320} y={218} textAnchor="middle" fontSize={13} fontWeight={700} fill={ink}>Result: evidence you can show a manager or employer</text>
+        </Svg>
+      );
+    case "career-bridge":
+      return (
+        <Svg label={label} viewBox="0 0 640 260">
+          <ArrowDef />
+          <Box x={15} y={80} w={165} h={90} fill="#f1f5f9" stroke="#cbd5e1" label="Your role today" sub="dev, QA, BA, lead, PM, SM" />
+          <path d="M 190 160 Q 315 45 425 148" fill="none" stroke="#c4b5fd" strokeWidth={14} strokeLinecap="round" />
+          <text x={320} y={48} textAnchor="middle" fontSize={14} fontWeight={700} fill={ink}>+ AI skills (this course)</text>
+          <text x={320} y={68} textAnchor="middle" fontSize={12} fill={muted}>+ capstone and portfolio evidence</text>
+          <Arrow x1={432} y1={153} x2={455} y2={162} />
+          <Box x={460} y={80} w={165} h={90} fill="#dcfce7" stroke="#86efac" label="Your AI role" sub="engineer, architect…" />
+          <text x={97} y={200} textAnchor="middle" fontSize={12} fill={muted}>existing expertise</text>
+          <text x={542} y={200} textAnchor="middle" fontSize={12} fill={muted}>expertise + AI</text>
+          <text x={320} y={240} textAnchor="middle" fontSize={13} fill={muted}>90-day plan · keep learning the fundamentals</text>
+        </Svg>
+      );
     case "data-traffic-light":
       return (
         <Svg label={label} viewBox="0 0 640 250">

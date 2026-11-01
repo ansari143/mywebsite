@@ -42,7 +42,9 @@ export type DiagramId =
   | "ai-requirement-parts"
   | "ai-data-kinds"
   | "experiment-cycle"
-  | "ceremony-ai-map";
+  | "ceremony-ai-map"
+  | "capstone-flow"
+  | "career-bridge";
 
 /** One piece of lesson content. Text supports **bold** and `code`. */
 export type LessonBlock =
