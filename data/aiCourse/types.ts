@@ -40,7 +40,9 @@ export type DiagramId =
   | "value-metrics-tree"
   | "use-case-fit"
   | "ai-requirement-parts"
-  | "ai-data-kinds";
+  | "ai-data-kinds"
+  | "experiment-cycle"
+  | "ceremony-ai-map";
 
 /** One piece of lesson content. Text supports **bold** and `code`. */
 export type LessonBlock =

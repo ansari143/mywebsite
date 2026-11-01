@@ -36,6 +36,8 @@ import { measuringAiValue } from "@/data/aiCourse/lessons/31-measuring-ai-value"
 import { findingAiUseCases } from "@/data/aiCourse/lessons/32-finding-ai-use-cases";
 import { requirementsForAi } from "@/data/aiCourse/lessons/33-requirements-for-ai";
 import { dataRequirements } from "@/data/aiCourse/lessons/34-data-requirements";
+import { agileForAi } from "@/data/aiCourse/lessons/35-agile-for-ai";
+import { aiForTeamCeremonies } from "@/data/aiCourse/lessons/36-ai-for-team-ceremonies";
 
 export const COURSE_PATH = "/ai-skills-course";
 
@@ -163,8 +165,8 @@ export const MODULES: CourseModule[] = [
     summary: "Help teams adopt AI well, with experiments and good working agreements.",
     audience: "Scrum Masters, agile coaches, team leads.",
     lessons: [
-      soon("agile-for-ai", "Agile for AI work", "Spikes, uncertainty, definition of done for AI features and team learning."),
-      soon("ai-for-team-ceremonies", "Using AI in team ceremonies", "Planning, refinement, stand-ups and retrospectives with AI helpers, safely."),
+      published(agileForAi),
+      published(aiForTeamCeremonies),
     ],
   },
   {

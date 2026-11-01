@@ -808,6 +808,48 @@ export default function Diagram({ id, label }: { id: DiagramId; label: string })
           <path d="M 455 258 L 380 258 L 380 195" fill="none" stroke={muted} strokeWidth={2} strokeDasharray="6 5" markerEnd="url(#arrow)" />
         </Svg>
       );
+    case "experiment-cycle":
+      return (
+        <Svg label={label} viewBox="0 0 640 300">
+          <ArrowDef />
+          <Box x={235} y={10} w={170} h={66} fill="#dbeafe" stroke="#93c5fd" label="Hypothesis" sub="change → expected score" />
+          <Box x={450} y={117} w={170} h={66} fill="#ede9fe" stroke="#c4b5fd" label="Try it" sub="time-boxed" />
+          <Box x={235} y={224} w={170} h={66} fill="#fef3c7" stroke="#fcd34d" label="Measure" sub="on the evaluation set" />
+          <Box x={20} y={117} w={170} h={66} fill="#dcfce7" stroke="#86efac" label="Decide" sub="keep · change · drop" />
+          <Arrow x1={410} y1={50} x2={500} y2={112} />
+          <Arrow x1={530} y1={188} x2={410} y2={252} />
+          <Arrow x1={230} y1={252} x2={110} y2={188} />
+          <Arrow x1={110} y1={112} x2={230} y2={50} />
+          <text x={320} y={146} textAnchor="middle" fontSize={14} fontWeight={700} fill={ink}>days, not months</text>
+          <text x={320} y={166} textAnchor="middle" fontSize={12} fill={muted}>every cycle teaches something</text>
+        </Svg>
+      );
+    case "ceremony-ai-map":
+      return (
+        <Svg label={label} viewBox="0 0 640 300">
+          <text x={210} y={24} textAnchor="middle" fontSize={13} fontWeight={700} fill={muted}>AI before</text>
+          <text x={380} y={24} textAnchor="middle" fontSize={13} fontWeight={700} fill={muted}>during: people</text>
+          <text x={545} y={24} textAnchor="middle" fontSize={13} fontWeight={700} fill={muted}>AI after</text>
+          {[
+            ["Refinement", "draft criteria, gaps", "team discusses", "updated stories"],
+            ["Planning", "backlog summary", "team estimates", "task breakdown"],
+            ["Stand-up", "board summary", "people talk", "—"],
+            ["Review", "release notes", "demo + feedback", "feedback themes"],
+            ["Retro", "group anonymous notes", "safe conversation", "track actions"],
+          ].map(([name, before, during, after], i) => (
+            <g key={name}>
+              <text x={100} y={60 + i * 50} textAnchor="end" fontSize={14} fontWeight={700} fill={ink}>{name}</text>
+              <rect x={115} y={40 + i * 50} width={190} height={34} rx={8} fill="#dbeafe" stroke="#93c5fd" strokeWidth={1.5} />
+              <text x={210} y={62 + i * 50} textAnchor="middle" fontSize={12} fill={ink}>{before}</text>
+              <rect x={310} y={40 + i * 50} width={140} height={34} rx={8} fill="#dcfce7" stroke="#86efac" strokeWidth={1.5} />
+              <text x={380} y={62 + i * 50} textAnchor="middle" fontSize={12} fontWeight={700} fill={ink}>{during}</text>
+              <rect x={455} y={40 + i * 50} width={180} height={34} rx={8} fill="#dbeafe" stroke="#93c5fd" strokeWidth={1.5} />
+              <text x={545} y={62 + i * 50} textAnchor="middle" fontSize={12} fill={ink}>{after}</text>
+            </g>
+          ))}
+          <text x={380} y={296} textAnchor="middle" fontSize={12} fill={muted}>green = human conversation and decisions</text>
+        </Svg>
+      );
     case "data-traffic-light":
       return (
         <Svg label={label} viewBox="0 0 640 250">
