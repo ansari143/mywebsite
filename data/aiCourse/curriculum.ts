@@ -20,6 +20,11 @@ import { ragInPractice } from "@/data/aiCourse/lessons/15-rag-in-practice";
 import { agentsInPractice } from "@/data/aiCourse/lessons/16-agents-in-practice";
 import { guardrailsAndSecurity } from "@/data/aiCourse/lessons/17-guardrails-and-security";
 import { shippingAndMonitoring } from "@/data/aiCourse/lessons/18-shipping-and-monitoring";
+import { evaluationStrategy } from "@/data/aiCourse/lessons/19-evaluation-strategy";
+import { buildingEvalDatasets } from "@/data/aiCourse/lessons/20-building-eval-datasets";
+import { metricsAndLlmJudges } from "@/data/aiCourse/lessons/21-metrics-and-llm-judges";
+import { redTeaming } from "@/data/aiCourse/lessons/22-red-teaming";
+import { evalsInCi } from "@/data/aiCourse/lessons/23-evals-in-ci";
 
 export const COURSE_PATH = "/ai-skills-course";
 
@@ -95,11 +100,11 @@ export const MODULES: CourseModule[] = [
     summary: "Measure and improve AI quality. For testers and QA moving into AI evaluation.",
     audience: "Testers, QA, automation engineers.",
     lessons: [
-      soon("evaluation-strategy", "An evaluation strategy for AI features", "What to measure, when, and how evaluation differs from traditional testing."),
-      soon("building-eval-datasets", "Building evaluation datasets", "Golden sets, edge cases, coverage by user group and keeping data fresh."),
-      soon("metrics-and-llm-judges", "Metrics, rubrics and LLM-as-judge", "Scoring open-ended answers reliably, and checking the judge itself."),
-      soon("red-teaming", "Red teaming and adversarial testing", "Prompt injection, jailbreaks, data leakage and harmful output tests."),
-      soon("evals-in-ci", "Evaluation in CI and production", "Regression gates, A/B tests and monitoring quality after release."),
+      published(evaluationStrategy),
+      published(buildingEvalDatasets),
+      published(metricsAndLlmJudges),
+      published(redTeaming),
+      published(evalsInCi),
     ],
   },
   {

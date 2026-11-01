@@ -24,7 +24,12 @@ export type DiagramId =
   | "chunking-overlap"
   | "mcp-architecture"
   | "defense-layers"
-  | "ai-production-loop";
+  | "ai-production-loop"
+  | "eval-stages"
+  | "dataset-coverage"
+  | "judge-calibration"
+  | "attack-surface"
+  | "eval-pipeline";
 
 /** One piece of lesson content. Text supports **bold** and `code`. */
 export type LessonBlock =

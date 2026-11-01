@@ -431,6 +431,121 @@ export default function Diagram({ id, label }: { id: DiagramId; label: string })
           <text x={320} y={172} textAnchor="middle" fontSize={13} fill={ink}>flag off → trace → fix</text>
         </Svg>
       );
+    case "eval-stages":
+      return (
+        <Svg label={label} viewBox="0 0 640 260">
+          <ArrowDef />
+          {[
+            ["Prototype", "promising?", "small hand-checked set", "#f1f5f9", "#cbd5e1"],
+            ["Development", "better each change?", "eval set per change", "#dbeafe", "#93c5fd"],
+            ["Pre-release", "meets thresholds?", "full eval + red team", "#ede9fe", "#c4b5fd"],
+            ["Production", "working for users?", "feedback + A/B + drift", "#dcfce7", "#86efac"],
+          ].map(([title, question, method, fill, stroke], i) => (
+            <g key={title}>
+              <rect x={10 + i * 158} y={40} width={145} height={170} rx={14} fill={fill} stroke={stroke} strokeWidth={2} />
+              <text x={82 + i * 158} y={72} textAnchor="middle" fontSize={16} fontWeight={700} fill={ink}>{title}</text>
+              <text x={82 + i * 158} y={110} textAnchor="middle" fontSize={13} fontWeight={700} fill="#6d28d9">{question}</text>
+              <text x={82 + i * 158} y={150} textAnchor="middle" fontSize={12} fill={ink}>{method}</text>
+              {i < 3 && <Arrow x1={157 + i * 158} y1={125} x2={166 + i * 158} y2={125} />}
+            </g>
+          ))}
+          <text x={320} y={242} textAnchor="middle" fontSize={13} fill={muted}>Each stage answers a different question</text>
+        </Svg>
+      );
+    case "dataset-coverage":
+      return (
+        <Svg label={label} viewBox="0 0 640 300">
+          {["Easy", "Typical", "Hard", "Adversarial"].map((col, c) => (
+            <text key={col} x={215 + c * 110} y={40} textAnchor="middle" fontSize={14} fontWeight={700} fill={ink}>{col}</text>
+          ))}
+          {[
+            ["Policy Q&A", [12, 30, 15, 10]],
+            ["Summarise", [8, 20, 10, 6]],
+            ["Extract fields", [10, 18, 0, 4]],
+            ["No answer / out of scope", [0, 8, 6, 5]],
+          ].map(([row, counts], r) => (
+            <g key={row as string}>
+              <text x={150} y={84 + r * 52} textAnchor="end" fontSize={13} fontWeight={600} fill={ink}>{row as string}</text>
+              {(counts as number[]).map((n, c) => (
+                <g key={c}>
+                  <rect x={162 + c * 110} y={58 + r * 52} width={100} height={42} rx={8} fill={n === 0 ? "#fee2e2" : n < 8 ? "#fef3c7" : "#dcfce7"} stroke={n === 0 ? "#ef4444" : n < 8 ? "#f59e0b" : "#22c55e"} strokeWidth={1.5} />
+                  <text x={212 + c * 110} y={84 + r * 52} textAnchor="middle" fontSize={14} fontWeight={700} fill={ink}>{n === 0 ? "gap!" : n}</text>
+                </g>
+              ))}
+            </g>
+          ))}
+          <text x={320} y={286} textAnchor="middle" fontSize={13} fill={muted}>Also tag each case by language, region and user group</text>
+        </Svg>
+      );
+    case "judge-calibration":
+      return (
+        <Svg label={label} viewBox="0 0 640 300">
+          <ArrowDef />
+          <Box x={20} y={110} w={140} h={70} fill="#f1f5f9" stroke="#cbd5e1" label="100 outputs" sub="same sample" />
+          <Arrow x1={165} y1={130} x2={235} y2={80} />
+          <Arrow x1={165} y1={160} x2={235} y2={215} />
+          <Box x={240} y={45} w={160} h={70} fill="#dbeafe" stroke="#93c5fd" label="Human scores" sub="with the rubric" />
+          <Box x={240} y={180} w={160} h={70} fill="#ede9fe" stroke="#c4b5fd" label="Judge scores" sub="same rubric" />
+          <Arrow x1={405} y1={80} x2={470} y2={135} />
+          <Arrow x1={405} y1={215} x2={470} y2={160} />
+          <Box x={475} y={110} w={150} h={75} fill="#dcfce7" stroke="#86efac" label="Agreement" sub="e.g. 92% · kappa" />
+          <text x={550} y={215} textAnchor="middle" fontSize={12} fill={muted}>low? fix rubric or</text>
+          <text x={550} y={232} textAnchor="middle" fontSize={12} fill={muted}>judge prompt, re-test</text>
+        </Svg>
+      );
+    case "attack-surface":
+      return (
+        <Svg label={label} viewBox="0 0 640 320">
+          <ArrowDef />
+          {["User messages", "Uploaded files", "Retrieved docs", "Web pages", "Tool results"].map((src, i) => (
+            <g key={src}>
+              <rect x={15} y={25 + i * 56} width={160} height={42} rx={10} fill="#fee2e2" stroke="#fca5a5" strokeWidth={1.5} />
+              <text x={95} y={51 + i * 56} textAnchor="middle" fontSize={14} fill={ink}>{src}</text>
+              <Arrow x1={180} y1={46 + i * 56} x2={248} y2={160} />
+            </g>
+          ))}
+          <Box x={255} y={115} w={130} h={90} fill="#ede9fe" stroke="#c4b5fd" label="AI system" sub="model + tools" />
+          {[
+            ["Shown to users", "#fef3c7", "#fcd34d"],
+            ["Stored", "#fef3c7", "#fcd34d"],
+            ["Sent (email, API)", "#fef3c7", "#fcd34d"],
+            ["Actions taken", "#fef3c7", "#fcd34d"],
+          ].map(([out, fill, stroke], i) => (
+            <g key={out}>
+              <Arrow x1={390} y1={160} x2={450} y2={56 + i * 64} />
+              <rect x={455} y={35 + i * 64} width={170} height={42} rx={10} fill={fill} stroke={stroke} strokeWidth={1.5} />
+              <text x={540} y={61 + i * 64} textAnchor="middle" fontSize={14} fill={ink}>{out}</text>
+            </g>
+          ))}
+          <text x={95} y={312} textAnchor="middle" fontSize={12} fontWeight={700} fill="#b91c1c">untrusted inputs</text>
+          <text x={540} y={312} textAnchor="middle" fontSize={12} fontWeight={700} fill="#92400e">where harm happens</text>
+        </Svg>
+      );
+    case "eval-pipeline":
+      return (
+        <Svg label={label} viewBox="0 0 640 300">
+          <ArrowDef />
+          {[
+            ["Change", "prompt, model, docs", "#f1f5f9", "#cbd5e1"],
+            ["Unit tests", "mocks, every commit", "#dbeafe", "#93c5fd"],
+            ["Smoke eval", "subset + zero-tolerance", "#dbeafe", "#93c5fd"],
+            ["Full eval", "all slices + attacks", "#ede9fe", "#c4b5fd"],
+          ].map(([title, sub, fill, stroke], i) => (
+            <g key={title}>
+              <Box x={10 + i * 158} y={30} w={145} h={78} fill={fill} stroke={stroke} label={title} sub={sub} />
+              {i < 3 && <Arrow x1={157 + i * 158} y1={69} x2={166 + i * 158} y2={69} />}
+            </g>
+          ))}
+          <Arrow x1={556} y1={112} x2={556} y2={145} />
+          <Box x={440} y={150} w={190} h={78} fill="#fef3c7" stroke="#fcd34d" label="Gate" sub="vs baseline + thresholds" />
+          <Arrow x1={435} y1={189} x2={355} y2={189} label="pass" />
+          <Box x={200} y={150} w={150} h={78} fill="#dcfce7" stroke="#86efac" label="Release" sub="gradual rollout" />
+          <Arrow x1={195} y1={189} x2={165} y2={189} />
+          <Box x={10} y={150} w={150} h={78} fill="#dcfce7" stroke="#86efac" label="Production" sub="feedback, A/B, drift" />
+          <path d="M 85 233 C 85 290, 320 290, 320 260" fill="none" stroke={muted} strokeWidth={2} strokeDasharray="6 5" />
+          <text x={210} y={290} textAnchor="middle" fontSize={12} fill={muted}>failures become new dataset cases</text>
+        </Svg>
+      );
     case "data-traffic-light":
       return (
         <Svg label={label} viewBox="0 0 640 250">
