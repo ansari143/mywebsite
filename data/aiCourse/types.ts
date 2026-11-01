@@ -19,7 +19,12 @@ export type DiagramId =
   | "agent-loop"
   | "eval-cycle"
   | "cost-levers"
-  | "sdlc-ai";
+  | "sdlc-ai"
+  | "llm-app-architecture"
+  | "chunking-overlap"
+  | "mcp-architecture"
+  | "defense-layers"
+  | "ai-production-loop";
 
 /** One piece of lesson content. Text supports **bold** and `code`. */
 export type LessonBlock =

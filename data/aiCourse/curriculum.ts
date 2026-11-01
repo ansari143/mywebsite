@@ -15,6 +15,11 @@ import { toolsAndAgents } from "@/data/aiCourse/lessons/10-tools-and-agents";
 import { evaluatingAiQuality } from "@/data/aiCourse/lessons/11-evaluating-ai-quality";
 import { costSpeedAndScale } from "@/data/aiCourse/lessons/12-cost-speed-and-scale";
 import { aiAcrossTheSdlc } from "@/data/aiCourse/lessons/13-ai-across-the-sdlc";
+import { firstLlmApp } from "@/data/aiCourse/lessons/14-first-llm-app";
+import { ragInPractice } from "@/data/aiCourse/lessons/15-rag-in-practice";
+import { agentsInPractice } from "@/data/aiCourse/lessons/16-agents-in-practice";
+import { guardrailsAndSecurity } from "@/data/aiCourse/lessons/17-guardrails-and-security";
+import { shippingAndMonitoring } from "@/data/aiCourse/lessons/18-shipping-and-monitoring";
 
 export const COURSE_PATH = "/ai-skills-course";
 
@@ -76,11 +81,11 @@ export const MODULES: CourseModule[] = [
     summary: "Build reliable AI features and agents. For developers moving into AI engineering.",
     audience: "Developers, tech leads.",
     lessons: [
-      soon("first-llm-app", "Your first LLM-powered feature", "Calling a model API, prompts in code, structured output and error handling."),
-      soon("rag-in-practice", "RAG in practice", "Chunking, embeddings, vector stores, retrieval quality and citations."),
-      soon("agents-in-practice", "Agents and MCP in practice", "Tool design, step limits, the Model Context Protocol and human approval."),
-      soon("guardrails-and-security", "Guardrails and security for AI apps", "Input and output checks, prompt injection defence and least privilege."),
-      soon("shipping-and-monitoring", "Shipping and monitoring AI features", "Logging, tracing, feedback loops, cost tracking and incident handling."),
+      published(firstLlmApp),
+      published(ragInPractice),
+      published(agentsInPractice),
+      published(guardrailsAndSecurity),
+      published(shippingAndMonitoring),
     ],
   },
   {

@@ -326,6 +326,111 @@ export default function Diagram({ id, label }: { id: DiagramId; label: string })
           <text x={85} y={225} textAnchor="middle" fontSize={14} fontWeight={700} fill={ink}>every decision</text>
         </Svg>
       );
+    case "llm-app-architecture":
+      return (
+        <Svg label={label} viewBox="0 0 640 300">
+          <ArrowDef />
+          <Box x={10} y={95} w={120} h={80} fill="#f1f5f9" stroke="#cbd5e1" label="User's app" sub="browser / mobile" />
+          <Arrow x1={135} y1={135} x2={175} y2={135} />
+          <rect x={180} y={20} width={270} height={240} rx={16} fill="#eff6ff" stroke="#93c5fd" strokeWidth={2} />
+          <text x={315} y={46} textAnchor="middle" fontSize={16} fontWeight={700} fill="#1d4ed8">Your backend</text>
+          {[
+            ["Auth + limits", 62],
+            ["Prompt template v3", 104],
+            ["Validate output", 146],
+            ["Log + cost tracking", 188],
+          ].map(([text, y]) => (
+            <g key={text as string}>
+              <rect x={200} y={y as number} width={230} height={34} rx={10} fill="#ffffff" stroke="#bfdbfe" strokeWidth={1.5} />
+              <text x={315} y={(y as number) + 22} textAnchor="middle" fontSize={14} fill={ink}>{text as string}</text>
+            </g>
+          ))}
+          <text x={315} y={244} textAnchor="middle" fontSize={12} fill={muted}>🔑 API key stays here</text>
+          <Arrow x1={455} y1={120} x2={495} y2={120} label="request" />
+          <Arrow x1={495} y1={160} x2={455} y2={160} label="response" />
+          <Box x={500} y={95} w={130} h={80} fill="#ede9fe" stroke="#c4b5fd" label="Model API" sub="provider" />
+        </Svg>
+      );
+    case "chunking-overlap":
+      return (
+        <Svg label={label} viewBox="0 0 640 280">
+          <rect x={20} y={20} width={600} height={70} rx={12} fill="#f1f5f9" stroke="#cbd5e1" strokeWidth={2} />
+          <text x={36} y={48} fontSize={15} fontWeight={700} fill={ink}>Leave Policy v4</text>
+          <text x={36} y={72} fontSize={13} fill={muted}>§1 Eligibility … §2 Requesting leave … §3 Carry-over … §4 Sick leave …</text>
+          {[
+            { x: 20, label: "Chunk 1", sub: "§1 + start of §2", fill: "#dbeafe", stroke: "#3b82f6" },
+            { x: 163, label: "Chunk 2", sub: "end of §2 + §3", fill: "#ede9fe", stroke: "#8b5cf6" },
+            { x: 306, label: "Chunk 3", sub: "§3 + start of §4", fill: "#dcfce7", stroke: "#22c55e" },
+            { x: 449, label: "Chunk 4", sub: "§4", fill: "#fef3c7", stroke: "#f59e0b" },
+          ].map((c) => (
+            <g key={c.label}>
+              <rect x={c.x} y={120} width={171} height={80} rx={12} fill={c.fill} stroke={c.stroke} strokeWidth={2} opacity={0.85} />
+              <text x={c.x + 86} y={152} textAnchor="middle" fontSize={15} fontWeight={700} fill={ink}>{c.label}</text>
+              <text x={c.x + 86} y={174} textAnchor="middle" fontSize={12} fill={muted}>{c.sub}</text>
+            </g>
+          ))}
+          <text x={320} y={232} textAnchor="middle" fontSize={13} fill={ink}>Overlapping edges keep context · each chunk stores metadata:</text>
+          <text x={320} y={254} textAnchor="middle" fontSize={13} fontWeight={700} fill="#1d4ed8">title · section · version · date · access group</text>
+        </Svg>
+      );
+    case "mcp-architecture":
+      return (
+        <Svg label={label} viewBox="0 0 640 320">
+          <ArrowDef />
+          <rect x={20} y={40} width={230} height={240} rx={16} fill="#ede9fe" stroke="#c4b5fd" strokeWidth={2} />
+          <text x={135} y={68} textAnchor="middle" fontSize={16} fontWeight={700} fill="#6d28d9">MCP host</text>
+          <text x={135} y={88} textAnchor="middle" fontSize={12} fill={muted}>AI assistant, IDE or agent</text>
+          {["Client A", "Client B", "Client C"].map((c, i) => (
+            <g key={c}>
+              <rect x={45} y={105 + i * 56} width={180} height={42} rx={10} fill="#ffffff" stroke="#c4b5fd" strokeWidth={1.5} />
+              <text x={135} y={131 + i * 56} textAnchor="middle" fontSize={14} fill={ink}>{c}</text>
+              <Arrow x1={230} y1={126 + i * 56} x2={355} y2={126 + i * 56} />
+            </g>
+          ))}
+          {[
+            ["Ticket server", "tools: create, search"],
+            ["Docs server", "resources: pages"],
+            ["Database server", "tools: read-only query"],
+          ].map(([title, sub], i) => (
+            <Box key={title} x={360} y={100 + i * 56} w={260} h={50} fill="#dbeafe" stroke="#93c5fd" label={title} sub={sub} />
+          ))}
+          <text x={490} y={300} textAnchor="middle" fontSize={12} fill={muted}>Servers expose tools · resources · prompts</text>
+        </Svg>
+      );
+    case "defense-layers":
+      return (
+        <Svg label={label} viewBox="0 0 640 320">
+          {[
+            ["Input checks: size, rate, abuse patterns", "#f1f5f9", "#cbd5e1"],
+            ["Separation: untrusted content marked as data", "#dbeafe", "#93c5fd"],
+            ["Least privilege: scoped tools and data", "#ede9fe", "#c4b5fd"],
+            ["Output handling: validate, escape, never execute blindly", "#fef3c7", "#fcd34d"],
+            ["Human approval for risky actions", "#fee2e2", "#fca5a5"],
+            ["Monitoring, alerts and a kill switch", "#dcfce7", "#86efac"],
+          ].map(([text, fill, stroke], i) => (
+            <g key={text}>
+              <rect x={20 + i * 12} y={18 + i * 48} width={600 - i * 24} height={40} rx={10} fill={fill} stroke={stroke} strokeWidth={2} />
+              <text x={320} y={44 + i * 48} textAnchor="middle" fontSize={15} fontWeight={600} fill={ink}>{`${i + 1}. ${text}`}</text>
+            </g>
+          ))}
+        </Svg>
+      );
+    case "ai-production-loop":
+      return (
+        <Svg label={label} viewBox="0 0 640 320">
+          <ArrowDef />
+          <Box x={235} y={20} w={170} h={64} fill="#dbeafe" stroke="#93c5fd" label="Release" sub="flag, shadow, 1→100%" />
+          <Box x={455} y={130} w={170} h={64} fill="#ede9fe" stroke="#c4b5fd" label="Observe" sub="traces + dashboards" />
+          <Box x={235} y={240} w={170} h={64} fill="#fef3c7" stroke="#fcd34d" label="Learn" sub="feedback + samples" />
+          <Box x={15} y={130} w={170} h={64} fill="#dcfce7" stroke="#86efac" label="Improve" sub="fix + re-run evals" />
+          <Arrow x1={410} y1={60} x2={500} y2={125} />
+          <Arrow x1={530} y1={200} x2={410} y2={260} />
+          <Arrow x1={230} y1={265} x2={110} y2={200} />
+          <Arrow x1={110} y1={125} x2={230} y2={60} />
+          <text x={320} y={152} textAnchor="middle" fontSize={14} fontWeight={700} fill="#b91c1c">Incident?</text>
+          <text x={320} y={172} textAnchor="middle" fontSize={13} fill={ink}>flag off → trace → fix</text>
+        </Svg>
+      );
     case "data-traffic-light":
       return (
         <Svg label={label} viewBox="0 0 640 250">
