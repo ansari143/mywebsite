@@ -743,6 +743,71 @@ export default function Diagram({ id, label }: { id: DiagramId; label: string })
           <text x={470} y={260} textAnchor="middle" fontSize={13} fill={muted}>÷ all costs</text>
         </Svg>
       );
+    case "use-case-fit":
+      return (
+        <Svg label={label} viewBox="0 0 640 310">
+          {[
+            [0, 0, "AI fits well", "drafts, summaries, search", "#dcfce7", "#86efac"],
+            [1, 0, "AI assists, person decides", "claims review, contract checks", "#fef3c7", "#fcd34d"],
+            [0, 1, "Rule or ordinary code", "totals, fixed approval limits", "#dbeafe", "#93c5fd"],
+            [1, 1, "Rules plus people", "audited, high-stakes decisions", "#f1f5f9", "#cbd5e1"],
+          ].map(([col, row, title, sub, fill, stroke]) => (
+            <g key={title as string}>
+              <rect x={110 + (col as number) * 260} y={15 + (row as number) * 125} width={250} height={115} rx={12} fill={fill as string} stroke={stroke as string} strokeWidth={2} />
+              <text x={235 + (col as number) * 260} y={66 + (row as number) * 125} textAnchor="middle" fontSize={16} fontWeight={700} fill={ink}>{title as string}</text>
+              <text x={235 + (col as number) * 260} y={90 + (row as number) * 125} textAnchor="middle" fontSize={13} fill={muted}>{sub as string}</text>
+            </g>
+          ))}
+          <text x={100} y={75} textAnchor="end" fontSize={13} fill={ink}>Varied,</text>
+          <text x={100} y={93} textAnchor="end" fontSize={13} fill={ink}>language-heavy</text>
+          <text x={100} y={200} textAnchor="end" fontSize={13} fill={ink}>Structured,</text>
+          <text x={100} y={218} textAnchor="end" fontSize={13} fill={ink}>clear rules</text>
+          <text x={235} y={285} textAnchor="middle" fontSize={13} fill={ink}>Errors cheap or easy to catch</text>
+          <text x={495} y={285} textAnchor="middle" fontSize={13} fill={ink}>Errors costly or hard to catch</text>
+          <text x={370} y={305} textAnchor="middle" fontSize={12} fontWeight={700} fill={muted}>cost of a mistake →</text>
+        </Svg>
+      );
+    case "ai-requirement-parts":
+      return (
+        <Svg label={label} viewBox="0 0 640 300">
+          <rect x={235} y={115} width={170} height={70} rx={14} fill="#ede9fe" stroke="#c4b5fd" strokeWidth={2} />
+          <text x={320} y={146} textAnchor="middle" fontSize={16} fontWeight={700} fill={ink}>AI requirement</text>
+          <text x={320} y={166} textAnchor="middle" fontSize={12} fill={muted}>testable, shared picture</text>
+          {[
+            [20, 20, "1. Task + users", "what, for whom, where"],
+            [420, 20, "2. Examples", "good, bad, escalate"],
+            [20, 215, "4. Failure behaviour", "unsure, nothing found, down"],
+            [420, 215, "5. Boundaries", "refuse, never show, never do"],
+          ].map(([x, y, title, sub]) => (
+            <g key={title as string}>
+              <Box x={x as number} y={y as number} w={200} h={64} fill="#dbeafe" stroke="#93c5fd" label={title as string} sub={sub as string} />
+              <line x1={(x as number) < 300 ? 220 : 420} y1={(y as number) < 100 ? 70 : 230} x2={(x as number) < 300 ? 245 : 395} y2={(y as number) < 100 ? 118 : 182} stroke={muted} strokeWidth={2} />
+            </g>
+          ))}
+          <Box x={235} y={10} w={170} h={64} fill="#fef3c7" stroke="#fcd34d" label="3. Thresholds" sub="measurable targets" />
+          <line x1={320} y1={74} x2={320} y2={115} stroke={muted} strokeWidth={2} />
+          <text x={320} y={232} textAnchor="middle" fontSize={12} fill={muted}>examples seed the</text>
+          <text x={320} y={250} textAnchor="middle" fontSize={12} fill={muted}>evaluation set</text>
+        </Svg>
+      );
+    case "ai-data-kinds":
+      return (
+        <Svg label={label} viewBox="0 0 640 300">
+          <ArrowDef />
+          <Box x={20} y={20} w={190} h={66} fill="#dbeafe" stroke="#93c5fd" label="Knowledge" sub="policies, manuals" />
+          <Box x={20} y={117} w={190} h={66} fill="#dbeafe" stroke="#93c5fd" label="Context" sub="this ticket, this customer" />
+          <Box x={20} y={214} w={190} h={66} fill="#fef3c7" stroke="#fcd34d" label="Examples" sub="known good outputs" />
+          <Arrow x1={215} y1={53} x2={300} y2={130} label="retrieved" />
+          <Arrow x1={215} y1={150} x2={300} y2={150} />
+          <Arrow x1={215} y1={247} x2={300} y2={175} label="evaluate" />
+          <Box x={305} y={110} w={150} h={80} fill="#ede9fe" stroke="#c4b5fd" label="AI feature" sub="answers, drafts" />
+          <Arrow x1={460} y1={150} x2={510} y2={150} />
+          <Box x={515} y={117} w={115} h={66} fill="#f1f5f9" stroke="#cbd5e1" label="Users" sub="accept, edit" />
+          <Box x={455} y={230} w={175} h={56} fill="#dcfce7" stroke="#86efac" label="Feedback" sub="improves all of it" />
+          <Arrow x1={572} y1={188} x2={560} y2={225} />
+          <path d="M 455 258 L 380 258 L 380 195" fill="none" stroke={muted} strokeWidth={2} strokeDasharray="6 5" markerEnd="url(#arrow)" />
+        </Svg>
+      );
     case "data-traffic-light":
       return (
         <Svg label={label} viewBox="0 0 640 250">

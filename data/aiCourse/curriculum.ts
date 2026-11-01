@@ -33,6 +33,9 @@ import { aiProjectLifecycle } from "@/data/aiCourse/lessons/28-ai-project-lifecy
 import { planningAiWork } from "@/data/aiCourse/lessons/29-planning-ai-work";
 import { aiRiskManagement } from "@/data/aiCourse/lessons/30-ai-risk-management";
 import { measuringAiValue } from "@/data/aiCourse/lessons/31-measuring-ai-value";
+import { findingAiUseCases } from "@/data/aiCourse/lessons/32-finding-ai-use-cases";
+import { requirementsForAi } from "@/data/aiCourse/lessons/33-requirements-for-ai";
+import { dataRequirements } from "@/data/aiCourse/lessons/34-data-requirements";
 
 export const COURSE_PATH = "/ai-skills-course";
 
@@ -148,9 +151,9 @@ export const MODULES: CourseModule[] = [
     summary: "Find the right AI opportunities and specify them clearly.",
     audience: "Business analysts, product owners, product managers.",
     lessons: [
-      soon("finding-ai-use-cases", "Finding good AI use cases", "Spotting tasks where AI helps, and where a rule or a person is better."),
-      soon("requirements-for-ai", "Requirements and acceptance criteria for AI", "Specifying quality, failure behaviour and examples instead of exact outputs."),
-      soon("data-requirements", "Data requirements and readiness", "What data an AI feature needs, its quality and its privacy limits."),
+      published(findingAiUseCases),
+      published(requirementsForAi),
+      published(dataRequirements),
     ],
   },
   {

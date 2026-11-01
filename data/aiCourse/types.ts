@@ -37,7 +37,10 @@ export type DiagramId =
   | "ai-project-stages"
   | "ai-plan-cone"
   | "ai-risk-matrix"
-  | "value-metrics-tree";
+  | "value-metrics-tree"
+  | "use-case-fit"
+  | "ai-requirement-parts"
+  | "ai-data-kinds";
 
 /** One piece of lesson content. Text supports **bold** and `code`. */
 export type LessonBlock =
