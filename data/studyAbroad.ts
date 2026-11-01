@@ -1,3 +1,6 @@
+export const GLANCE_LABELS = ["Tuition", "Living costs", "Course length", "Work while studying", "Work after graduating", "English tests"] as const;
+export type GlanceLabel = (typeof GLANCE_LABELS)[number];
+
 export type CountryGuide = {
   slug: string;
   country: string;
@@ -5,6 +8,13 @@ export type CountryGuide = {
   title: string;
   description: string;
   intro: string;
+  /** When the facts on this guide were last checked against official sources. */
+  lastReviewed?: string;
+  /** Key numbers shown at the top of the guide and in the hub comparison. */
+  atAGlance?: { label: GlanceLabel; value: string }[];
+  /** Recent policy changes students should know about. */
+  recentChanges?: string[];
+  officialLinks?: { label: string; href: string }[];
   steps?: string[];
   whoShouldChoose?: string[];
   whoShouldAvoid?: string[];
@@ -42,6 +52,25 @@ export const countryGuides: CountryGuide[] = [
       "Explore studying in the USA with a clear guide to eligibility, exams, tuition, living costs, scholarships, work opportunities, student visa basics, and post-study pathways.",
     intro:
       "The United States remains one of the most popular destinations for international students because of its wide program selection, flexible academic system, strong research ecosystem, and global job opportunities across technology, healthcare, business, media, and engineering.",
+    lastReviewed: "November 2026",
+    atAGlance: [
+      { label: "Tuition", value: "$20,000–60,000+ a year (public universities are usually cheaper than private)" },
+      { label: "Living costs", value: "$12,000–25,000 a year, depending on the city" },
+      { label: "Course length", value: "Bachelor's 4 years · Master's 1–2 years" },
+      { label: "Work while studying", value: "Up to 20 hours a week on campus during term" },
+      { label: "Work after graduating", value: "OPT for 12 months; STEM graduates can extend by 24 months" },
+      { label: "English tests", value: "TOEFL or IELTS; many universities also accept the Duolingo English Test" },
+    ],
+    recentChanges: [
+      "July 2026: the government finalised a rule to replace \"duration of status\" with fixed stay periods of up to four years. A federal court blocked it on 14 September 2026, so the old rules still apply for now. Ask your university's international office for the latest position.",
+      "Visa checks are stricter: applicants are asked to make their social media profiles public for review. Apply early, as interview wait times vary by country.",
+      "Employer-sponsored work visas after OPT, such as the H-1B, have become more costly and competitive. Plan your career on OPT first, and check USCIS for current rules.",
+    ],
+    officialLinks: [
+      { label: "Study in the States (Department of Homeland Security)", href: "https://studyinthestates.dhs.gov/" },
+      { label: "Student visas (U.S. Department of State)", href: "https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html" },
+      { label: "Optional Practical Training (USCIS)", href: "https://www.uscis.gov/working-in-the-united-states/students-and-exchange-visitors/optional-practical-training-opt-for-f-1-students" },
+    ],
     whoShouldChoose: [
       "Students targeting research-heavy universities, advanced labs, and specialization depth in STEM, business analytics, and healthcare.",
       "Applicants who can handle a higher-cost ecosystem and want strong internship and innovation exposure.",
@@ -97,7 +126,7 @@ export const countryGuides: CountryGuide[] = [
         "Visa approval is not guaranteed and depends on official review, documentation, interview performance, and current immigration rules.",
     },
     tuition:
-      "$15,000 to $55,000+ per year depending on institution and program.",
+      "$20,000 to $60,000+ per year depending on institution and program. Public universities are usually cheaper than private ones.",
     living:
       "$12,000 to $25,000 per year depending on city, housing style, and lifestyle.",
     topCourses: [
@@ -108,9 +137,9 @@ export const countryGuides: CountryGuide[] = [
       "Media, Design, Communications, and Film",
     ],
     work: [
-      "Students on valid study status can usually work limited hours on campus during study periods.",
-      "Practical training pathways such as OPT can support work experience after graduation, subject to eligibility.",
-      "STEM graduates may have longer work authorization options under applicable rules.",
+      "On-campus jobs of up to 20 hours a week are usually allowed during term, and full-time during official breaks.",
+      "Off-campus work is only allowed through authorised routes such as Curricular Practical Training (CPT) or OPT.",
+      "OPT gives up to 12 months of work after your degree, and STEM graduates can apply for a 24-month extension.",
     ],
     settlement: [
       "The USA can offer strong career growth, but long-term settlement depends on employment-based immigration pathways and current visa rules.",
@@ -201,7 +230,27 @@ export const countryGuides: CountryGuide[] = [
     description:
       "Understand studying in Canada with details on eligibility, English tests, tuition, living costs, scholarships, work options, study permit basics, and post-study pathways.",
     intro:
-      "Canada is a strong destination for students seeking quality education, multicultural campuses, practical learning, and relatively clear post-study work and immigration pathways in many cases.",
+      "Canada is a strong destination for students seeking quality education, multicultural campuses, practical learning, and relatively clear post-study work and immigration pathways in many cases. Since 2024, though, the government has capped new study permits and tightened work rules, so careful planning matters more than ever.",
+    lastReviewed: "November 2026",
+    atAGlance: [
+      { label: "Tuition", value: "CAD 20,000–45,000+ a year at universities; colleges are often lower" },
+      { label: "Living costs", value: "CAD 15,000–25,000 a year; you must show proof of funds for the permit" },
+      { label: "Course length", value: "Bachelor's 4 years · Master's 1–2 years · College diplomas 1–3 years" },
+      { label: "Work while studying", value: "Up to 24 hours a week off campus during term" },
+      { label: "Work after graduating", value: "Post-Graduation Work Permit (PGWP) of up to 3 years, depending on your program" },
+      { label: "English tests", value: "IELTS, TOEFL, PTE or CAEL, depending on the institution" },
+    ],
+    recentChanges: [
+      "2026 study permit cap: about 155,000 permits for new students. Most new students need a provincial or territorial attestation letter (PAL); master's and PhD students at public institutions are reported to be exempt from the cap. Check your case on the IRCC website.",
+      "Since November 2024, off-campus work is limited to 24 hours a week during term.",
+      "PGWP: college and other non-degree programs must be in an eligible field of study, and the eligible list is frozen for 2026. Bachelor's, master's and PhD graduates are generally not affected by the field rule. PGWP applicants also need an English or French test result.",
+      "Open work permits for spouses are now mainly limited to spouses of students in longer master's programs, PhDs and some professional programs.",
+    ],
+    officialLinks: [
+      { label: "Study permit (Government of Canada)", href: "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit.html" },
+      { label: "Working off campus", href: "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/work-off-campus.html" },
+      { label: "Work after graduation (PGWP)", href: "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/after-graduation.html" },
+    ],
     whoShouldChoose: [
       "Students prioritizing practical education with co-op or applied learning outcomes.",
       "Applicants who want a balance between quality education, manageable tuition, and long-term work pathways.",
@@ -254,9 +303,9 @@ export const countryGuides: CountryGuide[] = [
         "Rules, proof requirements, and processing practices can change, so always verify from official Canadian government sources.",
     },
     tuition:
-      "CAD 15,000 to CAD 40,000+ per year depending on program and province.",
+      "CAD 20,000 to CAD 45,000+ per year at universities, depending on program and province. Colleges are often lower.",
     living:
-      "CAD 10,000 to CAD 20,000+ per year depending on city and accommodation.",
+      "CAD 15,000 to CAD 25,000+ per year depending on city and accommodation. You must show proof of funds for your study permit.",
     topCourses: [
       "Data Analytics, AI, and Computer Science",
       "Business, Supply Chain, and Project Management",
@@ -265,8 +314,9 @@ export const countryGuides: CountryGuide[] = [
       "Hospitality and Early Childhood Education",
     ],
     work: [
-      "Many students choose Canada because work opportunities during study are often a major advantage.",
-      "Post-graduation work options can support valuable Canadian experience after completing an eligible program.",
+      "Students with a study permit can usually work up to 24 hours a week off campus during term, and full-time during scheduled breaks.",
+      "Part-time income helps with living costs but will not cover tuition, so plan your funding without relying on it.",
+      "The Post-Graduation Work Permit (PGWP) can last up to 3 years, depending on your program length and eligibility.",
     ],
     settlement: [
       "Canada is widely known for structured immigration pathways, but rules change. Students should review current federal and provincial options carefully.",
@@ -352,6 +402,25 @@ export const countryGuides: CountryGuide[] = [
       "A clear study in UK guide covering admissions, English tests, tuition, living expenses, scholarships, student visa basics, top courses, work options, and career pathways after graduation.",
     intro:
       "The United Kingdom is known for globally recognized universities, shorter program durations for many degrees, strong business and research reputation, and a well-established international student environment.",
+    lastReviewed: "November 2026",
+    atAGlance: [
+      { label: "Tuition", value: "£12,000–38,000 a year; medicine and MBAs can cost more" },
+      { label: "Living costs", value: "£12,000–18,000 a year; London is more expensive" },
+      { label: "Course length", value: "Bachelor's 3 years (4 in Scotland) · Master's usually 1 year" },
+      { label: "Work while studying", value: "Up to 20 hours a week during term for degree-level study" },
+      { label: "Work after graduating", value: "Graduate Route: 2 years (3 for PhD); 18 months for applications from 1 January 2027" },
+      { label: "English tests", value: "IELTS (UKVI version where required) or a test your university accepts" },
+    ],
+    recentChanges: [
+      "Graduate Route: bachelor's and master's graduates who apply on or after 1 January 2027 get 18 months instead of 2 years. PhD graduates keep 3 years. If you finish your course in 2026, check whether you can apply before the change.",
+      "Since January 2024, most taught master's students can no longer bring family members as dependants. Postgraduate research students still can.",
+      "You pay the Immigration Health Surcharge with your visa application (for students it has been £776 a year since February 2024). Check gov.uk for the current amount.",
+    ],
+    officialLinks: [
+      { label: "Student visa (GOV.UK)", href: "https://www.gov.uk/student-visa" },
+      { label: "Graduate visa (GOV.UK)", href: "https://www.gov.uk/graduate-visa" },
+      { label: "UCAS undergraduate applications", href: "https://www.ucas.com/" },
+    ],
     whoShouldChoose: [
       "Students seeking faster degree completion, especially one-year master's pathways.",
       "Applicants targeting business, finance, law, media, and data-focused programs with global reputation.",
@@ -405,9 +474,9 @@ export const countryGuides: CountryGuide[] = [
         "Always confirm the latest UK government rules because visa processes and financial requirements can change.",
     },
     tuition:
-      "£12,000 to £35,000+ per year depending on institution and course.",
+      "£12,000 to £38,000+ per year depending on institution and course. Medicine and MBAs can cost more.",
     living:
-      "£10,000 to £18,000+ per year depending on city and housing choice.",
+      "£12,000 to £18,000+ per year depending on city and housing choice. London is more expensive.",
     topCourses: [
       "Business, Finance, and Management",
       "Computer Science, AI, and Cybersecurity",
@@ -416,8 +485,8 @@ export const countryGuides: CountryGuide[] = [
       "Public Health and Biomedical Sciences",
     ],
     work: [
-      "Part-time work options can help students gain experience during studies, subject to visa rules.",
-      "Graduate work routes can support job search and early career progression after completion.",
+      "Degree-level students can usually work up to 20 hours a week during term, and full-time during official vacations.",
+      "The Graduate Route lets you stay and work after your degree: 2 years for bachelor's and master's graduates (18 months for applications from 1 January 2027) and 3 years for PhD graduates.",
     ],
     settlement: [
       "Long-term residence in the UK depends on work opportunities and visa pathways after study.",
@@ -499,6 +568,26 @@ export const countryGuides: CountryGuide[] = [
       "Learn about studying in Australia, including entry requirements, accepted tests, tuition and living costs, scholarships, student visa basics, work rights, and future pathways.",
     intro:
       "Australia is a popular choice for international students who want English-language education, practical teaching style, good campus life, and strong demand in healthcare, trades, hospitality, business, and technology.",
+    lastReviewed: "November 2026",
+    atAGlance: [
+      { label: "Tuition", value: "AUD 25,000–50,000 a year, depending on course and provider" },
+      { label: "Living costs", value: "Visa funds evidence of about AUD 30,000 a year" },
+      { label: "Course length", value: "Bachelor's 3 years · Master's 1.5–2 years" },
+      { label: "Work while studying", value: "Up to 48 hours per fortnight during term" },
+      { label: "Work after graduating", value: "Temporary Graduate visa (subclass 485), usually 2–3 years depending on your qualification" },
+      { label: "English tests", value: "IELTS, PTE, TOEFL and other tests accepted for visas" },
+    ],
+    recentChanges: [
+      "The student visa (subclass 500) application charge rose to AUD 2,500 from 1 July 2026.",
+      "The Temporary Graduate (485) visa charge rose sharply in 2026, to about AUD 5,750 for the main applicant from July 2026. Include it in your budget.",
+      "The Genuine Student requirement asks you to explain why you chose your course, provider and Australia. Generic answers are a common reason for refusal.",
+      "The government manages new international enrolments through planning levels, so some providers have limited places. Apply early.",
+    ],
+    officialLinks: [
+      { label: "Student visa (subclass 500), Home Affairs", href: "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500" },
+      { label: "Temporary Graduate visa (subclass 485)", href: "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/temporary-graduate-485" },
+      { label: "Study Australia (Australian Government)", href: "https://www.studyaustralia.gov.au/" },
+    ],
     steps: [
       "Choose your course, institution, and city based on your budget, career goals, and lifestyle preferences.",
       "Check academic eligibility, English-language requirements, and any field-specific entry conditions.",
@@ -535,9 +624,9 @@ export const countryGuides: CountryGuide[] = [
         "Australian visa rules can change, so students should always review the latest official government guidance.",
     },
     tuition:
-      "AUD 20,000 to AUD 45,000+ per year depending on the course and institution.",
+      "AUD 25,000 to AUD 50,000+ per year depending on the course and institution.",
     living:
-      "AUD 12,000 to AUD 25,000+ per year depending on city, rent, and lifestyle.",
+      "Around AUD 30,000 per year, the amount used for student visa funds evidence. Sydney and Melbourne cost more than smaller cities.",
     topCourses: [
       "Nursing, Public Health, and Allied Health",
       "Information Technology, Cybersecurity, and Data",
@@ -546,8 +635,9 @@ export const countryGuides: CountryGuide[] = [
       "Hospitality, Tourism, and Education",
     ],
     work: [
-      "Students often value Australia for its work opportunities during study and after graduation, subject to current visa rules.",
-      "Job demand can vary by region and by occupation shortlist.",
+      "Student visa holders can work up to 48 hours per fortnight during term, and unlimited hours during scheduled breaks.",
+      "The Temporary Graduate visa (subclass 485) usually allows 2–3 years of work after graduating, depending on your qualification.",
+      "Job demand varies by region and occupation, and regional study can bring extra benefits.",
     ],
     settlement: [
       "Australia may offer long-term opportunities in selected occupations, but pathways depend on changing immigration settings, state nominations, and occupation demand.",
@@ -614,7 +704,26 @@ export const countryGuides: CountryGuide[] = [
     description:
       "A practical study in Europe guide covering admission basics, language tests, tuition options, scholarships, affordable destinations, work opportunities, and country-based lifestyle factors.",
     intro:
-      "Europe offers wide variety. Students can choose from English-taught and local-language programs, strong research universities, affordable public education in some countries, and access to diverse cultures and industries.",
+      "Europe offers wide variety. Students can choose from English-taught and local-language programs, strong research universities, affordable public education in some countries, and access to diverse cultures and industries. Rules differ by country, so the figures below use Germany and the Netherlands, two popular choices, as examples.",
+    lastReviewed: "November 2026",
+    atAGlance: [
+      { label: "Tuition", value: "Germany: usually no tuition at public universities, only a semester fee · Netherlands: about €8,000–20,000+ a year for non-EU students" },
+      { label: "Living costs", value: "About €11,000–14,000 a year in Germany, shown through a blocked account" },
+      { label: "Course length", value: "Bachelor's 3–4 years · Master's 1–2 years" },
+      { label: "Work while studying", value: "Germany: 140 full days or 280 half days a year" },
+      { label: "Work after graduating", value: "Germany: up to 18 months to find a job · Netherlands: a 1-year orientation year" },
+      { label: "English tests", value: "IELTS or TOEFL for English-taught programs; some programs need German, Dutch or another local language" },
+    ],
+    recentChanges: [
+      "Germany raised the student work allowance to 140 full days or 280 half days a year in March 2024.",
+      "Germany updates the blocked-account amount for living costs regularly (about €11,900 a year in 2025). Check the current figure with the German embassy in your country before you apply.",
+      "The Netherlands has moved to limit English-taught programs and international intake at some universities. Check the language of instruction and any intake limits early.",
+    ],
+    officialLinks: [
+      { label: "Study in Germany (DAAD)", href: "https://www.study-in-germany.de/en/" },
+      { label: "Study in NL (Nuffic)", href: "https://www.studyinnl.org/" },
+      { label: "Erasmus+ (European Commission)", href: "https://erasmus-plus.ec.europa.eu/" },
+    ],
     steps: [
       "Choose the country first, because Europe is made up of many different education and immigration systems.",
       "Shortlist programs based on language, tuition cost, career opportunities, and living expenses.",
@@ -651,9 +760,9 @@ export const countryGuides: CountryGuide[] = [
         "Students should research the exact country they plan to study in rather than assuming one Europe-wide process.",
     },
     tuition:
-      "Ranges from low-cost public options in some countries to premium private and specialized programs in others.",
+      "Germany: most public universities charge no tuition, only a semester fee of about €100–400 (Baden-Württemberg charges non-EU students €1,500 a semester). Netherlands: about €8,000–20,000+ a year for non-EU students. Private universities and some specialised programs cost more.",
     living:
-      "Living costs depend heavily on country and city, from budget-friendly student towns to high-cost capitals.",
+      "About €11,000–14,000 a year in Germany, shown through a blocked account for the visa. Capitals such as Paris and Amsterdam cost more than smaller student towns.",
     topCourses: [
       "Engineering, Renewable Energy, and Robotics",
       "Business, International Trade, and Economics",
