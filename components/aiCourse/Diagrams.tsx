@@ -546,6 +546,113 @@ export default function Diagram({ id, label }: { id: DiagramId; label: string })
           <text x={210} y={290} textAnchor="middle" fontSize={12} fill={muted}>failures become new dataset cases</text>
         </Svg>
       );
+    case "ai-platform":
+      return (
+        <Svg label={label} viewBox="0 0 640 330">
+          {["Support copilot", "Policy assistant", "Doc summariser", "Sales drafts"].map((feature, i) => (
+            <g key={feature}>
+              <rect x={15 + i * 155} y={15} width={145} height={46} rx={10} fill="#dbeafe" stroke="#93c5fd" strokeWidth={1.5} />
+              <text x={87 + i * 155} y={44} textAnchor="middle" fontSize={14} fontWeight={700} fill={ink}>{feature}</text>
+            </g>
+          ))}
+          <text x={320} y={84} textAnchor="middle" fontSize={12} fill={muted}>features (owned by product teams)</text>
+          <rect x={15} y={96} width={610} height={150} rx={14} fill="#ede9fe" stroke="#c4b5fd" strokeWidth={2} />
+          {[
+            ["Prompt registry", "versioned config"],
+            ["Retrieval", "search + permissions"],
+            ["Tools / MCP", "scoped credentials"],
+            ["Guardrails", "input + output checks"],
+          ].map(([title, sub], i) => (
+            <g key={title}>
+              <rect x={28 + i * 150} y={110} width={138} height={56} rx={10} fill="#ffffff" stroke="#c4b5fd" strokeWidth={1.5} />
+              <text x={97 + i * 150} y={134} textAnchor="middle" fontSize={14} fontWeight={700} fill={ink}>{title}</text>
+              <text x={97 + i * 150} y={154} textAnchor="middle" fontSize={12} fill={muted}>{sub}</text>
+            </g>
+          ))}
+          <rect x={28} y={178} width={438} height={56} rx={10} fill="#ffffff" stroke="#c4b5fd" strokeWidth={1.5} />
+          <text x={247} y={202} textAnchor="middle" fontSize={14} fontWeight={700} fill={ink}>AI gateway</text>
+          <text x={247} y={222} textAnchor="middle" fontSize={12} fill={muted}>keys · routing · limits · caching · fallbacks · logs</text>
+          <rect x={478} y={178} width={138} height={56} rx={10} fill="#ffffff" stroke="#c4b5fd" strokeWidth={1.5} />
+          <text x={547} y={202} textAnchor="middle" fontSize={14} fontWeight={700} fill={ink}>Data stores</text>
+          <text x={547} y={222} textAnchor="middle" fontSize={12} fill={muted}>history + retention</text>
+          <rect x={15} y={256} width={610} height={30} rx={8} fill="#dcfce7" stroke="#86efac" strokeWidth={1.5} />
+          <text x={320} y={276} textAnchor="middle" fontSize={13} fontWeight={700} fill={ink}>Observability + evaluation across every layer</text>
+          {["Provider A", "Provider B", "Self-hosted"].map((model, i) => (
+            <g key={model}>
+              <rect x={60 + i * 180} y={296} width={160} height={30} rx={8} fill="#f1f5f9" stroke="#cbd5e1" strokeWidth={1.5} />
+              <text x={140 + i * 180} y={316} textAnchor="middle" fontSize={13} fill={ink}>{model}</text>
+            </g>
+          ))}
+        </Svg>
+      );
+    case "model-decision-ladder":
+      return (
+        <Svg label={label} viewBox="0 0 640 300">
+          {[
+            ["1. Prompting", "always start here", "lowest cost and effort", "#dcfce7", "#86efac"],
+            ["2. Retrieval (RAG)", "your knowledge, current facts", "low to medium", "#dbeafe", "#93c5fd"],
+            ["3. Fine-tuning", "consistent behaviour, cheaper small model", "medium to high", "#fef3c7", "#fcd34d"],
+            ["4. Train from scratch", "almost never for typical organisations", "very high", "#fee2e2", "#fca5a5"],
+          ].map(([title, when, effort, fill, stroke], i) => (
+            <g key={title}>
+              <rect x={20 + i * 50} y={225 - i * 62} width={380} height={52} rx={10} fill={fill} stroke={stroke} strokeWidth={2} />
+              <text x={36 + i * 50} y={247 - i * 62} fontSize={15} fontWeight={700} fill={ink}>{title}</text>
+              <text x={36 + i * 50} y={266 - i * 62} fontSize={12} fill={muted}>{when}</text>
+              <text x={386 + i * 50} y={247 - i * 62} textAnchor="end" fontSize={12} fontWeight={600} fill={muted}>{effort}</text>
+            </g>
+          ))}
+          <line x1={600} y1={270} x2={600} y2={40} stroke={muted} strokeWidth={2} strokeDasharray="5 4" />
+          <text x={610} y={160} fontSize={12} fill={muted} transform="rotate(90 610 160)" textAnchor="middle">cost, data and effort rise</text>
+        </Svg>
+      );
+    case "governance-controls":
+      return (
+        <Svg label={label} viewBox="0 0 640 320">
+          <ArrowDef />
+          <circle cx={320} cy={160} r={58} fill="#ede9fe" stroke="#c4b5fd" strokeWidth={2} />
+          <text x={320} y={156} textAnchor="middle" fontSize={15} fontWeight={700} fill={ink}>AI system</text>
+          <text x={320} y={176} textAnchor="middle" fontSize={12} fill={muted}>with an owner</text>
+          <Box x={235} y={10} w={170} h={64} fill="#dbeafe" stroke="#93c5fd" label="1. Inventory" sub="register every use" />
+          <Box x={455} y={110} w={175} h={64} fill="#fef3c7" stroke="#fcd34d" label="2. Classify risk" sub="low · medium · high" />
+          <Box x={235} y={246} w={170} h={64} fill="#dcfce7" stroke="#86efac" label="3. Apply controls" sub="proportionate to risk" />
+          <Box x={10} y={110} w={175} h={64} fill="#f1f5f9" stroke="#cbd5e1" label="4. Monitor + review" sub="when anything changes" />
+          <Arrow x1={410} y1={50} x2={500} y2={105} />
+          <Arrow x1={530} y1={180} x2={410} y2={268} />
+          <Arrow x1={230} y1={278} x2={110} y2={180} />
+          <Arrow x1={110} y1={105} x2={230} y2={50} />
+        </Svg>
+      );
+    case "llm-gateway":
+      return (
+        <Svg label={label} viewBox="0 0 640 320">
+          <ArrowDef />
+          {["Feature A", "Feature B", "Feature C", "Batch jobs"].map((feature, i) => (
+            <g key={feature}>
+              <rect x={10} y={30 + i * 66} width={130} height={46} rx={10} fill="#dbeafe" stroke="#93c5fd" strokeWidth={1.5} />
+              <text x={75} y={59 + i * 66} textAnchor="middle" fontSize={14} fontWeight={700} fill={ink}>{feature}</text>
+              <Arrow x1={145} y1={53 + i * 66} x2={200} y2={160} />
+            </g>
+          ))}
+          <rect x={205} y={25} width={220} height={270} rx={14} fill="#ede9fe" stroke="#c4b5fd" strokeWidth={2} />
+          <text x={315} y={54} textAnchor="middle" fontSize={16} fontWeight={700} fill={ink}>AI gateway</text>
+          {["auth + keys", "quotas + rate limits", "guardrail hooks", "cache", "routing + fallbacks", "logs, tokens, cost"].map((step, i) => (
+            <g key={step}>
+              <rect x={222} y={68 + i * 36} width={186} height={28} rx={7} fill="#ffffff" stroke="#c4b5fd" strokeWidth={1.2} />
+              <text x={315} y={87 + i * 36} textAnchor="middle" fontSize={13} fill={ink}>{step}</text>
+            </g>
+          ))}
+          {[
+            ["Large model", "complex tasks", "#dcfce7", "#86efac"],
+            ["Small model", "simple, fast", "#dcfce7", "#86efac"],
+            ["Backup provider", "during outages", "#fef3c7", "#fcd34d"],
+          ].map(([title, sub, fill, stroke], i) => (
+            <g key={title}>
+              <Arrow x1={430} y1={160} x2={480} y2={68 + i * 92} />
+              <Box x={485} y={36 + i * 92} w={145} h={66} fill={fill} stroke={stroke} label={title} sub={sub} />
+            </g>
+          ))}
+        </Svg>
+      );
     case "data-traffic-light":
       return (
         <Svg label={label} viewBox="0 0 640 250">

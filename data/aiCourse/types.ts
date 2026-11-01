@@ -29,7 +29,11 @@ export type DiagramId =
   | "dataset-coverage"
   | "judge-calibration"
   | "attack-surface"
-  | "eval-pipeline";
+  | "eval-pipeline"
+  | "ai-platform"
+  | "model-decision-ladder"
+  | "governance-controls"
+  | "llm-gateway";
 
 /** One piece of lesson content. Text supports **bold** and `code`. */
 export type LessonBlock =

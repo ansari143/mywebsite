@@ -25,6 +25,10 @@ import { buildingEvalDatasets } from "@/data/aiCourse/lessons/20-building-eval-d
 import { metricsAndLlmJudges } from "@/data/aiCourse/lessons/21-metrics-and-llm-judges";
 import { redTeaming } from "@/data/aiCourse/lessons/22-red-teaming";
 import { evalsInCi } from "@/data/aiCourse/lessons/23-evals-in-ci";
+import { referenceArchitectures } from "@/data/aiCourse/lessons/24-reference-architectures";
+import { modelSelection } from "@/data/aiCourse/lessons/25-model-selection";
+import { securityPrivacyGovernance } from "@/data/aiCourse/lessons/26-security-privacy-governance";
+import { scalingAndLlmops } from "@/data/aiCourse/lessons/27-scaling-and-llmops";
 
 export const COURSE_PATH = "/ai-skills-course";
 
@@ -114,10 +118,10 @@ export const MODULES: CourseModule[] = [
     summary: "Design AI systems that are secure, scalable and affordable.",
     audience: "Tech leads, architects, senior developers.",
     lessons: [
-      soon("reference-architectures", "Reference architectures for AI systems", "Common patterns: assistants, RAG, agents, batch processing and their trade-offs."),
-      soon("model-selection", "Choosing models: build, buy or fine-tune", "Model selection, hosted versus self-hosted, and when fine-tuning pays off."),
-      soon("security-privacy-governance", "Security, privacy and governance by design", "Data flows, access control, audit, compliance and responsible AI controls."),
-      soon("scaling-and-llmops", "Scaling and LLMOps", "Caching, routing, rate limits, observability and cost control at scale."),
+      published(referenceArchitectures),
+      published(modelSelection),
+      published(securityPrivacyGovernance),
+      published(scalingAndLlmops),
     ],
   },
   {
