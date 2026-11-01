@@ -12,7 +12,14 @@ export type DiagramId =
   | "context-window"
   | "verify-loop"
   | "prompt-anatomy"
-  | "data-traffic-light";
+  | "data-traffic-light"
+  | "prompt-chain"
+  | "embedding-space"
+  | "rag-pipeline"
+  | "agent-loop"
+  | "eval-cycle"
+  | "cost-levers"
+  | "sdlc-ai";
 
 /** One piece of lesson content. Text supports **bold** and `code`. */
 export type LessonBlock =

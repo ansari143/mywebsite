@@ -178,6 +178,154 @@ export default function Diagram({ id, label }: { id: DiagramId; label: string })
           <text x={320} y={292} textAnchor="middle" fontSize={13} fill={muted}>Blue blocks (task, context, format) make the biggest difference</text>
         </Svg>
       );
+    case "prompt-chain":
+      return (
+        <Svg label={label} viewBox="0 0 640 250">
+          <ArrowDef />
+          <Box x={10} y={70} w={120} h={70} fill="#f1f5f9" stroke="#cbd5e1" label="Input" sub="200 reviews" />
+          <Arrow x1={135} y1={105} x2={165} y2={105} />
+          <Box x={170} y={60} w={130} h={90} fill="#dbeafe" stroke="#93c5fd" label="1. Extract" sub="list each point" />
+          <Arrow x1={305} y1={105} x2={335} y2={105} />
+          <Box x={340} y={60} w={130} h={90} fill="#ede9fe" stroke="#c4b5fd" label="2. Classify" sub="area + sentiment" />
+          <Arrow x1={475} y1={105} x2={505} y2={105} />
+          <Box x={510} y={60} w={120} h={90} fill="#dcfce7" stroke="#86efac" label="3. Summarise" sub="top issues" />
+          <text x={320} y={200} textAnchor="middle" fontSize={14} fill={muted}>Check or fix the output between steps; improve one step without touching the others</text>
+        </Svg>
+      );
+    case "embedding-space":
+      return (
+        <Svg label={label} viewBox="0 0 640 330">
+          <rect x={20} y={20} width={600} height={290} rx={18} fill="#ffffff" stroke="#cbd5e1" strokeWidth={2} />
+          {[
+            { cx: 160, cy: 110, fill: "#dbeafe", stroke: "#3b82f6", title: "Login and passwords", items: ["\"reset my password\"", "\"can't sign in\"", "\"forgotten login\""] },
+            { cx: 470, cy: 110, fill: "#dcfce7", stroke: "#22c55e", title: "Billing", items: ["\"charged twice\"", "\"refund please\"", "\"invoice copy\""] },
+            { cx: 400, cy: 240, fill: "#fef3c7", stroke: "#f59e0b", title: "Delivery", items: ["\"where is my parcel\"", "\"late order\""] },
+          ].map((g) => (
+            <g key={g.title}>
+              <ellipse cx={g.cx} cy={g.cy} rx={135} ry={60} fill={g.fill} stroke={g.stroke} strokeWidth={2} opacity={0.9} />
+              <text x={g.cx} y={g.cy - 30} textAnchor="middle" fontSize={15} fontWeight={700} fill={ink}>{g.title}</text>
+              {g.items.map((item, i) => (
+                <text key={item} x={g.cx} y={g.cy - 6 + i * 20} textAnchor="middle" fontSize={13} fill={ink}>{item}</text>
+              ))}
+            </g>
+          ))}
+          <circle cx={262} cy={150} r={8} fill="#dc2626" />
+          <text x={36} y={232} fontSize={13} fontWeight={700} fill="#b91c1c">● Question:</text>
+          <text x={36} y={252} fontSize={13} fontWeight={700} fill="#b91c1c">&quot;locked out of</text>
+          <text x={36} y={270} fontSize={13} fontWeight={700} fill="#b91c1c">my account&quot;</text>
+          <text x={36} y={292} fontSize={12} fill={muted}>lands near login texts</text>
+        </Svg>
+      );
+    case "rag-pipeline":
+      return (
+        <Svg label={label} viewBox="0 0 640 360">
+          <ArrowDef />
+          <text x={20} y={30} fontSize={15} fontWeight={700} fill={muted}>Preparation (ahead of time)</text>
+          <Box x={20} y={42} w={130} h={60} fill="#f1f5f9" stroke="#cbd5e1" label="Documents" />
+          <Arrow x1={155} y1={72} x2={185} y2={72} />
+          <Box x={190} y={42} w={130} h={60} fill="#f1f5f9" stroke="#cbd5e1" label="Split into chunks" />
+          <Arrow x1={325} y1={72} x2={355} y2={72} />
+          <Box x={360} y={42} w={120} h={60} fill="#f1f5f9" stroke="#cbd5e1" label="Embed" />
+          <Arrow x1={485} y1={72} x2={515} y2={72} />
+          <Box x={520} y={42} w={110} h={60} fill="#fef3c7" stroke="#fcd34d" label="Vector store" />
+          <text x={20} y={160} fontSize={15} fontWeight={700} fill={muted}>Answering (every question)</text>
+          <Box x={20} y={175} w={130} h={70} fill="#dbeafe" stroke="#93c5fd" label="Question" />
+          <Arrow x1={155} y1={210} x2={185} y2={210} />
+          <Box x={190} y={175} w={130} h={70} fill="#fef3c7" stroke="#fcd34d" label="1. Retrieve" sub="top passages" />
+          <line x1={575} y1={108} x2={575} y2={140} stroke={muted} strokeWidth={2} strokeDasharray="5 4" />
+          <line x1={575} y1={140} x2={255} y2={140} stroke={muted} strokeWidth={2} strokeDasharray="5 4" />
+          <Arrow x1={255} y1={140} x2={255} y2={170} />
+          <Arrow x1={325} y1={210} x2={355} y2={210} />
+          <Box x={360} y={175} w={120} h={70} fill="#ede9fe" stroke="#c4b5fd" label="2. Augment" sub="add to prompt" />
+          <Arrow x1={485} y1={210} x2={515} y2={210} />
+          <Box x={520} y={175} w={110} h={70} fill="#ede9fe" stroke="#c4b5fd" label="3. Generate" />
+          <Arrow x1={575} y1={250} x2={575} y2={280} />
+          <Box x={300} y={285} w={330} h={60} fill="#dcfce7" stroke="#86efac" label="Answer with sources" sub="[Leave Policy v4, s.3.2]" />
+        </Svg>
+      );
+    case "agent-loop":
+      return (
+        <Svg label={label} viewBox="0 0 640 340">
+          <ArrowDef />
+          <Box x={20} y={135} w={130} h={70} fill="#f1f5f9" stroke="#cbd5e1" label="Goal" sub="from the user" />
+          <Arrow x1={150} y1={150} x2={215} y2={100} />
+          <Box x={205} y={30} w={170} h={70} fill="#ede9fe" stroke="#c4b5fd" label="Decide next step" sub="model" />
+          <Box x={445} y={135} w={170} h={70} fill="#dbeafe" stroke="#93c5fd" label="Run a tool" sub="application" />
+          <Box x={205} y={240} w={170} h={70} fill="#fef3c7" stroke="#fcd34d" label="Observe result" sub="back to the model" />
+          <Arrow x1={380} y1={65} x2={500} y2={130} />
+          <Arrow x1={500} y1={210} x2={380} y2={270} />
+          <Arrow x1={290} y1={235} x2={290} y2={105} />
+          <text x={480} y={265} fontSize={13} fontWeight={700} fill="#b91c1c">Guardrails:</text>
+          <text x={480} y={283} fontSize={12} fill={ink}>step limit · approval</text>
+          <text x={480} y={300} fontSize={12} fill={ink}>least privilege · logs</text>
+          <Arrow x1={380} y1={42} x2={440} y2={42} />
+          <text x={446} y={47} fontSize={14} fontWeight={700} fill="#15803d">Done → answer</text>
+        </Svg>
+      );
+    case "eval-cycle":
+      return (
+        <Svg label={label} viewBox="0 0 640 330">
+          <ArrowDef />
+          <Box x={235} y={20} w={170} h={64} fill="#f1f5f9" stroke="#cbd5e1" label="1. Baseline" sub="score current version" />
+          <Box x={455} y={130} w={170} h={64} fill="#ede9fe" stroke="#c4b5fd" label="2. Change" sub="prompt, model, docs" />
+          <Box x={235} y={245} w={170} h={64} fill="#dbeafe" stroke="#93c5fd" label="3. Compare" sub="same eval set" />
+          <Box x={15} y={130} w={170} h={64} fill="#fee2e2" stroke="#fca5a5" label="4. Learn" sub="fix + add new cases" />
+          <Arrow x1={410} y1={60} x2={500} y2={125} />
+          <Arrow x1={530} y1={200} x2={410} y2={265} />
+          <Arrow x1={230} y1={270} x2={110} y2={200} />
+          <Arrow x1={110} y1={125} x2={230} y2={60} />
+          <text x={320} y={150} textAnchor="middle" fontSize={15} fontWeight={700} fill={ink}>Evaluation set</text>
+          <text x={320} y={172} textAnchor="middle" fontSize={12} fill={muted}>typical · edge · tricky · safety</text>
+          <text x={320} y={190} textAnchor="middle" fontSize={12} fill={muted}>+ monitoring after release</text>
+        </Svg>
+      );
+    case "cost-levers":
+      return (
+        <Svg label={label} viewBox="0 0 640 300">
+          {[
+            ["Less context", "send only what's needed", "#dbeafe", "#93c5fd"],
+            ["Right-size model", "small for simple steps", "#ede9fe", "#c4b5fd"],
+            ["Cache", "reuse repeated work", "#dcfce7", "#86efac"],
+            ["Batch", "bulk, non-urgent jobs", "#fef3c7", "#fcd34d"],
+            ["Limit output", "concise answers", "#fce7f3", "#f9a8d4"],
+          ].map(([title, sub, fill, stroke], i) => (
+            <Box key={title} x={20 + (i % 3) * 205} y={30 + Math.floor(i / 3) * 120} w={190} h={95} fill={fill} stroke={stroke} label={title} sub={sub} />
+          ))}
+          <rect x={430} y={150} width={190} height={95} rx={14} fill="#ffffff" stroke="#64748b" strokeWidth={2} strokeDasharray="6 5" />
+          <text x={525} y={190} textAnchor="middle" fontSize={15} fontWeight={700} fill={ink}>Then re-check</text>
+          <text x={525} y={212} textAnchor="middle" fontSize={13} fill={muted}>quality with evals</text>
+          <text x={320} y={285} textAnchor="middle" fontSize={13} fill={muted}>Most levers cut both cost and waiting time</text>
+        </Svg>
+      );
+    case "sdlc-ai":
+      return (
+        <Svg label={label} viewBox="0 0 640 300">
+          <ArrowDef />
+          {[
+            ["Discover", "summarise feedback"],
+            ["Specify", "draft stories, find gaps"],
+            ["Design", "compare options"],
+            ["Build", "suggest + explain code"],
+            ["Test", "test ideas, data"],
+            ["Release", "notes, incidents"],
+            ["Support", "draft replies, route"],
+          ].map(([title, sub], i) => {
+            const col = i < 4 ? i : 3 - (i - 4);
+            const x = 15 + col * 157;
+            const y = i < 4 ? 30 : 165;
+            return (
+              <g key={title}>
+                <Box x={x} y={y} w={140} h={95} fill={i % 2 ? "#ede9fe" : "#dbeafe"} stroke={i % 2 ? "#c4b5fd" : "#93c5fd"} label={title} sub={sub} />
+                {i < 3 && <Arrow x1={x + 142} y1={y + 47} x2={x + 155} y2={y + 47} />}
+                {i >= 4 && i < 6 && <Arrow x1={x - 2} y1={y + 47} x2={x - 15} y2={y + 47} />}
+              </g>
+            );
+          })}
+          <Arrow x1={555} y1={130} x2={555} y2={160} />
+          <text x={85} y={205} textAnchor="middle" fontSize={14} fontWeight={700} fill={ink}>People own</text>
+          <text x={85} y={225} textAnchor="middle" fontSize={14} fontWeight={700} fill={ink}>every decision</text>
+        </Svg>
+      );
     case "data-traffic-light":
       return (
         <Svg label={label} viewBox="0 0 640 250">

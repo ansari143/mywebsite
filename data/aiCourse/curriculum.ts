@@ -8,6 +8,13 @@ import { howLlmsWork } from "@/data/aiCourse/lessons/03-how-llms-work";
 import { whyAiGetsItWrong } from "@/data/aiCourse/lessons/04-why-ai-gets-it-wrong";
 import { promptingFundamentals } from "@/data/aiCourse/lessons/05-prompting-fundamentals";
 import { usingAiSafelyAtWork } from "@/data/aiCourse/lessons/06-using-ai-safely-at-work";
+import { advancedPrompting } from "@/data/aiCourse/lessons/07-advanced-prompting";
+import { embeddingsAndSemanticSearch } from "@/data/aiCourse/lessons/08-embeddings-and-semantic-search";
+import { ragExplained } from "@/data/aiCourse/lessons/09-rag-explained";
+import { toolsAndAgents } from "@/data/aiCourse/lessons/10-tools-and-agents";
+import { evaluatingAiQuality } from "@/data/aiCourse/lessons/11-evaluating-ai-quality";
+import { costSpeedAndScale } from "@/data/aiCourse/lessons/12-cost-speed-and-scale";
+import { aiAcrossTheSdlc } from "@/data/aiCourse/lessons/13-ai-across-the-sdlc";
 
 export const COURSE_PATH = "/ai-skills-course";
 
@@ -53,13 +60,13 @@ export const MODULES: CourseModule[] = [
     summary: "The building blocks behind real AI products, explained without code.",
     audience: "Everyone, after Foundations.",
     lessons: [
-      soon("advanced-prompting", "Advanced prompting and structured output", "Chaining tasks, getting JSON and tables you can use, and prompts that hold up across many inputs."),
-      soon("embeddings-and-semantic-search", "Embeddings and semantic search", "How AI finds text by meaning, not keywords, and why this powers search and RAG."),
-      soon("rag-explained", "Retrieval-augmented generation (RAG)", "Giving models your own documents so answers are grounded and up to date."),
-      soon("tools-and-agents", "Tool calling and AI agents", "How models use tools, run multi-step tasks, and when agents are worth the risk."),
-      soon("evaluating-ai-quality", "Evaluating AI quality", "Test sets, rubrics and metrics: how to know whether an AI feature is good enough."),
-      soon("cost-speed-and-scale", "Cost, speed and scale", "Tokens, latency, caching and model choice: the economics of AI features."),
-      soon("ai-across-the-sdlc", "AI across the software lifecycle", "Where AI helps in requirements, design, coding, testing, release and support."),
+      published(advancedPrompting),
+      published(embeddingsAndSemanticSearch),
+      published(ragExplained),
+      published(toolsAndAgents),
+      published(evaluatingAiQuality),
+      published(costSpeedAndScale),
+      published(aiAcrossTheSdlc),
     ],
   },
   {
