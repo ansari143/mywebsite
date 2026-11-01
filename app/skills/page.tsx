@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import SkillsRoadmapPortal from "@/components/SkillsRoadmapPortal";
 import {
@@ -185,6 +186,13 @@ export default function SkillsPage() {
           <a href="#roadmaps" className="site-btn-primary inline-flex px-6 py-3">
             Jump to the roadmaps ↓
           </a>
+          <p className="text-base text-slate-700">
+            New to AI?{" "}
+            <Link href="/ai-skills-course" className="font-semibold text-blue-700 hover:underline">
+              Start the free AI Skills for All course
+            </Link>{" "}
+            with lessons for every role, from zero.
+          </p>
         </div>
       </section>
 

@@ -1,0 +1,199 @@
+// Explanatory diagrams for the AI Skills course, drawn as inline SVG so they stay sharp,
+// light and readable at any size. Each takes the caption as its accessible label.
+import type { DiagramId } from "@/data/aiCourse/types";
+
+const font = "var(--font-body), 'Segoe UI', Arial, sans-serif";
+const ink = "#0f172a";
+const muted = "#475569";
+
+function Svg({ label, viewBox, children }: { label: string; viewBox: string; children: React.ReactNode }) {
+  return (
+    <svg viewBox={viewBox} role="img" aria-label={label} className="h-auto w-full" style={{ fontFamily: font }}>
+      {children}
+    </svg>
+  );
+}
+
+function Box({ x, y, w, h, fill, stroke, label, sub, color = ink }: { x: number; y: number; w: number; h: number; fill: string; stroke: string; label: string; sub?: string; color?: string }) {
+  return (
+    <g>
+      <rect x={x} y={y} width={w} height={h} rx={14} fill={fill} stroke={stroke} strokeWidth={2} />
+      <text x={x + w / 2} y={y + (sub ? h / 2 - 4 : h / 2 + 6)} textAnchor="middle" fontSize={17} fontWeight={700} fill={color}>
+        {label}
+      </text>
+      {sub && (
+        <text x={x + w / 2} y={y + h / 2 + 18} textAnchor="middle" fontSize={13} fill={muted}>
+          {sub}
+        </text>
+      )}
+    </g>
+  );
+}
+
+function Arrow({ x1, y1, x2, y2, label }: { x1: number; y1: number; x2: number; y2: number; label?: string }) {
+  return (
+    <g>
+      <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={muted} strokeWidth={2.5} markerEnd="url(#arrow)" />
+      {label && (
+        <text x={(x1 + x2) / 2} y={(y1 + y2) / 2 - 8} textAnchor="middle" fontSize={13} fill={muted}>
+          {label}
+        </text>
+      )}
+    </g>
+  );
+}
+
+const ArrowDef = () => (
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill={muted} />
+    </marker>
+  </defs>
+);
+
+export default function Diagram({ id, label }: { id: DiagramId; label: string }) {
+  switch (id) {
+    case "ai-family":
+      return (
+        <Svg label={label} viewBox="0 0 640 360">
+          <ellipse cx={320} cy={185} rx={300} ry={165} fill="#eff6ff" stroke="#93c5fd" strokeWidth={2} />
+          <ellipse cx={320} cy={210} rx={230} ry={125} fill="#ede9fe" stroke="#c4b5fd" strokeWidth={2} />
+          <ellipse cx={320} cy={235} rx={160} ry={85} fill="#fce7f3" stroke="#f9a8d4" strokeWidth={2} />
+          <ellipse cx={320} cy={258} rx={95} ry={48} fill="#fef3c7" stroke="#fcd34d" strokeWidth={2} />
+          <text x={320} y={50} textAnchor="middle" fontSize={19} fontWeight={700} fill="#1d4ed8">Artificial intelligence</text>
+          <text x={320} y={110} textAnchor="middle" fontSize={18} fontWeight={700} fill="#6d28d9">Machine learning</text>
+          <text x={320} y={178} textAnchor="middle" fontSize={17} fontWeight={700} fill="#be185d">Deep learning</text>
+          <text x={320} y={254} textAnchor="middle" fontSize={16} fontWeight={700} fill="#92400e">Generative AI</text>
+          <text x={320} y={274} textAnchor="middle" fontSize={12} fill={muted}>ChatGPT, Claude, Gemini</text>
+        </Svg>
+      );
+    case "rules-vs-learning":
+      return (
+        <Svg label={label} viewBox="0 0 640 300">
+          <ArrowDef />
+          <text x={20} y={34} fontSize={16} fontWeight={700} fill={ink}>Traditional programming</text>
+          <Box x={20} y={50} w={120} h={60} fill="#f1f5f9" stroke="#cbd5e1" label="Rules" sub="written by people" />
+          <Box x={20} y={120} w={120} h={50} fill="#f1f5f9" stroke="#cbd5e1" label="Data" />
+          <Arrow x1={150} y1={110} x2={230} y2={110} />
+          <Box x={240} y={80} w={120} h={60} fill="#dbeafe" stroke="#93c5fd" label="Program" />
+          <Arrow x1={370} y1={110} x2={450} y2={110} />
+          <Box x={460} y={80} w={150} h={60} fill="#dcfce7" stroke="#86efac" label="Answers" />
+          <text x={20} y={210} fontSize={16} fontWeight={700} fill={ink}>Machine learning</text>
+          <Box x={20} y={222} w={120} h={30} fill="#f1f5f9" stroke="#cbd5e1" label="Data" />
+          <Box x={20} y={258} w={120} h={34} fill="#f1f5f9" stroke="#cbd5e1" label="Answers" />
+          <Arrow x1={150} y1={256} x2={230} y2={256} label="training" />
+          <Box x={240} y={226} w={120} h={60} fill="#ede9fe" stroke="#c4b5fd" label="Model" sub="learned patterns" />
+          <Arrow x1={370} y1={256} x2={450} y2={256} label="new data" />
+          <Box x={460} y={226} w={150} h={60} fill="#dcfce7" stroke="#86efac" label="Predictions" />
+        </Svg>
+      );
+    case "training-loop":
+      return (
+        <Svg label={label} viewBox="0 0 640 320">
+          <ArrowDef />
+          <Box x={40} y={40} w={170} h={70} fill="#f1f5f9" stroke="#cbd5e1" label="1. Example" sub="input + right answer" />
+          <Box x={430} y={40} w={170} h={70} fill="#dbeafe" stroke="#93c5fd" label="2. Predict" sub="model makes a guess" />
+          <Box x={430} y={210} w={170} h={70} fill="#fee2e2" stroke="#fca5a5" label="3. Measure error" sub="how wrong was it?" />
+          <Box x={40} y={210} w={170} h={70} fill="#dcfce7" stroke="#86efac" label="4. Adjust" sub="nudge parameters" />
+          <Arrow x1={220} y1={75} x2={420} y2={75} />
+          <Arrow x1={515} y1={120} x2={515} y2={200} />
+          <Arrow x1={420} y1={245} x2={220} y2={245} />
+          <Arrow x1={125} y1={200} x2={125} y2={120} label="" />
+          <text x={320} y={165} textAnchor="middle" fontSize={15} fontWeight={700} fill={ink}>Repeat millions of times</text>
+        </Svg>
+      );
+    case "next-token":
+      return (
+        <Svg label={label} viewBox="0 0 640 300">
+          <ArrowDef />
+          <rect x={20} y={40} width={300} height={56} rx={12} fill="#f1f5f9" stroke="#cbd5e1" strokeWidth={2} />
+          <text x={36} y={74} fontSize={17} fill={ink}>The capital of France is</text>
+          <Arrow x1={330} y1={68} x2={380} y2={68} />
+          <text x={390} y={34} fontSize={14} fontWeight={700} fill={muted}>Next-token scores</text>
+          {[
+            ["Paris", 0.92, "#2563eb"],
+            ["a", 0.03, "#94a3b8"],
+            ["located", 0.02, "#94a3b8"],
+            ["Lyon", 0.01, "#94a3b8"],
+          ].map(([word, p, color], i) => (
+            <g key={word as string}>
+              <text x={390} y={70 + i * 34} fontSize={15} fill={ink}>{word as string}</text>
+              <rect x={470} y={56 + i * 34} width={Math.max(4, (p as number) * 110)} height={18} rx={4} fill={color as string} />
+              <text x={630} y={70 + i * 34} textAnchor="end" fontSize={13} fill={muted}>{Math.round((p as number) * 100)}%</text>
+            </g>
+          ))}
+          <rect x={20} y={210} width={600} height={56} rx={12} fill="#eff6ff" stroke="#93c5fd" strokeWidth={2} />
+          <text x={36} y={244} fontSize={17} fill={ink}>
+            The capital of France is <tspan fontWeight={700} fill="#1d4ed8">Paris</tspan> … then predict the next token again
+          </text>
+          <Arrow x1={540} y1={190} x2={540} y2={205} />
+        </Svg>
+      );
+    case "context-window":
+      return (
+        <Svg label={label} viewBox="0 0 640 330">
+          <rect x={20} y={20} width={600} height={290} rx={18} fill="#ffffff" stroke="#64748b" strokeWidth={2} strokeDasharray="8 6" />
+          <text x={40} y={50} fontSize={15} fontWeight={700} fill={muted}>Context window (limited number of tokens)</text>
+          <Box x={40} y={66} w={260} h={48} fill="#ede9fe" stroke="#c4b5fd" label="System instructions" />
+          <Box x={320} y={66} w={280} h={48} fill="#f1f5f9" stroke="#cbd5e1" label="Chat history so far" />
+          <Box x={40} y={126} w={560} h={56} fill="#fef3c7" stroke="#fcd34d" label="Documents or data you include" />
+          <Box x={40} y={194} w={560} h={44} fill="#dbeafe" stroke="#93c5fd" label="Your question" />
+          <Box x={40} y={250} w={560} h={44} fill="#dcfce7" stroke="#86efac" label="The model's answer (also uses the space)" />
+        </Svg>
+      );
+    case "verify-loop":
+      return (
+        <Svg label={label} viewBox="0 0 640 260">
+          {[
+            { x: 20, fill: "#dcfce7", stroke: "#86efac", title: "Low risk", sub: "Brainstorms, rewording", act: "Quick read" },
+            { x: 230, fill: "#fef3c7", stroke: "#fcd34d", title: "Medium risk", sub: "Internal reports, code", act: "Check facts, run tests" },
+            { x: 440, fill: "#fee2e2", stroke: "#fca5a5", title: "High risk", sub: "Customers, money, people", act: "Source checks + second reviewer" },
+          ].map((c) => (
+            <g key={c.title}>
+              <rect x={c.x} y={30} width={180} height={200} rx={16} fill={c.fill} stroke={c.stroke} strokeWidth={2} />
+              <text x={c.x + 90} y={70} textAnchor="middle" fontSize={18} fontWeight={700} fill={ink}>{c.title}</text>
+              <text x={c.x + 90} y={100} textAnchor="middle" fontSize={13} fill={muted}>{c.sub}</text>
+              <line x1={c.x + 20} y1={125} x2={c.x + 160} y2={125} stroke={c.stroke} strokeWidth={2} />
+              <text x={c.x + 90} y={160} textAnchor="middle" fontSize={14} fontWeight={700} fill={ink}>Check:</text>
+              {c.act.split(" + ").map((line, i) => (
+                <text key={line} x={c.x + 90} y={185 + i * 20} textAnchor="middle" fontSize={13} fill={ink}>{line}</text>
+              ))}
+            </g>
+          ))}
+        </Svg>
+      );
+    case "prompt-anatomy":
+      return (
+        <Svg label={label} viewBox="0 0 640 300">
+          {[
+            ["Role", "Who should it act as?", "#ede9fe", "#c4b5fd"],
+            ["Task", "What exactly to do", "#dbeafe", "#93c5fd"],
+            ["Context", "What it can't know", "#dbeafe", "#93c5fd"],
+            ["Format", "Shape of the answer", "#dbeafe", "#93c5fd"],
+            ["Constraints", "Limits and rules", "#fef3c7", "#fcd34d"],
+            ["Examples", "Show a good output", "#dcfce7", "#86efac"],
+          ].map(([title, sub, fill, stroke], i) => (
+            <Box key={title} x={20 + (i % 3) * 205} y={30 + Math.floor(i / 3) * 130} w={190} h={100} fill={fill} stroke={stroke} label={title} sub={sub} />
+          ))}
+          <text x={320} y={292} textAnchor="middle" fontSize={13} fill={muted}>Blue blocks (task, context, format) make the biggest difference</text>
+        </Svg>
+      );
+    case "data-traffic-light":
+      return (
+        <Svg label={label} viewBox="0 0 640 250">
+          {[
+            { x: 20, fill: "#dcfce7", stroke: "#22c55e", title: "Green: public", rule: "Any reputable AI tool" },
+            { x: 230, fill: "#fef3c7", stroke: "#f59e0b", title: "Amber: internal", rule: "Company-approved tools only" },
+            { x: 440, fill: "#fee2e2", stroke: "#ef4444", title: "Red: confidential", rule: "Keep out unless approved" },
+          ].map((c) => (
+            <g key={c.title}>
+              <circle cx={c.x + 90} cy={80} r={44} fill={c.stroke} opacity={0.9} />
+              <rect x={c.x} y={140} width={180} height={90} rx={14} fill={c.fill} stroke={c.stroke} strokeWidth={2} />
+              <text x={c.x + 90} y={176} textAnchor="middle" fontSize={16} fontWeight={700} fill={ink}>{c.title}</text>
+              <text x={c.x + 90} y={204} textAnchor="middle" fontSize={13} fill={ink}>{c.rule}</text>
+            </g>
+          ))}
+        </Svg>
+      );
+  }
+}

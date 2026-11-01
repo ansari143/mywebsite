@@ -24,7 +24,8 @@ export default function ReadingProgress({ targetId }: { targetId: string }) {
   }, [targetId]);
 
   return (
-    <div aria-hidden className="fixed inset-x-0 top-0 z-[60] h-1 bg-transparent">
+    // Inline margin: parent "space-y" layouts would otherwise push this fixed bar down.
+    <div aria-hidden className="fixed inset-x-0 top-0 z-[60] h-1 bg-transparent" style={{ marginTop: 0 }}>
       <div className="h-full origin-left bg-blue-600 transition-transform duration-100" style={{ transform: `scaleX(${progress})` }} />
     </div>
   );

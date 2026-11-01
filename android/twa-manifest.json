@@ -4,7 +4,6 @@
   "name": "Nishaglobal Education",
   "launcherName": "Nishaglobal",
   "display": "standalone",
-  "orientation": "portrait",
   "themeColor": "#FFFFFF",
   "themeColorDark": "#0F172A",
   "navigationColor": "#FFFFFF",
@@ -22,7 +21,7 @@
     "alias": "upload"
   },
   "appVersionName": "1.0.0",
-  "appVersionCode": 1,
+  "appVersionCode": 2,
   "shortcuts": [
     {
       "name": "Daily practice",
@@ -55,7 +54,7 @@
   "isMetaQuest": false,
   "fullScopeUrl": "https://www.nishaglobaleducation.com/",
   "minSdkVersion": 21,
-  "orientationLock": "portrait",
+  "orientation": "portrait",
   "fingerprints": [
     {
       "name": "upload key",
@@ -64,5 +63,6 @@
   ],
   "additionalTrustedOrigins": [],
   "retainedBundles": [],
+  "displayOverride": [],
   "appVersion": "1.0.0"
 }

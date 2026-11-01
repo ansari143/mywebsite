@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { getNextPracticeSets, practiceCategories, practiceSets } from "@/data/practiceTests";
 import { aiInterviewTopics } from "@/data/aiInterviewQuestions";
 import { blogPosts } from "@/data/blogs";
+import { MODULES, ROLE_PATHS, allLessons, publishedLessons } from "@/data/aiCourse/curriculum";
 import { skillsPages } from "@/data/skillsPages";
 
 const OPTION_IDS = ["A", "B", "C", "D"];
@@ -115,5 +116,37 @@ describe("next practice sets", () => {
         expect(item.category).toBe(set.category);
       }
     }
+  });
+});
+
+describe("AI Skills for All course", () => {
+  it("has unique lesson slugs and module ids, and role paths point at real modules", () => {
+    expect(duplicates(allLessons.map((item) => item.lesson.slug))).toEqual([]);
+    expect(duplicates(MODULES.map((module) => module.id))).toEqual([]);
+    for (const [role, ids] of Object.entries(ROLE_PATHS)) {
+      for (const id of ids) expect(MODULES.some((module) => module.id === id), `${role}: ${id}`).toBe(true);
+    }
+  });
+
+  it("published lessons are complete: objectives, sections, takeaways and a fair quiz", () => {
+    expect(publishedLessons.length).toBeGreaterThan(0);
+    for (const { lesson } of publishedLessons) {
+      const content = lesson.content!;
+      const where = content.slug;
+      expect(content.objectives.length, `${where}: objectives`).toBeGreaterThanOrEqual(2);
+      expect(content.takeaways.length, `${where}: takeaways`).toBeGreaterThanOrEqual(3);
+      const headings = content.blocks.filter((block) => block.type === "h2").map((block) => (block as { id: string }).id);
+      expect(headings.length, `${where}: sections`).toBeGreaterThanOrEqual(3);
+      expect(duplicates(headings), `${where}: duplicate section ids`).toEqual([]);
+      expect(content.blocks.some((block) => block.type === "roles"), `${where}: role notes`).toBe(true);
+      expect(content.blocks.some((block) => block.type === "try"), `${where}: exercise`).toBe(true);
+      expect(content.quiz.length, `${where}: quiz length`).toBeGreaterThanOrEqual(4);
+      for (const question of content.quiz) expectValidOptions(`${where} ${question.id}`, question.options, question.correctAnswer);
+      const counts = new Map<string, number>();
+      content.quiz.forEach((question) => counts.set(question.correctAnswer, (counts.get(question.correctAnswer) ?? 0) + 1));
+      expect(Math.max(...counts.values()), `${where}: answers all on one letter`).toBeLessThan(content.quiz.length);
+    }
+    const quizIds = publishedLessons.flatMap(({ lesson }) => lesson.content!.quiz.map((question) => question.id));
+    expect(duplicates(quizIds)).toEqual([]);
   });
 });

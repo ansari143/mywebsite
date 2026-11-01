@@ -5,6 +5,7 @@ import { getIndexableBlogPosts } from "@/data/blogs";
 import { skillsPages } from "@/data/skillsPages";
 import { DAILY_EXAMS } from "@/lib/dailyPractice";
 import { COURSE, allCourseVideos } from "@/data/aiAgentsCourse";
+import { COURSE_PATH, ROLES, publishedLessons } from "@/data/aiCourse/curriculum";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.nishaglobaleducation.com";
@@ -41,6 +42,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const courseRoutes = [`/courses/${COURSE.slug}`, ...allCourseVideos().map(({ video }) => `/courses/${COURSE.slug}/${video.slug}`)];
 
+  const aiCourseRoutes = [
+    COURSE_PATH,
+    ...publishedLessons.map(({ lesson }) => `${COURSE_PATH}/${lesson.slug}`),
+    ...ROLES.map((role) => `${COURSE_PATH}/path/${role.slug}`),
+  ];
+
   const countryRoutes = countryResourcesWithTopics.flatMap((country) => {
     const routes = isCountryUsingDefaultTopics(country.slug)
       ? []
@@ -57,7 +64,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const routePriority = (route: string) => {
     if (route === "") return 1;
 
-    if (["/blog", "/resources", "/study-abroad", "/practice-tests", "/skills", "/ai-interview-questions"].includes(route)) {
+    if (["/blog", "/resources", "/study-abroad", "/practice-tests", "/skills", "/ai-interview-questions", COURSE_PATH].includes(route)) {
       return 0.9;
     }
 
@@ -99,7 +106,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     return Number.isNaN(parsed.getTime()) ? undefined : parsed;
   };
 
-  return [...staticRoutes, ...countryRoutes, ...practiceRoutes, ...practiceSetRoutes, ...dailyRoutes, ...courseRoutes, ...blogRoutes, ...skillRoutes].map((route) => ({
+  return [...staticRoutes, ...countryRoutes, ...practiceRoutes, ...practiceSetRoutes, ...dailyRoutes, ...courseRoutes, ...aiCourseRoutes, ...blogRoutes, ...skillRoutes].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: lastModifiedFor(route),
     changeFrequency: routeFrequency(route),
