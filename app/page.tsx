@@ -20,6 +20,7 @@ export const metadata: Metadata = {
 };
 
 const sections = [
+  { title: "Live Useful Agents", text: "A daily study coach, a mistake trainer and an AI interview coach that work on your own progress.", href: "/agents", icon: "🧭" },
   { title: "AI Skills for All", text: "Free step-by-step AI course for developers, testers, BAs, leads and managers.", href: "/ai-skills-course", icon: "📘" },
   { title: "AI Interview Questions", text: `${aiInterviewQuestionCount} questions with sample answers for AI and ML roles.`, href: "/ai-interview-questions", icon: "💬" },
   { title: "AI Skills Roadmaps", text: "Role-based learning paths for AI agents, LangChain, prompting and more.", href: "/skills", icon: "🧭" },

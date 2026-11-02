@@ -6,6 +6,7 @@ import { skillsPages } from "@/data/skillsPages";
 import { DAILY_EXAMS } from "@/lib/dailyPractice";
 import { COURSE, allCourseVideos } from "@/data/aiAgentsCourse";
 import { COURSE_PATH, ROLES, publishedLessons } from "@/data/aiCourse/curriculum";
+import { AGENTS_PATH, liveAgents } from "@/data/agents";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://www.nishaglobaleducation.com";
@@ -46,6 +47,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     COURSE_PATH,
     ...publishedLessons.map(({ lesson }) => `${COURSE_PATH}/${lesson.slug}`),
     ...ROLES.map((role) => `${COURSE_PATH}/path/${role.slug}`),
+    AGENTS_PATH,
+    ...liveAgents.map((agent) => `${AGENTS_PATH}/${agent.slug}`),
   ];
 
   const countryRoutes = countryResourcesWithTopics.flatMap((country) => {

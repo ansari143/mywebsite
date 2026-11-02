@@ -164,7 +164,7 @@ export default async function PracticeSetPage({ params }: Props) {
           </div>
         </section>
 
-        <ExamRunner test={examFor(set)} title={set.title} examLabel={set.sectionLabel ?? examLabel} />
+        <ExamRunner test={examFor(set)} title={set.title} examLabel={set.sectionLabel ?? examLabel} mistakeSource={{ key: `${set.category}/${set.slug}`, href: `/practice-tests/${set.category}/${set.slug}` }} />
 
         <ExamReview title={set.title} test={examFor(set)} />
 
@@ -182,7 +182,7 @@ export default async function PracticeSetPage({ params }: Props) {
     <div className="site-page">
       <HeroSection badge={set.sectionLabel ?? set.examType} title={set.title} description={set.description} tags={[set.level]} />
 
-      <ExamRunner test={examFor(set)} title={set.title} examLabel={set.examType} />
+      <ExamRunner test={examFor(set)} title={set.title} examLabel={set.examType} mistakeSource={{ key: `${set.category}/${set.slug}`, href: `/practice-tests/${set.category}/${set.slug}` }} />
 
       <ExamReview title={set.title} test={examFor(set)} />
     </div>

@@ -31,6 +31,7 @@ import {
   withStart,
   type TestDraft,
 } from "@/lib/progress";
+import { recordResults } from "@/lib/mistakes";
 
 type Phase = "intro" | "running" | "finished";
 
@@ -48,6 +49,7 @@ export default function ExamRunner({
   examLabel,
   nextSteps = [],
   progress,
+  mistakeSource,
 }: {
   test: ExamTest;
   title: string;
@@ -55,6 +57,8 @@ export default function ExamRunner({
   nextSteps?: NextStep[];
   /** Where to remember this test in the visitor's saved progress. */
   progress?: { key: string; href: string };
+  /** Where to remember mistakes when the page doesn't track progress ("category/slug" key). */
+  mistakeSource?: { key: string; href: string };
 }) {
   const all = useMemo(() => numberedQuestions(test), [test]);
   const numberOf = useMemo(() => new Map(all.map((item) => [item.question.id, item.number])), [all]);
@@ -192,6 +196,36 @@ export default function ExamRunner({
       const percent = results.scoredTotal > 0 ? results.percent : null;
       saveProgress((saved) => withResult(saved, progress.key, title, progress.href, percent, Date.now()));
     }
+    // Remember wrong answers (and progress on earlier ones) for the Mistake-to-Mastery agent.
+    // Only answered questions count, so skipped questions in an unfinished attempt aren't treated as mistakes.
+    const source = progress ?? mistakeSource;
+    if (source) {
+      const category = source.key.split("/")[0];
+      recordResults(
+        all
+          .filter((item) => isScored(item.group) && answers[item.question.id])
+          .map((item) => {
+            const section = test.sections[item.sectionIndex];
+            const options = optionsFor(item.group, item.question);
+            return {
+              id: `${source.key}#${item.question.id}`,
+              category,
+              topic: item.question.topic ?? GROUP_TYPE_LABELS[item.group.type],
+              testTitle: title,
+              href: source.href,
+              prompt: item.question.prompt || `${GROUP_TYPE_LABELS[item.group.type]} question ${item.number}`,
+              options: options.length ? options : undefined,
+              answer: acceptedAnswers(item.question)[0],
+              answerText: answerText(item.group, item.question),
+              explanation: item.question.explanation,
+              needsContext: Boolean(section.passage || section.audio) || item.group.type !== "mcq" || !options.length,
+              correct: isCorrect(item.group, item.question, answers[item.question.id]),
+            };
+          }),
+      );
+    }
+    // Results are recorded once, when the test finishes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [results, title, timed, progress]);
 
   const start = (withTimer: boolean) => {

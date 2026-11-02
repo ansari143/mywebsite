@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { track } from "@vercel/analytics";
 import type { DailyQuestion } from "@/lib/dailyPractice";
+import { recordResults } from "@/lib/mistakes";
 
 type Streak = { last: string; streak: number; best: number };
 
@@ -67,6 +68,24 @@ export default function DailyPracticeClient({
     const next = { ...answers, [question.id]: optionId };
     setAnswers(next);
     writeJson(answersKey(exam, date), next);
+    // Remember wrong answers for the Mistake-to-Mastery agent.
+    const correctOption = question.options.find((option) => option.id === question.correct);
+    recordResults([
+      {
+        id: `daily/${exam}#${question.id}`,
+        category: exam,
+        topic: question.source.title,
+        testTitle: `Daily ${examLabel} questions`,
+        href: question.source.href,
+        prompt: question.text,
+        options: question.options,
+        answer: question.correct,
+        answerText: correctOption ? `${correctOption.id}. ${correctOption.text}` : question.correct,
+        explanation: question.explanation,
+        needsContext: Boolean(question.context),
+        correct: optionId === question.correct,
+      },
+    ]);
 
     if (Object.keys(next).length === questions.length) {
       const prev = readJson<Streak>(streakKey(exam));

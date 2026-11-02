@@ -55,6 +55,7 @@ export default function Footer() {
               <Link href="/study-abroad" className="hover:text-blue-700">Study Abroad</Link>
               <Link href="/skills" className="hover:text-blue-700">Skills</Link>
               <Link href="/ai-skills-course" className="hover:text-blue-700">AI Skills for All (course)</Link>
+              <Link href="/agents" className="hover:text-blue-700">Live Useful Agents</Link>
               <Link href="/courses/ai-agents" className="hover:text-blue-700">AI Agents Course</Link>
               <a href="https://www.youtube.com/@NishaglobalEducation" target="_blank" rel="noopener noreferrer" className="hover:text-blue-700">
                 YouTube Channel

@@ -12,6 +12,7 @@ export default function Navbar() {
     { href: "/", label: "Home" },
     { href: "/practice-tests", label: "Practice Tests" },
     { href: "/ai-skills-course", label: "AI Course" },
+    { href: "/agents", label: "Agents" },
     { href: "/skills", label: "AI Skills" },
     { href: "/ai-interview-questions", label: "AI Interview Q&A" },
     { href: "/study-abroad", label: "Study Abroad" },
