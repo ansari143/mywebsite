@@ -32,6 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/study-in-australia",
     "/study-in-europe",
     "/practice-tests",
+    "/ai-news",
   ];
 
   const practiceRoutes = practiceCategories.map((cat) => `/practice-tests/${cat.slug}`);

@@ -9,6 +9,11 @@ import { accentFor } from "@/lib/categoryAccent";
 import { DAILY_EXAMS } from "@/lib/dailyPractice";
 import { aiInterviewQuestionCount } from "@/data/aiInterviewQuestions";
 import { COURSE, allCourseVideos, courseChapters } from "@/data/aiAgentsCourse";
+import { AiNewsSection } from "@/components/AiNews";
+import { getTopAiNews } from "@/lib/aiNews";
+
+// The home page is rebuilt at most every 5 hours so "Today in AI" stays current.
+export const revalidate = 18000;
 
 export const metadata: Metadata = {
   title: "Free IELTS, TOEFL & AI Skills Practice | Nishaglobal Education",
@@ -30,8 +35,9 @@ const sections = [
   { title: "Blog", text: "Guides on English tests, AI careers, scholarships and studying abroad.", href: "/blog", icon: "📰" },
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
   const latestPosts = getLatestBlogs(3);
+  const news = await getTopAiNews();
   const courseVideos = allCourseVideos();
   const courseHref = `/courses/${COURSE.slug}`;
   // Oldest first, so the server-rendered default (the last item) is the newest upload.
@@ -85,6 +91,8 @@ export default function HomePage() {
       )}
 
       <ContinuePractice />
+
+      <AiNewsSection news={news} />
 
       <section className="site-section">
         <h2 className="text-2xl font-bold text-slate-900">Practice tests</h2>
