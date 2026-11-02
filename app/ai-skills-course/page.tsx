@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   openGraph: { title: AI_COURSE.title, description: AI_COURSE.description, url: PAGE_URL, type: "website" },
 };
 
-const levelNames = { 1: "Level 1 · Foundations", 2: "Level 2 · Practitioner", 3: "Level 3 · Role tracks", 4: "Level 4 · Capstone" } as const;
+const levelNames = { 1: "Level 1 · Foundations", 2: "Level 2 · Practitioner", 3: "Level 3 · Role tracks", 4: "Level 4 · Capstone", 5: "Toolkit · Use any time" } as const;
 
 const lessonParts = [
   ["🎯", "Clear goals", "What you will be able to do by the end"],

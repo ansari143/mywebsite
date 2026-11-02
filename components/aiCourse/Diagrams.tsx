@@ -885,6 +885,159 @@ export default function Diagram({ id, label }: { id: DiagramId; label: string })
           <text x={320} y={240} textAnchor="middle" fontSize={13} fill={muted}>90-day plan · keep learning the fundamentals</text>
         </Svg>
       );
+    case "ai-toolkit-layers":
+      return (
+        <Svg label={label} viewBox="0 0 640 330">
+          {[
+            ["Quality & operations", "promptfoo · Ragas · Langfuse · LangSmith · vLLM", "#dcfce7", "#86efac"],
+            ["Agents & tools", "LangGraph · CrewAI · Agent SDKs · Google ADK · MCP", "#ede9fe", "#c4b5fd"],
+            ["Model access", "Provider SDKs · Bedrock · Microsoft Foundry · Vertex AI · Ollama", "#fef3c7", "#fcd34d"],
+            ["Models", "GPT · Claude · Gemini · Llama · Mistral · Qwen · DeepSeek", "#f1f5f9", "#cbd5e1"],
+          ].map(([title, tools, fill, stroke], i) => {
+            const y = [10, 72, 196, 258][i];
+            return (
+              <g key={title}>
+                <rect x={10} y={y} width={620} height={54} rx={10} fill={fill} stroke={stroke} strokeWidth={1.5} />
+                <text x={26} y={y + 23} fontSize={14} fontWeight={700} fill={ink}>{title}</text>
+                <text x={26} y={y + 43} fontSize={12} fill={muted}>{tools}</text>
+              </g>
+            );
+          })}
+          <rect x={10} y={134} width={305} height={54} rx={10} fill="#dbeafe" stroke="#93c5fd" strokeWidth={1.5} />
+          <text x={26} y={157} fontSize={14} fontWeight={700} fill={ink}>App frameworks</text>
+          <text x={26} y={177} fontSize={12} fill={muted}>LangChain · LlamaIndex · AI SDK · DSPy</text>
+          <rect x={325} y={134} width={305} height={54} rx={10} fill="#dbeafe" stroke="#93c5fd" strokeWidth={1.5} />
+          <text x={341} y={157} fontSize={14} fontWeight={700} fill={ink}>Data & retrieval</text>
+          <text x={341} y={177} fontSize={12} fill={muted}>Chroma · pgvector · Pinecone · Qdrant</text>
+          <text x={320} y={326} textAnchor="middle" fontSize={12} fill={muted}>Your application sits on top, using one tool (or none) from each layer</text>
+        </Svg>
+      );
+    case "framework-chooser":
+      return (
+        <Svg label={label} viewBox="0 0 640 260">
+          <ArrowDef />
+          <Box x={200} y={10} w={240} h={52} fill="#ede9fe" stroke="#c4b5fd" label="What are you building?" />
+          {[
+            ["1–2 model calls", "Provider SDK"],
+            ["Q&A over docs", "LlamaIndex"],
+            ["Many integrations", "LangChain"],
+            ["JS web app", "Vercel AI SDK"],
+            ["Multi-step agents", "Agent framework"],
+          ].map(([need, tool], i) => {
+            const cx = 66 + i * 127;
+            return (
+              <g key={tool}>
+                <Arrow x1={320} y1={66} x2={cx} y2={118} />
+                <text x={cx} y={140} textAnchor="middle" fontSize={12} fill={muted}>{need}</text>
+                <rect x={cx - 58} y={152} width={116} height={50} rx={10} fill="#dbeafe" stroke="#93c5fd" strokeWidth={1.5} />
+                <text x={cx} y={182} textAnchor="middle" fontSize={13} fontWeight={700} fill={ink}>{tool}</text>
+              </g>
+            );
+          })}
+          <text x={320} y={240} textAnchor="middle" fontSize={12} fill={muted}>Simple features need no framework; add one when it solves a real problem</text>
+        </Svg>
+      );
+    case "model-tiers":
+      return (
+        <Svg label={label} viewBox="0 0 640 300">
+          <ArrowDef />
+          <line x1={70} y1={250} x2={610} y2={250} stroke={muted} strokeWidth={2} markerEnd="url(#arrow)" />
+          <line x1={70} y1={250} x2={70} y2={20} stroke={muted} strokeWidth={2} markerEnd="url(#arrow)" />
+          <text x={340} y={280} textAnchor="middle" fontSize={13} fontWeight={700} fill={muted}>Cost and response time →</text>
+          <text x={30} y={140} textAnchor="middle" fontSize={13} fontWeight={700} fill={muted} transform="rotate(-90 30 140)">Capability →</text>
+          {[
+            [140, 195, "Small / fast", "Haiku · Flash-Lite · mini GPTs", "#dcfce7", "#86efac"],
+            [320, 130, "Mid tier", "Sonnet · Flash · mid GPTs", "#dbeafe", "#93c5fd"],
+            [500, 60, "Top tier / reasoning", "Opus · Gemini Pro · top GPTs", "#ede9fe", "#c4b5fd"],
+          ].map(([x, y, title, sub, fill, stroke]) => (
+            <g key={title as string}>
+              <rect x={(x as number) - 95} y={(y as number) - 26} width={190} height={56} rx={12} fill={fill as string} stroke={stroke as string} strokeWidth={2} />
+              <text x={x as number} y={(y as number) - 4} textAnchor="middle" fontSize={14} fontWeight={700} fill={ink}>{title as string}</text>
+              <text x={x as number} y={(y as number) + 16} textAnchor="middle" fontSize={12} fill={muted}>{sub as string}</text>
+            </g>
+          ))}
+          <text x={520} y={210} textAnchor="middle" fontSize={12} fill={muted}>Open-weight models (Llama, Qwen,</text>
+          <text x={520} y={228} textAnchor="middle" fontSize={12} fill={muted}>Mistral, Gemma) come in all sizes</text>
+        </Svg>
+      );
+    case "ml-framework-picker":
+      return (
+        <Svg label={label} viewBox="0 0 640 290">
+          <ArrowDef />
+          <Box x={210} y={10} w={220} h={52} fill="#ede9fe" stroke="#c4b5fd" label="What is your data?" />
+          {[
+            ["Tables of numbers", "scikit-learn", "XGBoost, LightGBM", "#dcfce7", "#86efac"],
+            ["Text, images, audio", "Hugging Face", "pre-trained models", "#dbeafe", "#93c5fd"],
+            ["Custom neural nets", "PyTorch", "TensorFlow / Keras", "#fef3c7", "#fcd34d"],
+            ["Writing & chat", "LLM API", "no training needed", "#f1f5f9", "#cbd5e1"],
+          ].map(([need, tool, alt, fill, stroke], i) => {
+            const cx = 80 + i * 160;
+            return (
+              <g key={tool}>
+                <Arrow x1={320} y1={66} x2={cx} y2={116} />
+                <text x={cx} y={138} textAnchor="middle" fontSize={12} fill={muted}>{need}</text>
+                <rect x={cx - 72} y={150} width={144} height={66} rx={12} fill={fill} stroke={stroke} strokeWidth={1.5} />
+                <text x={cx} y={178} textAnchor="middle" fontSize={15} fontWeight={700} fill={ink}>{tool}</text>
+                <text x={cx} y={200} textAnchor="middle" fontSize={12} fill={muted}>{alt}</text>
+              </g>
+            );
+          })}
+          <text x={320} y={262} textAnchor="middle" fontSize={12} fill={muted}>Start with the simplest tool that fits your data and task</text>
+        </Svg>
+      );
+    case "agent-framework-map":
+      return (
+        <Svg label={label} viewBox="0 0 640 300">
+          <ArrowDef />
+          <line x1={40} y1={40} x2={600} y2={40} stroke={muted} strokeWidth={2} markerEnd="url(#arrow)" markerStart="url(#arrow)" />
+          <text x={40} y={26} fontSize={13} fontWeight={700} fill={muted}>More control</text>
+          <text x={600} y={26} textAnchor="end" fontSize={13} fontWeight={700} fill={muted}>More autonomy</text>
+          {[
+            [110, "LangGraph", "graphs, approvals"],
+            [320, "Agent SDKs", "OpenAI · Claude · Google ADK"],
+            [320, "Microsoft Agent Framework", ".NET / Python"],
+            [530, "CrewAI", "role-based teams"],
+          ].map(([x, title, sub], i) => (
+            <g key={title as string}>
+              <rect x={(x as number) - 95} y={i === 2 ? 130 : 62} width={190} height={56} rx={12} fill="#ede9fe" stroke="#c4b5fd" strokeWidth={1.5} />
+              <text x={x as number} y={(i === 2 ? 130 : 62) + 24} textAnchor="middle" fontSize={14} fontWeight={700} fill={ink}>{title as string}</text>
+              <text x={x as number} y={(i === 2 ? 130 : 62) + 43} textAnchor="middle" fontSize={12} fill={muted}>{sub as string}</text>
+            </g>
+          ))}
+          <rect x={40} y={214} width={560} height={66} rx={12} fill="#dcfce7" stroke="#86efac" strokeWidth={2} />
+          <text x={320} y={240} textAnchor="middle" fontSize={15} fontWeight={700} fill={ink}>MCP servers: tools and data shared by all</text>
+          <text x={320} y={262} textAnchor="middle" fontSize={12} fill={muted}>order status · files · calendar · databases · company APIs</text>
+          {[110, 320, 530].map((x) => (
+            <line key={x} x1={x} y1={x === 320 ? 190 : 122} x2={x} y2={210} stroke={muted} strokeWidth={2} strokeDasharray="5 4" />
+          ))}
+        </Svg>
+      );
+    case "rag-production-stack":
+      return (
+        <Svg label={label} viewBox="0 0 640 290">
+          <ArrowDef />
+          {[
+            ["Documents", "PDFs, pages", "#f1f5f9", "#cbd5e1"],
+            ["Embedding model", "text → vectors", "#fef3c7", "#fcd34d"],
+            ["Vector database", "Chroma · pgvector", "#dbeafe", "#93c5fd"],
+            ["LLM", "API · Ollama · vLLM", "#ede9fe", "#c4b5fd"],
+          ].map(([title, sub, fill, stroke], i) => (
+            <g key={title}>
+              <Box x={10 + i * 158} y={30} w={145} h={70} fill={fill} stroke={stroke} label={title} sub={sub} />
+              {i < 3 && <Arrow x1={157 + i * 158} y1={65} x2={166 + i * 158} y2={65} />}
+            </g>
+          ))}
+          <Arrow x1={556} y1={104} x2={556} y2={136} />
+          <Box x={470} y={140} w={160} h={56} fill="#dcfce7" stroke="#86efac" label="Answer + sources" />
+          <rect x={10} y={222} width={300} height={56} rx={12} fill="#ffffff" stroke="#c4b5fd" strokeWidth={2} strokeDasharray="6 4" />
+          <text x={160} y={246} textAnchor="middle" fontSize={14} fontWeight={700} fill={ink}>Evaluation</text>
+          <text x={160} y={266} textAnchor="middle" fontSize={12} fill={muted}>promptfoo · Ragas · DeepEval</text>
+          <rect x={330} y={222} width={300} height={56} rx={12} fill="#ffffff" stroke="#c4b5fd" strokeWidth={2} strokeDasharray="6 4" />
+          <text x={480} y={246} textAnchor="middle" fontSize={14} fontWeight={700} fill={ink}>Observability</text>
+          <text x={480} y={266} textAnchor="middle" fontSize={12} fill={muted}>Langfuse · LangSmith · Phoenix</text>
+          <text x={240} y={170} textAnchor="middle" fontSize={12} fill={muted}>Evaluation and tracing watch every step</text>
+        </Svg>
+      );
     case "data-traffic-light":
       return (
         <Svg label={label} viewBox="0 0 640 250">

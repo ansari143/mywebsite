@@ -44,7 +44,13 @@ export type DiagramId =
   | "experiment-cycle"
   | "ceremony-ai-map"
   | "capstone-flow"
-  | "career-bridge";
+  | "career-bridge"
+  | "ai-toolkit-layers"
+  | "framework-chooser"
+  | "model-tiers"
+  | "ml-framework-picker"
+  | "agent-framework-map"
+  | "rag-production-stack";
 
 /** One piece of lesson content. Text supports **bold** and `code`. */
 export type LessonBlock =
@@ -82,7 +88,8 @@ export type CurriculumLesson = {
 
 export type CourseModule = {
   id: string;
-  level: 1 | 2 | 3 | 4;
+  /** 1-4 are the course levels; 5 is the Toolkit reference module, usable at any time. */
+  level: 1 | 2 | 3 | 4 | 5;
   title: string;
   summary: string;
   /** Which learners this module is for. */

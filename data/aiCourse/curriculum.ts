@@ -40,6 +40,12 @@ import { agileForAi } from "@/data/aiCourse/lessons/35-agile-for-ai";
 import { aiForTeamCeremonies } from "@/data/aiCourse/lessons/36-ai-for-team-ceremonies";
 import { capstoneProjects } from "@/data/aiCourse/lessons/37-capstone-projects";
 import { aiCareerPlan } from "@/data/aiCourse/lessons/38-ai-career-plan";
+import { aiToolkitMap } from "@/data/aiCourse/lessons/39-ai-toolkit-map";
+import { mlFrameworks } from "@/data/aiCourse/lessons/40-ml-frameworks";
+import { llmAppFrameworks } from "@/data/aiCourse/lessons/41-llm-app-frameworks";
+import { agentFrameworks } from "@/data/aiCourse/lessons/42-agent-frameworks";
+import { aiInfrastructureTools } from "@/data/aiCourse/lessons/43-ai-infrastructure-tools";
+import { choosingAiModels } from "@/data/aiCourse/lessons/44-choosing-ai-models";
 
 export const COURSE_PATH = "/ai-skills-course";
 
@@ -182,14 +188,29 @@ export const MODULES: CourseModule[] = [
       published(aiCareerPlan),
     ],
   },
+  {
+    id: "toolkit",
+    level: 5,
+    title: "Toolkit: AI frameworks and models",
+    summary: "Every popular framework for building AI applications, how to use it, and which model to use for which job.",
+    audience: "Anyone building or planning AI applications. Use any time, alongside any track.",
+    lessons: [
+      published(aiToolkitMap),
+      published(mlFrameworks),
+      published(llmAppFrameworks),
+      published(agentFrameworks),
+      published(aiInfrastructureTools),
+      published(choosingAiModels),
+    ],
+  },
 ];
 
 /** Recommended route through the course for each role. */
 export const ROLE_PATHS: Record<RoleKey, string[]> = {
-  dev: ["foundations", "practitioner", "track-ai-engineer", "track-ai-architect", "capstone"],
-  qa: ["foundations", "practitioner", "track-evaluation-engineer", "capstone"],
+  dev: ["foundations", "practitioner", "track-ai-engineer", "track-ai-architect", "capstone", "toolkit"],
+  qa: ["foundations", "practitioner", "track-evaluation-engineer", "capstone", "toolkit"],
   ba: ["foundations", "practitioner", "track-ai-analyst", "capstone"],
-  lead: ["foundations", "practitioner", "track-ai-architect", "track-ai-engineer", "capstone"],
+  lead: ["foundations", "practitioner", "track-ai-architect", "track-ai-engineer", "capstone", "toolkit"],
   pm: ["foundations", "practitioner", "track-ai-delivery", "track-ai-analyst", "capstone"],
   sm: ["foundations", "practitioner", "track-agile", "track-ai-delivery", "capstone"],
 };

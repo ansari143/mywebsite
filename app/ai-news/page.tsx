@@ -76,8 +76,8 @@ export default async function AiNewsPage() {
           <Link href="/ai-skills-course" className="site-btn-primary px-5 py-3 text-center">
             Free AI Skills course
           </Link>
-          <Link href="/practice-tests/ai-skills" className="site-btn-secondary px-5 py-3 text-center">
-            AI skills practice tests
+          <Link href="/ai-models" className="site-btn-secondary px-5 py-3 text-center">
+            Latest AI model releases
           </Link>
         </div>
       </section>
