@@ -716,7 +716,7 @@ export const countryGuides: CountryGuide[] = [
     ],
     recentChanges: [
       "Germany raised the student work allowance to 140 full days or 280 half days a year in March 2024.",
-      "Germany updates the blocked-account amount for living costs regularly (about €11,900 a year in 2025). Check the current figure with the German embassy in your country before you apply.",
+      "Germany sets the blocked-account amount for living costs each year: €11,904 a year (€992 a month) for 2025 and still for 2026. Check the current figure with the German embassy in your country before you apply.",
       "The Netherlands has moved to limit English-taught programs and international intake at some universities. Check the language of instruction and any intake limits early.",
     ],
     officialLinks: [

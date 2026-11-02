@@ -14,7 +14,7 @@ Facts with a known change date, or under active change. Check every run, and upd
 | Date or trigger | What changes | Where on the site |
 |---|---|---|
 | 1 January 2027 | UK Graduate Route becomes 18 months for bachelor's and master's applications (PhD stays 3 years). Reword from "from 1 January 2027" to "since 1 January 2027". | `data/studyAbroad.ts` (UK), `app/study-abroad/page.tsx` (key changes, FAQ), `lib/countryMatcher.ts` (UK watch-out) |
-| Court ruling or appeal | US rule ending "duration of status" (finalised July 2026, blocked by a court on 14 September 2026). | `data/studyAbroad.ts` (USA), `app/study-abroad/page.tsx` |
+| Court ruling or appeal | US rule ending "duration of status" (finalised July 2026, blocked by a court on 14 September 2026; government appealed to the First Circuit on 30 September 2026, injunction still in force as of 2 November 2026). | `data/studyAbroad.ts` (USA), `app/study-abroad/page.tsx` |
 | Late 2026 / early 2027 announcement | Canada 2027 study permit cap and any change to the PGWP fields-of-study list (frozen for 2026). | `data/studyAbroad.ts` (Canada), `app/study-abroad/page.tsx` |
 | 1 July each year | Australian visa charges are usually re-indexed (student visa AUD 2,500 and 485 about AUD 5,750 from July 2026). | `data/studyAbroad.ts` (Australia), `app/study-abroad/page.tsx` |
 | Each year (usually announced in autumn) | Germany blocked-account amount; UK Immigration Health Surcharge. | `data/studyAbroad.ts` (Europe, UK) |
@@ -63,4 +63,5 @@ When new content with real-world facts is added to the site, add it to the right
 
 Each run that changes content adds one line here (newest first): date, area, what changed, sources.
 
+- 2026-11-02 · Study abroad (Monday) · Germany blocked account confirmed at €11,904 a year (€992 a month) for 2026, wording updated (sources: DAAD, Make it in Germany). Checked with no change: UK Graduate Route date (gov.uk), UK health surcharge £776 (gov.uk), US duration-of-status injunction (appeal pending), Canada 2027–2029 levels plan (not yet published).
 - 2026-11-01 · Study abroad · Rebuilt hub and guides with facts checked November 2026 (UK Graduate Route, Canada cap and PGWP, US duration of status, Australian fees).
