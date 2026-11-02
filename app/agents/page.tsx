@@ -84,7 +84,7 @@ export default function AgentsPage() {
           <li>They use your own activity on this site: practice test results, daily questions, AI course lessons and interview practice.</li>
           <li>Everything is saved in this browser only. Nothing is sent to a server, and there&apos;s no account to create.</li>
           <li>Using another device or browser? Your progress there starts fresh.</li>
-          <li>Study abroad agents will use our dated, fact-checked guides, so you always know how current the information is.</li>
+          <li>The Study Country Matcher uses our dated, fact-checked study abroad guides, so you always know how current the information is.</li>
         </ul>
       </section>
     </div>

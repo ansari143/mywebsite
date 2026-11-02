@@ -13,7 +13,7 @@ Facts with a known change date, or under active change. Check every run, and upd
 
 | Date or trigger | What changes | Where on the site |
 |---|---|---|
-| 1 January 2027 | UK Graduate Route becomes 18 months for bachelor's and master's applications (PhD stays 3 years). Reword from "from 1 January 2027" to "since 1 January 2027". | `data/studyAbroad.ts` (UK), `app/study-abroad/page.tsx` (key changes, FAQ) |
+| 1 January 2027 | UK Graduate Route becomes 18 months for bachelor's and master's applications (PhD stays 3 years). Reword from "from 1 January 2027" to "since 1 January 2027". | `data/studyAbroad.ts` (UK), `app/study-abroad/page.tsx` (key changes, FAQ), `lib/countryMatcher.ts` (UK watch-out) |
 | Court ruling or appeal | US rule ending "duration of status" (finalised July 2026, blocked by a court on 14 September 2026). | `data/studyAbroad.ts` (USA), `app/study-abroad/page.tsx` |
 | Late 2026 / early 2027 announcement | Canada 2027 study permit cap and any change to the PGWP fields-of-study list (frozen for 2026). | `data/studyAbroad.ts` (Canada), `app/study-abroad/page.tsx` |
 | 1 July each year | Australian visa charges are usually re-indexed (student visa AUD 2,500 and 485 about AUD 5,750 from July 2026). | `data/studyAbroad.ts` (Australia), `app/study-abroad/page.tsx` |
@@ -41,7 +41,7 @@ Each day covers one in-scope area in depth, so every fact on the site is re-chec
 
 | Day | Area | Files and pages | Facts to check |
 |---|---|---|---|
-| Monday | Study abroad guides | `data/studyAbroad.ts`, `app/study-abroad/page.tsx` | Visa rules, caps, work hours, post-study work, tuition, living costs, visa and health fees, official links |
+| Monday | Study abroad guides | `data/studyAbroad.ts`, `app/study-abroad/page.tsx`, `lib/countryMatcher.ts` (Study Country Matcher reasons, watch-outs and costs must match the guides) | Visa rules, caps, work hours, post-study work, tuition, living costs, visa and health fees, official links |
 | Tuesday | Country resources and visa guides | `data/countryResources.ts`, `app/international-students/page.tsx`, `app/resources/**` | Visa steps, document requirements, scholarship names and deadlines, official links |
 | Wednesday | English test facts | Format and fee descriptions in `data/toefl2026.ts`, `data/guides2026.ts`, `data/rewrittenGuides.ts`, IELTS and TOEFL category pages | Test sections and timings, scoring scales, fees, which tests universities and visas accept |
 | Thursday | Careers, salaries and prices | `data/careerGuides.ts`, career parts of `data/guides2026.ts` and `data/rewrittenGuides.ts`, salary and price claims in `data/skillsPages.ts`, `app/high-paying-jobs/**`, `app/global-careers/**` | Salary figures and their sources, demand claims, licensing rules, product prices and developer fees |

@@ -197,6 +197,19 @@ h6 {
     display: none !important;
   }
 
+  /* Exam Countdown Planner: print only the plan. */
+  body.print-plan * {
+    visibility: hidden;
+  }
+  body.print-plan #exam-plan,
+  body.print-plan #exam-plan * {
+    visibility: visible;
+  }
+  body.print-plan #exam-plan {
+    position: absolute;
+    inset: 0 0 auto 0;
+  }
+
   body {
     background: white !important;
     color: #111827 !important;

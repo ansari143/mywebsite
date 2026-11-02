@@ -63,10 +63,11 @@ export const AGENTS: Agent[] = [
     name: "Study Country Matcher",
     icon: "🗺️",
     category: "study-abroad",
-    tagline: "Find the study destinations that fit your budget and goals.",
-    description: "Answer a few questions about your budget, course and career plans and get countries to compare, using our dated, fact-checked study abroad data.",
-    does: [],
-    live: false,
+    tagline: "Find the study destination that fits your budget and goals.",
+    description:
+      "Answer 6 quick questions about your budget, degree, subject and priorities. The matcher ranks the USA, Canada, the UK, Australia and Europe for you, explains why each fits, and warns about costs and recent rule changes, using our dated, fact-checked study abroad data.",
+    does: ["Ranks 5 study destinations for you", "Flags countries likely over your budget", "Explains reasons and recent rule changes"],
+    live: true,
   },
   {
     slug: "study-planner",
@@ -74,9 +75,10 @@ export const AGENTS: Agent[] = [
     icon: "🗓️",
     category: "everyday",
     tagline: "Turn your exam date into a week-by-week plan.",
-    description: "Enter your exam date and weekly study time to get a printable week-by-week plan linked to our practice tests.",
-    does: [],
-    live: false,
+    description:
+      "Enter your exam date and weekly study time. The planner builds a week-by-week plan, from a diagnostic week to mock exams and a calm final week, linked to our practice tests. Print it, add it to your calendar or send it to your Daily Learning Coach.",
+    does: ["Builds a week-by-week plan to your exam", "Puts your hardest sections first", "Prints or adds to your calendar"],
+    live: true,
   },
 ];
 
