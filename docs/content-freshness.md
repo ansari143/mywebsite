@@ -3,7 +3,7 @@
 The site is fact-checked every day by a scheduled maintenance job. Each run does two things:
 
 1. **Daily watchlist:** checks every item in the watchlist below, plus live-site health.
-2. **Today's area:** fact-checks one content area in depth, in a 7-day rotation, so the whole site is covered every week.
+2. **Today's area:** fact-checks one in-scope content area in depth, in a rotation that covers every fact on the site each week.
 
 The owner has given standing permission for the job to fix and deploy changes without asking, within the rules at the end of this file.
 
@@ -23,17 +23,32 @@ Facts with a known change date, or under active change. Check every run, and upd
 
 Add new rows whenever a change with a future date is found. Remove rows once the change is live and the site is updated.
 
-## 7-day rotation
+## What is in scope
 
-| Day | Area | Files and pages | What to check |
+Only content that states **real-world facts that can change**: fees, prices, salaries, visa and work rules, test formats and fees, laws and regulations, dates and statistics. Content without such facts is not fact-checked.
+
+**Not in scope** (no changing real-world facts, so never fact-checked):
+
+- IELTS and TOEFL practice passages, questions and model answers (their numbers and stories are invented for practice).
+- AI course lessons, AI interview questions and AI skills practice, apart from the regulation facts listed below (their percentages and costs are labelled examples).
+- Aviation knowledge and practice tests (stable reference knowledge such as the phonetic alphabet and airport codes).
+- Interview practice in `data/practiceTests.ts`, AI career roadmaps, and general study tips.
+- Privacy policy, terms and disclaimer (legal pages are changed only by the owner).
+
+## 6-day rotation (Monday to Saturday)
+
+Each day covers one in-scope area in depth, so every fact on the site is re-checked once a week. Sunday has no area: use it to retry anything marked "could not confirm" during the week.
+
+| Day | Area | Files and pages | Facts to check |
 |---|---|---|---|
-| Monday | Study abroad | `data/studyAbroad.ts`, `data/countryResources.ts`, `/study-abroad`, `/study-in-*`, `/international-students`, `/resources` | Visa rules, work rights, post-study work, fees, living costs, caps, scholarships, official links |
-| Tuesday | English tests | `data/toefl2026.ts`, `data/practiceTests.ts`, `data/ielts*.ts`, `data/toeflWritingSpeaking.ts`, `/practice-tests` | Test formats, section timings, scoring bands, fees, accepted-test claims |
-| Wednesday | Careers and salaries | `data/careerGuides.ts`, `data/guides2026.ts`, `data/rewrittenGuides.ts`, `/global-careers`, `/high-paying-jobs`, `/career-guidance` | Salary figures and sources, demand claims, job titles, licensing requirements |
-| Thursday | AI content | `data/aiCourse/**`, `data/aiInterviewQuestions.ts`, `data/aiSkillsPractice.ts`, `data/aiCareerRoadmaps.ts`, `data/skillsPages.ts` | Model and tool names, framework versions, regulations (e.g. EU AI Act dates), pricing examples labelled as illustrative |
-| Friday | Blog | `data/blogs.ts`, `app/blog/**` | Dated claims, statistics, broken external links, "updated" dates |
-| Saturday | Aviation | `data/aviationKnowledge.ts`, aviation practice tests | Licensing rules, regulator names, requirements |
-| Sunday | Site-wide | Home, About, Editorial policy, footer, sitemap, counts (lessons, tests) | Counts match reality, dates, contact details. Legal pages: report only. |
+| Monday | Study abroad guides | `data/studyAbroad.ts`, `app/study-abroad/page.tsx` | Visa rules, caps, work hours, post-study work, tuition, living costs, visa and health fees, official links |
+| Tuesday | Country resources and visa guides | `data/countryResources.ts`, `app/international-students/page.tsx`, `app/resources/**` | Visa steps, document requirements, scholarship names and deadlines, official links |
+| Wednesday | English test facts | Format and fee descriptions in `data/toefl2026.ts`, `data/guides2026.ts`, `data/rewrittenGuides.ts`, IELTS and TOEFL category pages | Test sections and timings, scoring scales, fees, which tests universities and visas accept |
+| Thursday | Careers, salaries and prices | `data/careerGuides.ts`, career parts of `data/guides2026.ts` and `data/rewrittenGuides.ts`, salary and price claims in `data/skillsPages.ts`, `app/high-paying-jobs/**`, `app/global-careers/**` | Salary figures and their sources, demand claims, licensing rules, product prices and developer fees |
+| Friday | Blog articles | `data/blogs.ts`, `app/blog/top-careers-canada-2026`, `app/blog/australia-vs-canada-study-guide`, `app/blog/global-job-search-guide-for-engineering-students`, `app/blog/best-courses-uk-global-jobs` | Statistics, salaries, visa and fee claims, dated statements, external links |
+| Saturday | AI regulations and named products | Lesson 26 (`data/aiCourse/lessons/26-security-privacy-governance.ts`), regulation questions in `data/aiSkillsPractice.ts` | EU AI Act phases and dates, NIST AI RMF and ISO/IEC 42001 descriptions |
+
+When new content with real-world facts is added to the site, add it to the right row (or to the watchlist if it has a change date).
 
 ## Rules for changes
 
