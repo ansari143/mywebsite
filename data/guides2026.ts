@@ -26,7 +26,7 @@ export const guides2026: BlogPost[] = [
     featured: false,
     popularUSA: false,
     author,
-    updatedAt: "2026-10-23",
+    updatedAt: "2026-11-04",
     coverImage: "/logo.png",
     nextStep: { href: "/practice-tests/toefl", label: "Try a free TOEFL practice test in the 2026 format" },
     sources: [
@@ -81,7 +81,7 @@ export const guides2026: BlogPost[] = [
           paragraphs: [
             "Each section is scored from 1 to 6 in half-point steps, and your overall score is the average of the four sections rounded to the nearest half band. ETS says the new scale is designed to line up more clearly with the CEFR levels that many universities and employers already use.",
             "For a two-year transition period after January 2026, your score report also shows a comparable overall score on the old 0–120 scale, so institutions that still use 0–120 requirements can read it. Check each university's current requirement before you book.",
-            "Scores appear in your ETS account 3 days after the test and are valid for 2 years. If you took the TOEFL before, the MyBest section of a new score report converts your older 0–120 scores to the 1–6 scale.",
+            "Official scores typically appear in your ETS account 4–8 days after the test (the exact date is shown when you finish) and are valid for 2 years. If you took the TOEFL before, the MyBest section of a new score report converts your older 0–120 scores to the 1–6 scale.",
           ],
         },
       ],
@@ -241,7 +241,7 @@ export const guides2026: BlogPost[] = [
     featured: false,
     popularUSA: false,
     author,
-    updatedAt: "2026-10-21",
+    updatedAt: "2026-11-04",
     coverImage: "/logo.png",
     nextStep: { href: "/practice-tests", label: "Try a free IELTS or TOEFL practice test" },
     sources: [
@@ -299,7 +299,7 @@ export const guides2026: BlogPost[] = [
           heading: "Scores, results and retakes",
           paragraphs: [
             "IELTS reports bands from 0 to 9 in whole and half bands. Your overall band is the average of the four sections rounded to the nearest half band. IELTS on computer results usually arrive within 1–2 days. If you take IELTS on computer and miss your target in one section, IELTS One Skill Retake lets you retake just that section within 60 days, once per full test.",
-            "TOEFL reports each section from 1 to 6 in half points, with an overall score that is the average of the four rounded to the nearest half band. For a two-year transition period after January 2026, reports also show a comparable 0–120 score. Scores reach your ETS account 3 days after the test, and the MyBest section of a new report converts older 0–120 scores to the 1–6 scale.",
+            "TOEFL reports each section from 1 to 6 in half points, with an overall score that is the average of the four rounded to the nearest half band. For a two-year transition period after January 2026, reports also show a comparable 0–120 score. Scores typically reach your ETS account 4–8 days after the test, and the MyBest section of a new report converts older 0–120 scores to the 1–6 scale.",
             "Both organisations recommend treating results as valid for two years, although some institutions accept older results.",
           ],
         },
@@ -319,7 +319,7 @@ export const guides2026: BlogPost[] = [
           ["How you take it", "On computer at a test centre (paper ending from mid-2026)", "Computer at a test center, or Home Edition"],
           ["Total time", "2 hours 45 minutes", "About 90 minutes of test time (allow about 2 hours)"],
           ["Speaking", "Face to face with an examiner", "Recorded on the computer"],
-          ["Results", "Usually within 1–2 days (on computer)", "In your ETS account 3 days after the test"],
+          ["Results", "Usually within 1–2 days (on computer)", "In your ETS account, typically 4–8 days after the test"],
           ["Score scale", "Bands 0–9, in half bands", "1–6 in half points, plus a comparable 0–120 during the transition"],
           ["Retake one section", "One Skill Retake (computer tests, within 60 days)", "Retake the full test; MyBest scores show your best section scores"],
           ["Validity", "Recommended 2 years", "2 years"],
