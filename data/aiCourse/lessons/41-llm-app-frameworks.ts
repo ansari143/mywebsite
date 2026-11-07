@@ -65,7 +65,7 @@ export const llmAppFrameworks: Lesson = {
       type: "list",
       items: [
         "**Haystack** (by deepset): builds search and RAG systems as clear pipelines of components. Strong for production search applications.",
-        "**Semantic Kernel** (by Microsoft): connects LLMs to C#, Python and Java applications with plugins. Microsoft now brings Semantic Kernel and AutoGen together in the **Microsoft Agent Framework** (Lesson 42), so check which one its current docs recommend for new projects.",
+        "**Semantic Kernel** (by Microsoft): connects LLMs to C#, Python and Java applications with plugins. Microsoft's **Agent Framework** reached version 1.0 in 2026 and is the direct successor to Semantic Kernel and AutoGen (Lesson 42), with migration guides for existing projects, so start new Microsoft projects there.",
         "**DSPy** (from Stanford): instead of hand-writing long prompts, you describe what goes in and out, and DSPy can automatically improve the prompts using your examples and a metric.",
         "**Vercel AI SDK** (TypeScript): the most popular choice for AI features in web apps built with Next.js, React and other JavaScript frameworks, with streaming chat interfaces built in.",
       ],
@@ -87,7 +87,7 @@ export const llmAppFrameworks: Lesson = {
         ["Q&A over your documents", "LlamaIndex (or LangChain)", "Built for loading, chunking, indexing and retrieval"],
         ["An app using many tools and data sources", "LangChain", "Hundreds of ready-made integrations"],
         ["A chat or AI feature in a JavaScript web app", "Vercel AI SDK", "Streaming UI, React hooks, many providers"],
-        ["AI inside a Microsoft / .NET application", "Microsoft Agent Framework or Semantic Kernel", "First-class C# support and Azure integration"],
+        ["AI inside a Microsoft / .NET application", "Microsoft Agent Framework (successor to Semantic Kernel)", "First-class C# support and Azure integration"],
         ["Production search over large collections", "Haystack", "Clear, testable pipelines for search and RAG"],
         ["Prompts you want to optimise with data", "DSPy", "Improves prompts automatically against a metric"],
         ["Multi-step agents with tools", "An agent framework (Lesson 42)", "Control over loops, state and approvals"],
@@ -125,7 +125,7 @@ export const llmAppFrameworks: Lesson = {
   takeaways: [
     "Provider SDKs (OpenAI, Anthropic, Google) are the simplest way to call a model: client, request, answer.",
     "LangChain offers integrations and provider-neutral code; LlamaIndex specialises in RAG over your documents.",
-    "Haystack suits production search pipelines, Semantic Kernel and the Microsoft Agent Framework suit .NET shops, DSPy optimises prompts, and the Vercel AI SDK suits JavaScript web apps.",
+    "Haystack suits production search pipelines, the Microsoft Agent Framework (successor to Semantic Kernel) suits .NET shops, DSPy optimises prompts, and the Vercel AI SDK suits JavaScript web apps.",
     "Pick by the job you're building, start simple, and turn on tracing to see what frameworks do.",
   ],
   glossary: [

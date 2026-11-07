@@ -63,7 +63,7 @@ export const agentFrameworks: Lesson = {
         "**OpenAI Agents SDK** (Python and TypeScript): a lightweight way to build agents with tools, **handoffs** between agents, guardrails and built-in tracing.",
         "**Claude Agent SDK** (Python and TypeScript, from Anthropic): gives you the same agent loop that powers Claude Code, including tools for files, search and commands, so you can build agents that do real work on a computer or codebase.",
         "**Google Agent Development Kit (ADK)**: Google's open-source framework for single and multi-agent systems, designed for Gemini but able to use other models, with deployment to Google Cloud.",
-        "**Microsoft Agent Framework**: Microsoft's framework for .NET and Python that brings together the ideas of **AutoGen** (multi-agent conversations) and **Semantic Kernel** (enterprise integration).",
+        "**Microsoft Agent Framework**: Microsoft's framework for .NET and Python (version 1.0 released in 2026). It is the direct successor to **AutoGen** (multi-agent conversations) and **Semantic Kernel** (enterprise integration), combining both with graph-based workflows.",
       ],
     },
     {
