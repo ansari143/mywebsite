@@ -83,6 +83,25 @@ export const courseChapters: CourseChapter[] = [
           "A complete real-world agent workflow and architecture",
         ],
       },
+      {
+        slug: "llm-vs-ai-agent-vs-ai-workflow",
+        title: "LLM vs AI Agent vs AI Workflow Explained",
+        videoId: "tiwex9WmAaE",
+        durationSeconds: 1025,
+        uploadDate: "2026-11-03T06:30:15-08:00",
+        summary:
+          "Learn the difference between large language models, chatbots, AI workflows and autonomous AI agents, with real examples, and how to choose the right architecture: not every AI application needs an agent.",
+        learn: [
+          "What a large language model (LLM) is, and how it generates responses using tokens",
+          "What an AI chatbot is, and how it differs from an LLM",
+          "What an AI workflow is: fixed steps versus dynamic AI decisions",
+          "What makes an AI agent different: autonomy, planning, tools and memory",
+          "LLM vs workflow vs AI agent, side by side",
+          "Real-world examples: business trip planning and email automation",
+          "When not to use AI agents",
+          "How to choose the right AI architecture, including single-agent vs multi-agent systems",
+        ],
+      },
     ],
   },
   {
