@@ -9,5 +9,7 @@ export default defineConfig({
   },
   test: {
     include: ["tests/**/*.test.ts"],
+    // The assistant tests start an in-memory Postgres (PGlite), which is slow on a busy machine.
+    testTimeout: 30_000,
   },
 });

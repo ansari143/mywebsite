@@ -15,8 +15,8 @@ import {
 } from "@/lib/assistantStream";
 
 // The "Ask Nisha" chat panel. It is loaded only when a visitor first opens the assistant.
-// Chats live in memory only: nothing is written to browser storage, and closing the page
-// deletes the server-side session.
+// Chats live in memory only: nothing is written to browser storage. The chat state is an
+// encrypted token from the server, so closing the page ends the chat.
 
 type Language = "en" | "hi" | "hinglish";
 type Level = "beginner" | "intermediate" | "advanced";
@@ -125,7 +125,7 @@ export default function AssistantPanel({ open, onClose, bottomOffset }: Props) {
     setMessages((all) => all.map((m) => (m.id === id ? change(m) : m)));
   }, []);
 
-  /** Creates a server-side session and keeps its token in memory only. */
+  /** Starts a chat and keeps its encrypted session token in memory only. */
   const createSession = useCallback(async () => {
     try {
       const response = await fetch(`${API}/session`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ language, level }) });
@@ -166,18 +166,7 @@ export default function AssistantPanel({ open, onClose, bottomOffset }: Props) {
 
   useEffect(() => {
     void startSession();
-    const end = () => {
-      if (token.current) {
-        // Best effort: the session also expires on its own.
-        void fetch(`${API}/session`, { method: "DELETE", headers: { "x-assistant-session": token.current }, keepalive: true }).catch(() => undefined);
-      }
-    };
-    window.addEventListener("pagehide", end);
-    return () => {
-      window.removeEventListener("pagehide", end);
-      abort.current?.abort();
-      end();
-    };
+    return () => abort.current?.abort();
   }, [startSession]);
 
   // Focus the message box when the panel opens.
@@ -256,6 +245,8 @@ export default function AssistantPanel({ open, onClose, bottomOffset }: Props) {
           update(id, (m) => ({ ...m, parts: [...m.parts, { kind: "error", text: event.data.message, retry: null }] }));
           return;
         case "done":
+          // The updated chat state (history, practice score) for the next message.
+          if (event.data.session) token.current = event.data.session;
           update(id, (m) => ({ ...m, pending: false }));
       }
     },
@@ -278,8 +269,8 @@ export default function AssistantPanel({ open, onClose, bottomOffset }: Props) {
       const request = async () =>
         fetch(`${API}/chat`, {
           method: "POST",
-          headers: { "content-type": "application/json", accept: "text/event-stream", "x-assistant-session": token.current ?? "" },
-          body: JSON.stringify({ ...body, language, level }),
+          headers: { "content-type": "application/json", accept: "text/event-stream" },
+          body: JSON.stringify({ ...body, language, level, session: token.current ?? "" }),
           signal: controller.signal,
         });
       let gotText = false;
@@ -328,11 +319,11 @@ export default function AssistantPanel({ open, onClose, bottomOffset }: Props) {
     [applyEvent, busy, createSession, language, level, restoreFocus, status, update],
   );
 
-  // Stop tells the service too, so it ends the model call instead of finishing it unseen.
+  // Stop tells the server too, so it ends the model call instead of finishing it unseen.
   const stop = () => {
     abort.current?.abort();
     if (token.current) {
-      void fetch(`${API}/chat/stop`, { method: "POST", headers: { "x-assistant-session": token.current } }).catch(() => undefined);
+      void fetch(`${API}/chat/stop`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ session: token.current }) }).catch(() => undefined);
     }
   };
 
@@ -355,7 +346,6 @@ export default function AssistantPanel({ open, onClose, bottomOffset }: Props) {
 
   const newChat = async () => {
     abort.current?.abort();
-    if (token.current) void fetch(`${API}/session`, { method: "DELETE", headers: { "x-assistant-session": token.current } }).catch(() => undefined);
     token.current = null;
     setMessages([]);
     setInput("");

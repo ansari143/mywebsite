@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ASSISTANT_ENABLED } from "@/lib/assistantEnabled";
 
 // Small round button that appears after scrolling down two screens on any page.
 // With the learning assistant enabled it sits above the "Ask Nisha" button.
-const ASSISTANT_ENABLED = process.env.NEXT_PUBLIC_ASSISTANT_ENABLED === "true";
 export default function BackToTop() {
   const [visible, setVisible] = useState(false);
 

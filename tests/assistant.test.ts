@@ -85,7 +85,7 @@ describe("safe markdown", () => {
 describe("assistant content index", () => {
   it("only links to pages that are still published", () => {
     const published = new Set(sitemap().map((entry) => entry.url));
-    const index = JSON.parse(readFileSync("assistant/data/content-index.json", "utf8")) as { resources: { id: string; url: string }[] };
+    const index = JSON.parse(readFileSync("data/assistant/content-index.json", "utf8")) as { resources: { id: string; url: string }[] };
     const stale = index.resources.filter((r) => !published.has(r.url)).map((r) => r.url);
     // If this fails, run `npm run build && npm run assistant:index` and commit the result.
     expect(stale).toEqual([]);
@@ -93,7 +93,7 @@ describe("assistant content index", () => {
   });
 
   it("keeps practice answers out of the public index", () => {
-    const text = readFileSync("assistant/data/content-index.json", "utf8");
+    const text = readFileSync("data/assistant/content-index.json", "utf8");
     expect(text).not.toContain('"correctAnswer"');
     expect(text).not.toContain('"sampleAnswer"');
   });

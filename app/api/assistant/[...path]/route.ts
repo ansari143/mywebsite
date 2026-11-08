@@ -1,72 +1,22 @@
-// Same-origin proxy to the Nisha Global Learning Assistant service (Python, /assistant).
-// The browser never learns the service URL or the shared proxy secret. Only the learner
-// endpoints are forwarded; admin endpoints are not reachable through this route.
+// The Nisha Global Learning Assistant API. Everything runs here, on the website itself;
+// see lib/assistant/service.ts for the endpoints and docs/learning-assistant.md.
+
+import { getAssistant } from "@/lib/assistant/runtime";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+// An AI answer is limited to AI_STREAM_DEADLINE_SECONDS (60 s by default).
+export const maxDuration = 120;
 
-const ROUTES: Record<string, string[]> = { session: ["POST", "DELETE"], chat: ["POST"], "chat/stop": ["POST"] };
-const MAX_BODY_BYTES = 4096;
-
-function unavailable(status = 503) {
-  return Response.json({ detail: "unavailable" }, { status, headers: { "cache-control": "no-store" } });
-}
-
-function sameOrigin(request: Request): boolean {
-  const site = request.headers.get("sec-fetch-site");
-  if (site && site !== "same-origin") return false;
-  const origin = request.headers.get("origin");
-  if (!origin) return true;
-  try {
-    return new URL(origin).host === request.headers.get("host");
-  } catch {
-    return false;
-  }
-}
-
-async function forward(request: Request, { params }: { params: Promise<{ path: string[] }> }) {
+async function handle(request: Request, { params }: { params: Promise<{ path: string[] }> }) {
+  if (process.env.NEXT_PUBLIC_ASSISTANT_ENABLED === "false") return Response.json({ detail: "unavailable" }, { status: 503, headers: { "cache-control": "no-store" } });
   const { path } = await params;
-  const target = path.join("/");
-  const methods = ROUTES[target];
-  if (!methods || !methods.includes(request.method)) return Response.json({ detail: "not found" }, { status: 404 });
-  if (!sameOrigin(request)) return Response.json({ detail: "forbidden" }, { status: 403 });
-
-  const base = process.env.ASSISTANT_SERVICE_URL;
-  if (!base) return unavailable();
-
-  const body = request.method === "POST" ? await request.text() : undefined;
-  if (body && new TextEncoder().encode(body).length > MAX_BODY_BYTES) return Response.json({ detail: "too large" }, { status: 413 });
-
-  const headers: Record<string, string> = { "content-type": "application/json", accept: request.headers.get("accept") ?? "application/json" };
-  const session = request.headers.get("x-assistant-session");
-  if (session && session.length <= 100) headers["x-assistant-session"] = session;
-  if (process.env.ASSISTANT_PROXY_SECRET) headers["x-assistant-proxy-secret"] = process.env.ASSISTANT_PROXY_SECRET;
-  const clientIp = (request.headers.get("x-forwarded-for") ?? request.headers.get("x-real-ip") ?? "").split(",")[0].trim();
-  if (clientIp) headers["x-assistant-client-ip"] = clientIp.slice(0, 64);
-
   try {
-    const upstream = await fetch(`${base.replace(/\/$/, "")}/v1/${target}`, {
-      method: request.method,
-      headers,
-      body,
-      cache: "no-store",
-      // Stopping in the browser cancels the request to the service too.
-      signal: request.signal,
-    });
-    if (upstream.status >= 500) return unavailable();
-    return new Response(upstream.body, {
-      status: upstream.status,
-      headers: {
-        "content-type": upstream.headers.get("content-type") ?? "application/json",
-        // no-transform stops response compression from buffering the event stream, so
-        // text appears as it is written and Stop takes effect immediately.
-        "cache-control": "no-store, no-transform",
-        "x-accel-buffering": "no",
-      },
-    });
+    const assistant = await getAssistant();
+    return await assistant.handle(request, path.join("/"));
   } catch {
-    return unavailable();
+    return Response.json({ detail: "unavailable" }, { status: 503, headers: { "cache-control": "no-store" } });
   }
 }
 
-export { forward as POST, forward as DELETE };
+export { handle as GET, handle as POST };

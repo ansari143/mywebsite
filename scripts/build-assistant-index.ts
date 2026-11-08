@@ -1,15 +1,15 @@
 // Builds the local content index and question bank used by the Nisha Global Learning
-// Assistant (the Python service in /assistant). Run after `npm run build`:
+// Assistant (lib/assistant, served at /api/assistant). Run after `npm run build`:
 //
 //   npm run assistant:index
 //
 // Only pages listed in the sitemap (published, indexable pages) are indexed. Rich text
 // comes from the data files; pages without a data file are read from the prerendered
 // HTML in .next. Two files are written:
-//   assistant/data/content-index.json  public page text, titles, URLs and metadata
-//   assistant/data/question-bank.json  practice questions WITH answers (server only)
+//   data/assistant/content-index.json  public page text, titles, URLs and metadata
+//   data/assistant/question-bank.json  practice questions WITH answers (server only)
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { join } from "node:path";
 import sitemap from "@/app/sitemap";
 import { COURSE_PATH, MODULES, ROLES, ROLE_PATHS, publishedLessons } from "@/data/aiCourse/curriculum";
 import type { Lesson, LessonBlock } from "@/data/aiCourse/types";
@@ -24,7 +24,7 @@ import { DAILY_EXAMS, getDailyPool } from "@/lib/dailyPractice";
 
 const SITE = "https://www.nishaglobaleducation.com";
 const ROOT = process.cwd();
-const OUT_DIR = join(ROOT, "assistant", "data");
+const OUT_DIR = join(ROOT, "data", "assistant");
 const CHUNK_WORDS = 160;
 
 type Level = "beginner" | "intermediate" | "advanced" | "any";
@@ -550,7 +550,6 @@ const contentIndex = {
 };
 writeFileSync(join(OUT_DIR, "content-index.json"), `${JSON.stringify(contentIndex)}\n`);
 writeFileSync(join(OUT_DIR, "question-bank.json"), `${JSON.stringify({ version: 1, questions })}\n`);
-if (!existsSync(dirname(OUT_DIR))) throw new Error("assistant directory missing");
 
 console.log(
   `Indexed ${resources.size} resources, ${chunks.length} chunks, ${glossary.length} glossary terms; ${questions.length} practice questions in ${banks.length} banks.`,

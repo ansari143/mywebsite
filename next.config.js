@@ -83,6 +83,10 @@ const nextConfig = {
   // a canonical outside <head>, and our metadata is static data, so always render
   // it in <head>.
   htmlLimitedBots: /.*/,
+  // The learning assistant reads its content index and question bank at runtime.
+  outputFileTracingIncludes: {
+    "/api/assistant/[...path]": ["./data/assistant/*.json"],
+  },
   // Course video thumbnails.
   images: {
     remotePatterns: [{ protocol: "https", hostname: "i.ytimg.com", pathname: "/vi/**" }],

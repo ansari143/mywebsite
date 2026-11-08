@@ -5,6 +5,7 @@ import { ServiceWorkerRegistration } from "@/components/AppInstall";
 import BackToTop from "@/components/BackToTop";
 import ConsentManager from "@/components/ConsentManager";
 import AskNisha from "@/components/assistant/AskNisha";
+import { ASSISTANT_ENABLED } from "@/lib/assistantEnabled";
 import { Analytics } from "@vercel/analytics/next";
 import { Sora, Source_Sans_3 } from "next/font/google";
 
@@ -152,8 +153,8 @@ export default function RootLayout({
 
         <Footer />
         <BackToTop />
-        {/* The learning assistant appears only where its service is configured. */}
-        {process.env.NEXT_PUBLIC_ASSISTANT_ENABLED === "true" ? <AskNisha /> : null}
+        {/* The learning assistant runs on this site; NEXT_PUBLIC_ASSISTANT_ENABLED=false hides it. */}
+        {ASSISTANT_ENABLED ? <AskNisha /> : null}
         <ServiceWorkerRegistration />
         <ConsentManager />
         {/* Cookieless page-view analytics; does not depend on the ad consent choice. */}

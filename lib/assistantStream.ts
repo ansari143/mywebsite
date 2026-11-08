@@ -53,7 +53,7 @@ export type AssistantEvent =
   | { event: "practice_feedback"; data: PracticeFeedback }
   | { event: "interrupted"; data: { message: string } }
   | { event: "error"; data: { message: string } }
-  | { event: "done"; data: Record<string, never> };
+  | { event: "done"; data: { session?: string } };
 
 const KNOWN_EVENTS = new Set([
   "mode",
