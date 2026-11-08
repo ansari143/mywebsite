@@ -1,0 +1,12 @@
+# Local Python environment and caches
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+# Usage database and sessions: never commit (it lives on the server's persistent disk)
+var/
+*.db
+*.db-wal
+*.db-shm
+# Secrets
+.env

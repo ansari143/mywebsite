@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import { ServiceWorkerRegistration } from "@/components/AppInstall";
 import BackToTop from "@/components/BackToTop";
 import ConsentManager from "@/components/ConsentManager";
+import AskNisha from "@/components/assistant/AskNisha";
 import { Analytics } from "@vercel/analytics/next";
 import { Sora, Source_Sans_3 } from "next/font/google";
 
@@ -151,6 +152,8 @@ export default function RootLayout({
 
         <Footer />
         <BackToTop />
+        {/* The learning assistant appears only where its service is configured. */}
+        {process.env.NEXT_PUBLIC_ASSISTANT_ENABLED === "true" ? <AskNisha /> : null}
         <ServiceWorkerRegistration />
         <ConsentManager />
         {/* Cookieless page-view analytics; does not depend on the ad consent choice. */}
