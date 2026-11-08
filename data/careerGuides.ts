@@ -416,23 +416,23 @@ export const careerGuides: CareerGuide[] = [
             [
               "Canada",
               "$20,000-35,000",
-              "20 hrs/week during term, full-time in breaks",
-              "3 years work permit after graduation",
+              "24 hrs/week off campus during term, full-time in breaks",
+              "Post-Graduation Work Permit of up to 3 years, depending on program length",
               "English/French proficiency",
               "Path to permanent residency, high quality of life"
             ],
             [
               "Australia",
               "$25,000-45,000",
-              "40 hrs/fortnight during term",
-              "2-4 years depending on degree level",
+              "48 hrs/fortnight during term",
+              "Usually 2-3 years depending on qualification (subclass 485)",
               "English (IELTS/TOEFL)",
               "Strong job market, beautiful lifestyle, diverse culture"
             ],
             [
               "Germany",
               "$500-15,000 (varies by state)",
-              "120 full days or 240 half days per year",
+              "140 full days or 280 half days per year",
               "18 months job seeker visa",
               "German or English (for English programs)",
               "No/low tuition, strong engineering focus, EU access"
@@ -441,14 +441,14 @@ export const careerGuides: CareerGuide[] = [
               "UK",
               "$25,000-40,000",
               "20 hrs/week during term, full-time in breaks",
-              "2 years for graduates, 5 years for PhD",
+              "Graduate Route: 2 years (18 months for applications from 1 January 2027), 3 years for PhD",
               "English (IELTS)",
               "World-class universities, global recognition, London hub"
             ],
             [
               "Netherlands",
               "$15,000-25,000",
-              "16 hrs/week, full-time in breaks",
+              "16 hrs/week, or full-time in June-August",
               "1 year job seeker visa",
               "English (Dutch optional)",
               "High quality of life, bike-friendly, innovative education"
@@ -456,8 +456,8 @@ export const careerGuides: CareerGuide[] = [
             [
               "New Zealand",
               "$22,000-35,000",
-              "20 hrs/week during term",
-              "3 years for bachelor's, 4 for master's",
+              "25 hrs/week during term for most tertiary students",
+              "Post-Study Work Visa of up to 3 years, depending on qualification",
               "English",
               "Safe environment, outdoor lifestyle, strong agriculture focus"
             ]

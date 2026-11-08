@@ -21,7 +21,7 @@ const faqs = [
   },
   {
     q: "Which country has better post-study work rights?",
-    a: "Both countries offer strong post-study work permits. Canada's PGWP can be up to 3 years depending on program length. Australia's Temporary Graduate Visa (subclass 485) ranges from 2 to 6 years depending on your qualification level and the state. Both are strong options for students who want work experience after graduation.",
+    a: "Both countries offer strong post-study work permits. Canada's PGWP can be up to 3 years depending on program length. Australia's Temporary Graduate Visa (subclass 485) usually allows 2 to 3 years depending on your qualification, with 1 to 2 more years possible if you studied and lived in a regional area. Both are strong options for students who want work experience after graduation.",
   },
   {
     q: "Is PR easier in Australia or Canada?",
@@ -84,7 +84,7 @@ export default function AustraliaVsCanadaPage() {
             <tbody>
               {[
                 ["Average tuition/year", "AUD 25,000–45,000", "CAD 20,000–35,000"],
-                ["Post-study work visa", "2–6 years (subclass 485)", "Up to 3 years (PGWP)"],
+                ["Post-study work visa", "Usually 2–3 years (subclass 485)", "Up to 3 years (PGWP)"],
                 ["Part-time work during study", "48 hrs/fortnight", "24 hrs/week"],
                 ["PR pathway", "State-based SkillSelect", "Express Entry (federal)"],
                 ["Climate", "Mostly warm/coastal", "Cold winters, warmer summers"],
