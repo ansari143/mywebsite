@@ -300,7 +300,8 @@ export default function AssistantPanel({ open, onClose, bottomOffset }: Props) {
     if (anchor.current !== null && Math.abs(log.scrollTop - expectedTop.current) > 2) anchor.current = null;
     const atBottom = log.scrollHeight - log.scrollTop - log.clientHeight < STICK_THRESHOLD;
     if (anchor.current === null) stick.current = atBottom;
-    setShowJump(!atBottom);
+    // The welcome screen has nothing newer to jump to.
+    setShowJump(!atBottom && !onlyWelcome);
   };
 
   // The message box grows with its text, up to its maximum height.
@@ -528,10 +529,11 @@ export default function AssistantPanel({ open, onClose, bottomOffset }: Props) {
               <span className="sr-only">. Your learning assistant for lessons and practice.</span>
             </p>
           </div>
-          <button type="button" onClick={() => void newChat()} aria-label="Start a new chat" title="New chat" className={iconButton}>
+          {/* Keeping focus on press stops a phone keyboard from closing first and moving the sheet under the finger. */}
+          <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => void newChat()} aria-label="Start a new chat" title="New chat" className={iconButton}>
             <Icon path={ICONS.plus} className="h-5 w-5" />
           </button>
-          <button type="button" onClick={onClose} aria-label="Close the assistant" title="Close" className={iconButton}>
+          <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={onClose} aria-label="Close the assistant" title="Close" className={iconButton}>
             <Icon path={ICONS.close} className="h-5 w-5" />
           </button>
         </header>
