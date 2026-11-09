@@ -52,7 +52,7 @@ AI mode is used only when **all** of these are set; otherwise the site stays in 
 4. **Budget.**
    - Set `AI_TOTAL_ALLOWANCE_USD`, for example `4` for a $5 credit. It is added to the ledger **once**, the first time the site runs with the database; changing it later has no effect.
    - Optional: set `AI_MONTHLY_BUDGET_USD` (default 4) and `AI_DAILY_BUDGET_USD` (default 0.25).
-5. Redeploy. Opening the chat should no longer show the "Resource mode" notice.
+5. Redeploy. The chat header should then say "AI answers on" instead of "Answering from lessons".
 
 ### Budget rules
 

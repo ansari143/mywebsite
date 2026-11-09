@@ -23,8 +23,8 @@ import type { SessionData } from "@/lib/assistant/session";
 
 export const MAX_INPUT_CHARS = 1000;
 export const RECURSION_LIMIT = 12;
-export const RESOURCE_NOTICE = "Resource mode: browse lessons and practise available questions. AI explanations are temporarily unavailable.";
-export const LIMIT_NOTICE = "You have reached the AI explanation limit for now. Resource mode: browse lessons and practise available questions.";
+export const RESOURCE_NOTICE = "AI answers are paused right now, so I'm answering from our lessons and practice questions.";
+export const LIMIT_NOTICE = "You've reached the AI answer limit for now, so I'm answering from our lessons and practice questions.";
 const AI_LABEL = "AI explanation";
 const LESSON_LABEL = "From our lessons";
 

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import SafeMarkdown from "@/components/assistant/SafeMarkdown";
 import {
@@ -32,10 +33,11 @@ type Part =
   | { kind: "feedback"; feedback: PracticeFeedback }
   | { kind: "error"; text: string; retry: ChatBody | null };
 
-type Message = { id: number; role: "user" | "assistant"; text?: string; parts: Part[]; pending: boolean; stopped?: boolean };
+type Message = { id: number; role: "user" | "assistant"; text?: string; parts: Part[]; pending: boolean; stopped?: boolean; welcome?: boolean };
 
 const API = "/api/assistant";
 const UNAVAILABLE = "The assistant is unavailable right now. Please try again in a few minutes.";
+const MAX_INPUT = 1000;
 const LANGUAGES: { value: Language; label: string }[] = [
   { value: "en", label: "English" },
   { value: "hi", label: "हिन्दी" },
@@ -56,6 +58,16 @@ const KIND_LABELS: Record<string, string> = {
   agent: "Agent",
   page: "Page",
 };
+/** One-line descriptions and icons for the server's starter actions. */
+const STARTER_DETAILS: Record<string, { hint: string; icon: keyof typeof ICONS }> = {
+  "message:explain": { hint: "Get a clear explanation at your level", icon: "spark" },
+  "message:find": { hint: "Search lessons, courses and guides", icon: "search" },
+  "message:practice": { hint: "Quiz yourself and see how you did", icon: "check" },
+};
+const EXAMPLES = ["What is an AI agent?", "Explain prompt engineering", "IELTS speaking tips", "Study in Canada"];
+/** Sections whose pages are lessons, tests or guides the assistant can explain. */
+const EXPLAINABLE_SECTIONS = new Set(["ai-skills-course", "agents", "ai-interview-questions", "ai-models", "courses", "practice-tests", "skills", "blog", "study-abroad", "career-guidance", "global-careers"]);
+const STICK_THRESHOLD = 80;
 
 type Props = { open: boolean; onClose: () => void; bottomOffset: number };
 
@@ -89,6 +101,26 @@ function useVisualViewport() {
   return viewport;
 }
 
+/** The main heading of the page the visitor is on, when it is a lesson, test or guide. */
+function usePageTopic() {
+  const pathname = usePathname();
+  const [topic, setTopic] = useState<string | null>(null);
+  useEffect(() => {
+    const segments = (pathname ?? "").split("/").filter(Boolean);
+    if (segments.length < 2 || !EXPLAINABLE_SECTIONS.has(segments[0])) {
+      setTopic(null);
+      return;
+    }
+    // Read the heading after the new page has rendered.
+    const frame = requestAnimationFrame(() => {
+      const heading = document.querySelector("main h1, h1")?.textContent?.replace(/\s+/g, " ").trim() ?? "";
+      setTopic(heading.length >= 3 && heading.length <= 120 ? heading : null);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [pathname]);
+  return topic;
+}
+
 function Icon({ path, className = "h-4 w-4" }: { path: string; className?: string }) {
   return (
     <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className={className}>
@@ -102,24 +134,58 @@ const ICONS = {
   send: "M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z",
   stop: "M6 6h12v12H6z",
   retry: "M1 4v6h6M3.51 15a9 9 0 1 0 2.13-9.36L1 10",
+  copy: "M9 9h11v11H9zM5 15H4V4h11v1",
+  done: "M20 6 9 17l-5-5",
+  down: "M12 5v14M19 12l-7 7-7-7",
+  arrow: "M5 12h14M13 6l6 6-6 6",
+  spark: "M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.8 2.8M14.9 14.9l2.8 2.8M6.3 17.7l2.8-2.8M14.9 9.1l2.8-2.8",
+  search: "M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.35-4.35",
+  check: "M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11",
+  page: "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5",
+  info: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 16v-4M12 8h.01",
 };
+
+function Avatar({ size = "sm" }: { size?: "sm" | "lg" }) {
+  const box = size === "lg" ? "h-12 w-12 text-lg" : "h-7 w-7 text-xs";
+  return (
+    <span aria-hidden className={`inline-flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-blue-600 to-violet-600 font-bold text-white shadow-sm ${box}`}>
+      N
+    </span>
+  );
+}
+
+/** Plain text of an answer, for copying. */
+function answerText(message: Message) {
+  return message.parts
+    .flatMap((p) => (p.kind === "ai" || p.kind === "markdown" ? [p.text] : []))
+    .join("\n\n")
+    .replace(/\*\*(.+?)\*\*/g, "$1")
+    .replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1")
+    .trim();
+}
 
 export default function AssistantPanel({ open, onClose, bottomOffset }: Props) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [status, setStatus] = useState<"starting" | "ready" | "unavailable">("starting");
   const [notice, setNotice] = useState<string | null>(null);
+  const [dismissedNotice, setDismissedNotice] = useState<string | null>(null);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [language, setLanguage] = useState<Language>("en");
   const [level, setLevel] = useState<Level>("beginner");
+  const [showJump, setShowJump] = useState(false);
   const token = useRef<string | null>(null);
   const abort = useRef<AbortController | null>(null);
   const nextId = useRef(1);
+  const stick = useRef(true);
+  const anchor = useRef<number | null>(null);
+  const expectedTop = useRef(0);
   const panel = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const logRef = useRef<HTMLDivElement>(null);
   const mobile = useIsMobile();
   const viewport = useVisualViewport();
+  const pageTopic = usePageTopic();
 
   const update = useCallback((id: number, change: (message: Message) => Message) => {
     setMessages((all) => all.map((m) => (m.id === id ? change(m) : m)));
@@ -150,6 +216,7 @@ export default function AssistantPanel({ open, onClose, bottomOffset }: Props) {
           id: nextId.current++,
           role: "assistant",
           pending: false,
+          welcome: true,
           parts: [
             { kind: "markdown", text: data.greeting, label: null },
             { kind: "choices", items: data.starters.map((s) => ({ label: s.label, action: s.action, value: null })) },
@@ -195,11 +262,54 @@ export default function AssistantPanel({ open, onClose, bottomOffset }: Props) {
     else inputRef.current?.focus({ preventScroll: true });
   }, [mobile]);
 
-  // Keep the newest message in view.
+  const scrollToEnd = useCallback((smooth = false) => {
+    const log = logRef.current;
+    if (!log) return;
+    log.scrollTo({ top: log.scrollHeight, behavior: smooth ? "smooth" : "auto" });
+    anchor.current = null;
+    stick.current = true;
+    setShowJump(false);
+  }, []);
+
+  // After a question, keep it at the top so the answer is read from its start as it streams in.
+  // Once the reader scrolls themselves, leave the position alone and offer a button to jump down.
   useLayoutEffect(() => {
     const log = logRef.current;
-    if (log) log.scrollTop = log.scrollHeight;
-  }, [messages]);
+    if (!log) return;
+    if (messages.length === 1 && messages[0].welcome) {
+      // A new chat starts at the top of the welcome screen.
+      log.scrollTo({ top: 0 });
+      anchor.current = null;
+      stick.current = true;
+      setShowJump(false);
+      return;
+    }
+    const el = anchor.current === null ? null : log.querySelector<HTMLElement>(`[data-msg="${anchor.current}"]`);
+    if (el) {
+      log.scrollTop = Math.max(0, el.offsetTop - 12);
+      expectedTop.current = log.scrollTop;
+      setShowJump(log.scrollHeight - log.scrollTop - log.clientHeight > STICK_THRESHOLD);
+    } else if (stick.current) scrollToEnd();
+    else setShowJump(true);
+  }, [messages, scrollToEnd]);
+
+  const onLogScroll = () => {
+    const log = logRef.current;
+    if (!log) return;
+    // A scroll we did not make means the reader has taken over.
+    if (anchor.current !== null && Math.abs(log.scrollTop - expectedTop.current) > 2) anchor.current = null;
+    const atBottom = log.scrollHeight - log.scrollTop - log.clientHeight < STICK_THRESHOLD;
+    if (anchor.current === null) stick.current = atBottom;
+    setShowJump(!atBottom);
+  };
+
+  // The message box grows with its text, up to its maximum height.
+  useLayoutEffect(() => {
+    const box = inputRef.current;
+    if (!box) return;
+    box.style.height = "auto";
+    box.style.height = `${box.scrollHeight}px`;
+  }, [input, open]);
 
   const applyEvent = useCallback(
     (id: number, event: AssistantEvent) => {
@@ -261,6 +371,7 @@ export default function AssistantPanel({ open, onClose, bottomOffset }: Props) {
       if (busy || status !== "ready") return;
       const userId = display ? nextId.current++ : null;
       const replyId = nextId.current++;
+      anchor.current = userId ?? replyId; // show the new question at the top, its answer below
       setMessages((all) => [
         ...all.filter((m) => m.id !== replaceId),
         ...(userId ? [{ id: userId, role: "user" as const, text: display, parts: [], pending: false }] : []),
@@ -330,18 +441,20 @@ export default function AssistantPanel({ open, onClose, bottomOffset }: Props) {
     }
   };
 
+  const ask = (text: string) => void send({ action: "message", text }, text);
+
   const submit = () => {
     const text = input.trim();
     if (!text || busy) return;
     setInput("");
-    void send({ action: "message", text }, text);
+    ask(text);
   };
 
   const choose = (choice: Choice) => {
     if (choice.action.startsWith("message:")) {
       void send({ action: "message", intent: choice.action.slice(8) }, choice.label);
     } else if (choice.action === "message") {
-      void send({ action: "message", text: choice.value ?? choice.label }, choice.value ?? choice.label);
+      ask(choice.value ?? choice.label);
     } else {
       void send({ action: choice.action, value: choice.value ?? undefined }, choice.label);
     }
@@ -350,6 +463,7 @@ export default function AssistantPanel({ open, onClose, bottomOffset }: Props) {
   const newChat = async () => {
     abort.current?.abort();
     token.current = null;
+    stick.current = true;
     setMessages([]);
     setInput("");
     await startSession();
@@ -374,9 +488,13 @@ export default function AssistantPanel({ open, onClose, bottomOffset }: Props) {
   };
 
   const lastAssistant = [...messages].reverse().find((m) => m.role === "assistant");
+  const onlyWelcome = messages.length === 1 && messages[0].welcome === true;
+  const aiOn = status === "ready" && !notice;
+  const showNotice = notice && notice !== dismissedNotice;
   const sheetStyle = mobile
     ? { height: `${Math.max(320, Math.round((viewport?.height ?? 640) * 0.92))}px`, bottom: `${viewport?.bottomGap ?? 0}px` }
     : { bottom: `${bottomOffset}px` };
+  const iconButton = "inline-flex h-9 w-9 items-center justify-center rounded-lg text-white hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white";
 
   return (
     <>
@@ -392,91 +510,138 @@ export default function AssistantPanel({ open, onClose, bottomOffset }: Props) {
         style={sheetStyle}
         className={
           mobile
-            ? "fixed inset-x-0 z-[70] flex flex-col overflow-hidden rounded-t-2xl border border-slate-200 bg-white text-slate-800 shadow-2xl"
-            : "fixed right-0 top-0 z-[70] flex w-[420px] max-w-[100vw] flex-col border-l border-slate-200 bg-white text-slate-800 shadow-2xl"
+            ? "nisha-sheet-in fixed inset-x-0 z-[70] flex flex-col overflow-hidden rounded-t-2xl border border-slate-200 bg-white text-slate-800 shadow-2xl"
+            : "nisha-panel-in fixed right-0 top-0 z-[70] flex w-[420px] max-w-[100vw] flex-col border-l border-slate-200 bg-white text-slate-800 shadow-2xl"
         }
       >
-        <header className="flex items-start gap-3 bg-gradient-to-r from-blue-700 to-violet-700 px-4 py-3 text-white">
+        <header className="flex items-center gap-3 bg-gradient-to-r from-blue-700 to-violet-700 px-4 py-2.5 text-white">
+          <span aria-hidden className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/20 text-sm font-bold ring-1 ring-white/30">
+            N
+          </span>
           <div className="min-w-0 flex-1">
-            <h2 id="ask-nisha-title" className="font-[family-name:var(--font-display)] text-base font-semibold leading-6">
-              Nisha Global Learning Assistant
+            <h2 id="ask-nisha-title" className="font-[family-name:var(--font-display)] text-base font-semibold leading-5">
+              Ask Nisha
             </h2>
-            <p id="ask-nisha-subtitle" className="text-xs leading-5 text-blue-100">
-              Learn, practise and find your next lesson.
+            <p id="ask-nisha-subtitle" className="flex items-center gap-1.5 text-xs leading-5 text-blue-100">
+              <span aria-hidden className={`h-2 w-2 rounded-full ${status === "unavailable" ? "bg-rose-300" : aiOn ? "bg-emerald-300" : "bg-amber-200"}`} />
+              {status === "starting" ? "Connecting…" : status === "unavailable" ? "Offline" : aiOn ? "AI answers on" : "Answering from lessons"}
+              <span className="sr-only">. Your learning assistant for lessons and practice.</span>
             </p>
           </div>
-          <button type="button" onClick={() => void newChat()} className="inline-flex h-9 items-center gap-1 rounded-lg px-2 text-xs font-semibold text-white hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
-            <Icon path={ICONS.plus} />
-            New chat
+          <button type="button" onClick={() => void newChat()} aria-label="Start a new chat" title="New chat" className={iconButton}>
+            <Icon path={ICONS.plus} className="h-5 w-5" />
           </button>
-          <button type="button" onClick={onClose} aria-label="Close the assistant" className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-white hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">
+          <button type="button" onClick={onClose} aria-label="Close the assistant" title="Close" className={iconButton}>
             <Icon path={ICONS.close} className="h-5 w-5" />
           </button>
         </header>
 
-        <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 bg-slate-50 px-4 py-2 text-xs text-slate-600">
-          <label className="flex items-center gap-1">
-            Language
-            <select value={language} onChange={(e) => setLanguage(e.target.value as Language)} className="rounded-md border border-slate-300 bg-white px-1.5 py-1 text-xs text-slate-800">
+        <div className="flex items-center gap-3 border-b border-slate-200 bg-slate-50 px-4 py-1.5 text-xs text-slate-600">
+          <label className="flex items-center gap-1.5">
+            <span>Language</span>
+            <select value={language} onChange={(e) => setLanguage(e.target.value as Language)} className="rounded-md border border-slate-300 bg-white px-1.5 py-0.5 text-xs text-slate-800">
               {LANGUAGES.map((l) => <option key={l.value} value={l.value}>{l.label}</option>)}
             </select>
           </label>
-          <label className="flex items-center gap-1">
-            Level
-            <select value={level} onChange={(e) => setLevel(e.target.value as Level)} className="rounded-md border border-slate-300 bg-white px-1.5 py-1 text-xs text-slate-800">
+          <label className="flex items-center gap-1.5">
+            <span>Level</span>
+            <select value={level} onChange={(e) => setLevel(e.target.value as Level)} className="rounded-md border border-slate-300 bg-white px-1.5 py-0.5 text-xs text-slate-800">
               {LEVELS.map((l) => <option key={l.value} value={l.value}>{l.label}</option>)}
             </select>
           </label>
         </div>
 
-        {notice ? (
-          <p role="status" className="border-b border-amber-200 bg-amber-50 px-4 py-2 text-xs leading-5 text-amber-900">
-            {notice}
-          </p>
+        {showNotice ? (
+          <div role="status" className="flex items-start gap-2 border-b border-sky-100 bg-sky-50 px-4 py-2 text-xs leading-5 text-sky-900">
+            <Icon path={ICONS.info} className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+            <p className="flex-1 text-sky-900">{notice}</p>
+            <button type="button" onClick={() => setDismissedNotice(notice)} aria-label="Dismiss this note" className="-mr-1 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded text-sky-800 hover:bg-sky-100">
+              <Icon path={ICONS.close} className="h-3.5 w-3.5" />
+            </button>
+          </div>
         ) : null}
 
-        <div ref={logRef} tabIndex={-1} role="log" aria-live="polite" aria-relevant="additions text" aria-busy={busy} className="flex-1 space-y-4 overflow-y-auto overscroll-contain px-4 py-4 text-sm leading-6 focus:outline-none">
-          {status === "starting" && !messages.length ? <p className="text-slate-500">Starting…</p> : null}
-          {status === "unavailable" ? (
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
-              <p>{UNAVAILABLE}</p>
-              <p className="mt-2">
-                Meanwhile, browse the{" "}
-                <Link href="/ai-skills-course" className="font-medium text-blue-700 underline">AI course</Link> or the{" "}
-                <Link href="/practice-tests" className="font-medium text-blue-700 underline">practice tests</Link>.
-              </p>
-              <button type="button" onClick={() => void startSession()} className="site-btn-secondary mt-3 gap-1 py-1.5">
-                <Icon path={ICONS.retry} />
-                Try again
-              </button>
-            </div>
-          ) : null}
-          {messages.map((message) =>
-            message.role === "user" ? (
-              <div key={message.id} className="flex justify-end">
-                <p className="max-w-[85%] whitespace-pre-wrap break-words rounded-2xl rounded-br-md bg-blue-600 px-3 py-2 text-white">{message.text}</p>
+        <div className="relative min-h-0 flex-1">
+          <div
+            ref={logRef}
+            tabIndex={-1}
+            role="log"
+            aria-live="polite"
+            aria-relevant="additions text"
+            aria-busy={busy}
+            onScroll={onLogScroll}
+            className="relative h-full space-y-5 overflow-y-auto overscroll-contain px-4 py-4 text-sm leading-6 focus:outline-none"
+          >
+            {status === "starting" && !messages.length ? (
+              <div className="flex items-center gap-2 text-slate-500">
+                <Avatar />
+                <TypingDots label="Connecting" />
               </div>
-            ) : (
-              <AssistantMessage
-                key={message.id}
-                message={message}
-                active={message === lastAssistant && !busy}
-                onChoose={choose}
-                onAnswer={(optionId, text) => void send({ action: "answer", value: optionId }, `${optionId}. ${text}`)}
-                onRetry={(body) => void send(body, undefined, message.id)}
-              />
-            ),
-          )}
+            ) : null}
+            {status === "unavailable" ? (
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
+                <p>{UNAVAILABLE}</p>
+                <p className="mt-2">
+                  Meanwhile, browse the{" "}
+                  <Link href="/ai-skills-course" className="font-medium text-blue-700 underline">AI course</Link> or the{" "}
+                  <Link href="/practice-tests" className="font-medium text-blue-700 underline">practice tests</Link>.
+                </p>
+                <button type="button" onClick={() => void startSession()} className="site-btn-secondary mt-3 gap-1 py-1.5">
+                  <Icon path={ICONS.retry} />
+                  Try again
+                </button>
+              </div>
+            ) : null}
+            {messages.map((message) =>
+              message.welcome ? (
+                <Welcome
+                  key={message.id}
+                  message={message}
+                  active={onlyWelcome && !busy && status === "ready"}
+                  pageTopic={pageTopic}
+                  onChoose={choose}
+                  onAsk={ask}
+                />
+              ) : message.role === "user" ? (
+                <div key={message.id} data-msg={message.id} className="flex justify-end">
+                  <p className="max-w-[85%] whitespace-pre-wrap break-words rounded-2xl rounded-br-md bg-blue-600 px-3.5 py-2 text-white shadow-sm">{message.text}</p>
+                </div>
+              ) : (
+                <div key={message.id} data-msg={message.id} className="flex gap-2.5">
+                  <Avatar />
+                  <div className="min-w-0 flex-1">
+                    <AssistantMessage
+                      message={message}
+                      active={message === lastAssistant && !busy}
+                      onChoose={choose}
+                      onAnswer={(optionId, text) => void send({ action: "answer", value: optionId }, `${optionId}. ${text}`)}
+                      onRetry={(body) => void send(body, undefined, message.id)}
+                    />
+                  </div>
+                </div>
+              ),
+            )}
+          </div>
+          {showJump ? (
+            <button
+              type="button"
+              onClick={() => scrollToEnd(true)}
+              className="absolute bottom-3 left-1/2 inline-flex -translate-x-1/2 items-center gap-1 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-md hover:bg-slate-50"
+            >
+              <Icon path={ICONS.down} className="h-3.5 w-3.5" />
+              {busy ? "Follow the answer" : "Jump to latest"}
+            </button>
+          ) : null}
         </div>
 
         <form
-          className="border-t border-slate-200 bg-white px-3 pb-3 pt-2"
+          className="border-t border-slate-200 bg-white px-3 pb-2.5 pt-2.5"
           onSubmit={(event) => {
             event.preventDefault();
             submit();
           }}
         >
-          <div className="flex items-end gap-2">
+          <div className="flex items-end gap-2 rounded-2xl border border-slate-300 bg-white p-1.5 pl-3 transition focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-200">
             <label htmlFor="ask-nisha-input" className="sr-only">
               Your message
             </label>
@@ -484,10 +649,10 @@ export default function AssistantPanel({ open, onClose, bottomOffset }: Props) {
               id="ask-nisha-input"
               ref={inputRef}
               value={input}
-              maxLength={1000}
+              maxLength={MAX_INPUT}
               rows={1}
               disabled={status !== "ready"}
-              placeholder="Ask about a topic, a lesson or practice…"
+              placeholder={busy ? "Nisha is answering…" : "Ask about a topic, a lesson or practice…"}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => {
                 if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) {
@@ -495,24 +660,116 @@ export default function AssistantPanel({ open, onClose, bottomOffset }: Props) {
                   submit();
                 }
               }}
-              className="max-h-28 min-h-11 flex-1 resize-none rounded-xl border border-slate-300 px-3 py-2.5 text-base leading-6 text-slate-900 placeholder:text-slate-500 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200 sm:text-sm"
+              className="max-h-32 min-h-8 flex-1 resize-none self-center border-0 bg-transparent px-0 py-1 text-base leading-6 text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-0 sm:text-sm"
             />
             {busy ? (
-              <button type="button" onClick={stop} aria-label="Stop the answer" className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-300 bg-white text-slate-700 hover:bg-slate-50">
-                <Icon path={ICONS.stop} />
+              <button type="button" onClick={stop} aria-label="Stop the answer" className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+                <Icon path={ICONS.stop} className="h-3.5 w-3.5" />
+                Stop
               </button>
             ) : (
-              <button type="submit" aria-label="Send" disabled={!input.trim() || status !== "ready"} className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 text-white disabled:opacity-50">
+              <button type="submit" aria-label="Send" disabled={!input.trim() || status !== "ready"} className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 text-white transition disabled:from-slate-300 disabled:to-slate-300">
                 <Icon path={ICONS.send} />
               </button>
             )}
           </div>
-          <p className="mt-1.5 text-[0.75rem] leading-4 text-slate-500">
-            AI answers can make mistakes. Check important information. Chats are not saved after you close the page.
-          </p>
+          <div className="mt-1.5 flex items-start justify-between gap-3 text-[0.75rem] leading-4 text-slate-500">
+            <p className="text-slate-500">AI can make mistakes; check important information. Chats are not saved after you close the page.</p>
+            {input.length > MAX_INPUT - 200 ? (
+              <span className={`shrink-0 tabular-nums ${input.length >= MAX_INPUT ? "font-semibold text-rose-700" : ""}`}>
+                {input.length}/{MAX_INPUT}
+              </span>
+            ) : null}
+          </div>
         </form>
       </div>
     </>
+  );
+}
+
+function Welcome({
+  message,
+  active,
+  pageTopic,
+  onChoose,
+  onAsk,
+}: {
+  message: Message;
+  active: boolean;
+  pageTopic: string | null;
+  onChoose: (choice: Choice) => void;
+  onAsk: (text: string) => void;
+}) {
+  const greeting = message.parts.find((p) => p.kind === "markdown");
+  const starters = message.parts.flatMap((p) => (p.kind === "choices" ? p.items : []));
+  return (
+    <div className="space-y-4">
+      <div className="flex flex-col items-center pt-2 text-center">
+        <Avatar size="lg" />
+        <p className="mt-3 font-[family-name:var(--font-display)] text-lg font-semibold text-slate-900">
+          {greeting?.kind === "markdown" ? greeting.text : "Hi! What would you like to learn today?"}
+        </p>
+        <p className="mt-1 max-w-[30ch] text-xs leading-5 text-slate-500">I can explain topics, point you to the right lesson and quiz you.</p>
+      </div>
+
+      {pageTopic ? (
+        <button
+          type="button"
+          disabled={!active}
+          onClick={() => onAsk(`Explain ${pageTopic}`)}
+          className="flex w-full items-center gap-3 rounded-xl border border-violet-200 bg-violet-50/70 p-3 text-left transition hover:border-violet-300 hover:bg-violet-50 disabled:cursor-default disabled:opacity-60"
+        >
+          <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-violet-700 ring-1 ring-violet-200">
+            <Icon path={ICONS.page} />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-xs font-semibold uppercase tracking-wide text-violet-700">Explain this page</span>
+            <span className="block truncate font-medium text-slate-900">{pageTopic}</span>
+          </span>
+          <Icon path={ICONS.arrow} className="h-4 w-4 shrink-0 text-violet-600" />
+        </button>
+      ) : null}
+
+      <div className="grid gap-2">
+        {starters.map((choice) => {
+          const details = STARTER_DETAILS[choice.action];
+          return (
+            <button
+              key={choice.action}
+              type="button"
+              disabled={!active}
+              onClick={() => onChoose(choice)}
+              className="flex w-full items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 text-left transition hover:border-blue-300 hover:bg-blue-50/60 disabled:cursor-default disabled:opacity-60"
+            >
+              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-700">
+                <Icon path={ICONS[details?.icon ?? "spark"]} />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block font-semibold text-slate-900">{choice.label}</span>
+                {details ? <span className="block text-xs text-slate-500">{details.hint}</span> : null}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div>
+        <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">Try asking</p>
+        <div className="flex flex-wrap gap-2">
+          {EXAMPLES.map((example) => (
+            <button
+              key={example}
+              type="button"
+              disabled={!active}
+              onClick={() => onAsk(example)}
+              className="min-h-9 rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-700 transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-800 disabled:cursor-default disabled:opacity-60"
+            >
+              {example}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -522,9 +779,38 @@ function Label({ children, tone = "blue" }: { children: string; tone?: "blue" | 
 }
 
 function ScoreLine({ score }: { score: Score }) {
-  const parts = [`Score: ${score.correct}/${score.answered}`];
+  if (!score.answered && !score.self_checked) return null;
+  const parts = [`${score.correct}/${score.answered} correct`];
   if (score.self_checked) parts.push(`self-checked ${score.self_correct}/${score.self_checked}`);
-  return <p className="text-xs text-slate-500">{parts.join(" · ")}</p>;
+  return (
+    <p className="inline-flex rounded-full bg-white px-2 py-0.5 text-xs font-medium text-slate-600 ring-1 ring-slate-200">
+      Score: {parts.join(" · ")}
+    </p>
+  );
+}
+
+function CopyButton({ text }: { text: string }) {
+  const [copied, setCopied] = useState(false);
+  useEffect(() => {
+    if (!copied) return;
+    const timer = setTimeout(() => setCopied(false), 1800);
+    return () => clearTimeout(timer);
+  }, [copied]);
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        navigator.clipboard
+          ?.writeText(text)
+          .then(() => setCopied(true))
+          .catch(() => undefined);
+      }}
+      className="inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-xs font-medium text-slate-500 hover:bg-slate-100 hover:text-slate-800"
+    >
+      <Icon path={copied ? ICONS.done : ICONS.copy} className="h-3.5 w-3.5" />
+      <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
+    </button>
+  );
 }
 
 type MessageProps = {
@@ -538,6 +824,7 @@ type MessageProps = {
 function AssistantMessage({ message, active, onChoose, onAnswer, onRetry }: MessageProps) {
   const cards = message.parts.flatMap((p) => (p.kind === "resources" ? p.items : []));
   const allowed = allowedLinkSet(cards);
+  const copyText = message.pending ? "" : answerText(message);
   return (
     <div className="space-y-3">
       {message.parts.map((part, index) => {
@@ -553,7 +840,7 @@ function AssistantMessage({ message, active, onChoose, onAnswer, onRetry }: Mess
             return (
               <div key={index} className="space-y-1.5">
                 <Label tone="violet">{part.label}</Label>
-                {part.text ? <SafeMarkdown text={part.text} allowedLinks={allowed} /> : <TypingDots />}
+                {part.text ? <SafeMarkdown text={part.text} allowedLinks={allowed} /> : <TypingDots label="Nisha is thinking" />}
                 {part.interrupted ? <p className="text-xs font-medium text-amber-800">Interrupted: this answer is incomplete.</p> : null}
               </div>
             );
@@ -567,17 +854,23 @@ function AssistantMessage({ message, active, onChoose, onAnswer, onRetry }: Mess
             return (
               <section key={index} aria-label={part.title} className="space-y-2">
                 <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500">{part.title}</h3>
-                <ul className="space-y-2">
+                <ul className="space-y-1.5">
                   {part.items.map((item) => (
                     <li key={item.id}>
-                      <a href={item.url} className="block rounded-xl border border-slate-200 bg-white p-3 transition hover:border-blue-300 hover:bg-blue-50/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500">
-                        <span className="flex items-center gap-2 text-xs text-slate-500">
-                          {item.ref ? <span className="font-semibold text-violet-700">[{item.ref}]</span> : null}
-                          {KIND_LABELS[item.kind] ?? "Page"}
-                          {item.level && item.level !== "any" ? ` · ${item.level}` : ""}
+                      <a
+                        href={item.url}
+                        className="group flex items-start gap-2.5 rounded-xl border border-slate-200 bg-white px-3 py-2.5 transition hover:border-blue-300 hover:bg-blue-50/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500"
+                      >
+                        <span className="min-w-0 flex-1">
+                          <span className="flex items-center gap-1.5 text-[0.7rem] font-medium uppercase tracking-wide text-slate-500">
+                            {item.ref ? <span className="font-bold text-violet-700">[{item.ref}]</span> : null}
+                            {KIND_LABELS[item.kind] ?? "Page"}
+                            {item.level && item.level !== "any" ? <span className="normal-case tracking-normal">· {item.level}</span> : null}
+                          </span>
+                          <span className="mt-0.5 block font-semibold leading-5 text-blue-800 group-hover:underline">{item.title}</span>
+                          {item.description ? <span className="mt-0.5 line-clamp-2 text-xs leading-5 text-slate-600">{item.description}</span> : null}
                         </span>
-                        <span className="mt-0.5 block font-semibold leading-5 text-blue-800">{item.title}</span>
-                        {item.description ? <span className="mt-0.5 block text-xs leading-5 text-slate-600">{item.description}</span> : null}
+                        <Icon path={ICONS.arrow} className="mt-1 h-4 w-4 shrink-0 text-slate-400 transition group-hover:translate-x-0.5 group-hover:text-blue-600" />
                       </a>
                     </li>
                   ))}
@@ -603,7 +896,7 @@ function AssistantMessage({ message, active, onChoose, onAnswer, onRetry }: Mess
           case "question": {
             const { question } = part;
             return (
-              <div key={index} className="space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-3">
+              <div key={index} className="space-y-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3">
                 <div className="flex flex-wrap items-center gap-2">
                   {question.aiGenerated ? <Label tone="violet">AI-generated practice question</Label> : <Label>Practice question</Label>}
                   <span className="text-xs text-slate-500">{question.topic}</span>
@@ -623,9 +916,11 @@ function AssistantMessage({ message, active, onChoose, onAnswer, onRetry }: Mess
                         type="button"
                         disabled={!active}
                         onClick={() => onAnswer(option.id, option.text)}
-                        className="flex min-h-10 items-start gap-2 rounded-lg border border-slate-300 bg-white px-3 py-2 text-left transition hover:border-blue-400 hover:bg-blue-50 disabled:cursor-default disabled:opacity-60"
+                        className="flex min-h-10 items-start gap-2.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-left transition hover:border-blue-400 hover:bg-blue-50 disabled:cursor-default disabled:opacity-60"
                       >
-                        <span className="font-semibold text-blue-700">{option.id.length <= 2 ? option.id : ""}</span>
+                        {option.id.length <= 2 ? (
+                          <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-50 text-xs font-bold text-blue-700 ring-1 ring-blue-200">{option.id}</span>
+                        ) : null}
                         <span>{option.text}</span>
                       </button>
                     ))}
@@ -648,7 +943,7 @@ function AssistantMessage({ message, active, onChoose, onAnswer, onRetry }: Mess
           case "error":
             return (
               <div key={index} role="alert" className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-900">
-                <p>{part.text}</p>
+                <p className="text-rose-900">{part.text}</p>
                 {part.retry ? (
                   <button type="button" onClick={() => onRetry(part.retry!)} className="mt-2 inline-flex items-center gap-1 rounded-lg border border-rose-300 bg-white px-2.5 py-1 text-xs font-semibold text-rose-900 hover:bg-rose-100">
                     <Icon path={ICONS.retry} />
@@ -661,8 +956,13 @@ function AssistantMessage({ message, active, onChoose, onAnswer, onRetry }: Mess
             return null;
         }
       })}
-      {message.pending && !message.parts.length ? <TypingDots /> : null}
+      {message.pending && !message.parts.length ? <TypingDots label="Nisha is thinking" /> : null}
       {message.stopped ? <p className="text-xs text-slate-500">Stopped.</p> : null}
+      {copyText.length > 40 ? (
+        <div className="-ml-1.5">
+          <CopyButton text={copyText} />
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -680,7 +980,7 @@ function Feedback({ feedback }: { feedback: PracticeFeedback }) {
   }
   if (feedback.selfChecked) {
     return (
-      <div className="space-y-1 rounded-xl border border-slate-200 bg-white p-3">
+      <div className="space-y-1.5 rounded-xl border border-slate-200 bg-white p-3">
         <p className="font-medium">{feedback.gotIt ? "Nice: marked as right by you." : "Marked to review. Keep practising!"}</p>
         <ScoreLine score={feedback.score} />
       </div>
@@ -688,7 +988,7 @@ function Feedback({ feedback }: { feedback: PracticeFeedback }) {
   }
   return (
     <div className={`space-y-1.5 rounded-xl border p-3 ${feedback.correct ? "border-emerald-200 bg-emerald-50" : "border-amber-200 bg-amber-50"}`}>
-      <p className="font-semibold">{feedback.correct ? "✓ Correct" : "✗ Not quite"}</p>
+      <p className={`font-semibold ${feedback.correct ? "text-emerald-800" : "text-amber-900"}`}>{feedback.correct ? "✓ Correct" : "✗ Not quite"}</p>
       {!feedback.correct && feedback.answer ? (
         <p>
           The answer is <strong>{feedback.answer.id.length <= 2 ? `${feedback.answer.id}. ` : ""}{feedback.answer.text}</strong>
@@ -705,12 +1005,15 @@ function Feedback({ feedback }: { feedback: PracticeFeedback }) {
   );
 }
 
-function TypingDots() {
+function TypingDots({ label }: { label: string }) {
   return (
-    <span className="inline-flex items-center gap-1 py-1" aria-label="Writing an answer" role="status">
-      {[0, 1, 2].map((i) => (
-        <span key={i} className="h-1.5 w-1.5 animate-bounce rounded-full bg-violet-400" style={{ animationDelay: `${i * 120}ms` }} />
-      ))}
+    <span className="inline-flex items-center gap-2 py-1 text-xs text-slate-500" role="status">
+      <span className="inline-flex items-center gap-1" aria-hidden>
+        {[0, 1, 2].map((i) => (
+          <span key={i} className="h-1.5 w-1.5 animate-bounce rounded-full bg-violet-400" style={{ animationDelay: `${i * 120}ms` }} />
+        ))}
+      </span>
+      {label}…
     </span>
   );
 }

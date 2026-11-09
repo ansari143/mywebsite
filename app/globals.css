@@ -274,3 +274,29 @@ main dd.text-slate-600 {
   display: inline-block;
   padding-block: 0.5rem;
 }
+
+/* Ask Nisha: the chat panel slides in from the side (desktop) or up from the bottom (phones). */
+@keyframes nisha-panel-in {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+}
+@keyframes nisha-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+.nisha-panel-in {
+  animation: nisha-panel-in 0.18s ease-out;
+}
+.nisha-sheet-in {
+  animation: nisha-sheet-in 0.2s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nisha-panel-in,
+  .nisha-sheet-in {
+    animation: none;
+  }
+}
