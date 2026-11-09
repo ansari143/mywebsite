@@ -11,7 +11,7 @@ export const metadata = {
   },
 };
 
-const EFFECTIVE_DATE = "October 26, 2026";
+const EFFECTIVE_DATE = "November 8, 2026";
 const EMAIL = "nishaglobaleducation@gmail.com";
 
 function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
@@ -41,7 +41,7 @@ export default function PrivacyPolicyPage() {
     name: "Privacy Policy",
     description: metadata.description,
     url: "https://www.nishaglobaleducation.com/privacy-policy",
-    dateModified: "2026-10-26",
+    dateModified: "2026-11-08",
     isPartOf: { "@type": "WebSite", name: "Nishaglobal Education", url: "https://www.nishaglobaleducation.com" },
   };
 
@@ -70,6 +70,7 @@ export default function PrivacyPolicyPage() {
               <li>You do not need an account. Practice tests, scores and progress are saved only in your own browser.</li>
               <li>Speaking recordings never leave your device.</li>
               <li>We collect personal information only when you contact us.</li>
+              <li>Ask Nisha chats are not stored and end when you close the tab.</li>
               <li>Ads are loaded only if you choose Accept, and you can change your choice at any time.</li>
               <li>We do not sell your personal information.</li>
             </ul>
@@ -104,6 +105,12 @@ export default function PrivacyPolicyPage() {
               <strong>Advertising.</strong> If you choose Accept on our cookie banner, Google AdSense is loaded to show ads.
               Google and its partners may then use cookies and similar technologies to show ads based on your visits to this
               and other websites, and to measure them. If you choose Decline, the AdSense code is not loaded at all.
+            </p>
+            <p>
+              <strong>When you use Ask Nisha.</strong> Our learning assistant answers using the website&apos;s own lessons.
+              What you type is processed by our host, Vercel, only to answer you, and is not stored: the chat exists only in
+              your open browser tab and ends when you close it. Please do not type personal or sensitive information into the
+              chat.
             </p>
             <p>
               <strong>Course videos.</strong> Videos are embedded from YouTube in privacy-enhanced mode. Nothing is loaded from
@@ -186,6 +193,10 @@ export default function PrivacyPolicyPage() {
                 (legitimate interest).
               </li>
               <li>
+                <strong>To answer your questions in Ask Nisha</strong>, because you asked (legitimate interest in providing
+                the learning assistant).
+              </li>
+              <li>
                 <strong>To keep the website secure and working</strong>, using hosting logs (legitimate interest).
               </li>
               <li>
@@ -218,6 +229,7 @@ export default function PrivacyPolicyPage() {
           <Section id="retention" title="How long we keep information">
             <ul>
               <li>Contact messages: while we handle your enquiry and any follow-up, and normally no longer than two years.</li>
+              <li>Ask Nisha chats: not stored; a chat ends when you close the browser tab.</li>
               <li>Analytics: aggregated, anonymous counts with no personal identifiers.</li>
               <li>Hosting logs: for a limited period set by our host for security and troubleshooting.</li>
               <li>Information stored in your browser: until you clear it, as described above.</li>
