@@ -205,8 +205,11 @@ export default function AssistantPanel({ open, onClose, bottomOffset }: Props) {
     (id: number, event: AssistantEvent) => {
       switch (event.event) {
         case "mode":
-          if (event.data.mode === "resource") setNotice(event.data.notice ?? null);
-          else {
+          if (event.data.mode === "resource") {
+            setNotice(event.data.notice ?? null);
+            // The AI attempt fell back before writing anything: drop its empty "AI explanation" placeholder.
+            update(id, (m) => ({ ...m, parts: m.parts.filter((p) => !(p.kind === "ai" && !p.text)) }));
+          } else {
             setNotice(null);
             update(id, (m) => ({ ...m, parts: [...m.parts, { kind: "ai", text: "", label: event.data.label ?? "AI explanation", streaming: true, interrupted: false }] }));
           }
