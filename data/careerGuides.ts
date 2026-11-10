@@ -543,7 +543,7 @@ export const careerGuides: CareerGuide[] = [
         items: [
           "Language proficiency tests: $200-300 (IELTS/TOEFL/PTE)",
           "University application fees: $75-200 per application",
-          "Student visa processing: $100-600 depending on country",
+          "Student visa fees: about $100-1,700 depending on country (for example Canada CAD 150, UK £558, Australia AUD 2,500)",
           "International health insurance: $600-2,500 annually",
           "Round-trip airfare: $1,000-2,500",
           "Initial settlement (first month): $3,000-6,000",
