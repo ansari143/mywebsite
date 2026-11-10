@@ -509,10 +509,12 @@ export default function AssistantPanel({ open, onClose, bottomOffset }: Props) {
         hidden={!open}
         onKeyDown={onKeyDown}
         style={sheetStyle}
+        // [&[hidden]]:hidden: the flex class would otherwise override the hidden attribute.
         className={
-          mobile
+          "[&[hidden]]:hidden " +
+          (mobile
             ? "nisha-sheet-in fixed inset-x-0 z-[70] flex flex-col overflow-hidden rounded-t-2xl border border-slate-200 bg-white text-slate-800 shadow-2xl"
-            : "nisha-panel-in fixed right-0 top-0 z-[70] flex w-[420px] max-w-[100vw] flex-col border-l border-slate-200 bg-white text-slate-800 shadow-2xl"
+            : "nisha-panel-in fixed right-0 top-0 z-[70] flex w-[420px] max-w-[100vw] flex-col border-l border-slate-200 bg-white text-slate-800 shadow-2xl")
         }
       >
         <header className="flex items-center gap-3 bg-gradient-to-r from-blue-700 to-violet-700 px-4 py-2.5 text-white">
