@@ -241,7 +241,7 @@ export const countryGuides: CountryGuide[] = [
       { label: "English tests", value: "IELTS, TOEFL, PTE or CAEL, depending on the institution" },
     ],
     recentChanges: [
-      "2026 study permit cap: about 155,000 permits for new students. Most new students need a provincial or territorial attestation letter (PAL); master's and PhD students at public institutions are reported to be exempt from the cap. Check your case on the IRCC website.",
+      "2026 study permit cap: about 155,000 permits for new students. Most new students need a provincial or territorial attestation letter (PAL or TAL), but since 1 January 2026 master's and PhD students at public institutions don't need one (Quebec has its own requirements). Check your case on the IRCC website.",
       "Since November 2024, off-campus work is limited to 24 hours a week during term.",
       "PGWP: college and other non-degree programs must be in an eligible field of study, and the eligible list is frozen for 2026. Bachelor's, master's and PhD graduates are generally not affected by the field rule. PGWP applicants also need an English or French test result.",
       "Open work permits for spouses are now mainly limited to spouses of students in longer master's programs, PhDs and some professional programs.",
