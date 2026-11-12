@@ -3293,7 +3293,7 @@ class APIService {
       {
         question: "Can I develop iOS apps without paying the $99 Developer fee?",
         answer:
-          "Yes. You can develop and test apps on the Simulator for free. The $99/year fee is only required to deploy apps to real devices and publish on the App Store. It renews annually."
+          "Yes. With a free Apple Account you can build apps, run them in the Simulator and test them on your own iPhone (Xcode calls this a Personal Team). The $99/year Apple Developer Program is needed to share test builds through TestFlight and to publish on the App Store. It renews annually."
       },
       {
         question: "Is Swift hard to learn?",
@@ -3833,7 +3833,8 @@ object RetrofitClient {
           "• Create app icon, screenshots, and promotional graphics.",
           "• Write app description, privacy policy, and release notes.",
           "• Set up app categories, target audience, content rating.",
-          "• Understand Google Play's app review process (usually 1–4 hours).",
+          "• Understand Google Play's app review process (a few hours up to 7 days, longer in exceptional cases).",
+          "• New personal developer accounts must first run a closed test with at least 12 testers for 14 days before publishing to everyone.",
           "",
           "Step 14: Advanced mini-project.",
           "• Project: Social Photo Sharing App.",
@@ -4134,7 +4135,7 @@ object RepositoryModule {
       {
         question: "How long does it take Google to review my app?",
         answer:
-          "Google Play review is usually fast, taking 1–4 hours. If approved, your app appears in the store within minutes. If rejected, the reason is clearly stated and you can resubmit quickly."
+          "Google says reviews can take from a few hours up to 7 days, or longer in exceptional cases. If you have a new personal developer account, you must first run a closed test with at least 12 testers for 14 days before you can publish to everyone. If approved, your app appears in the store within minutes. If rejected, the reason is clearly stated and you can resubmit quickly."
       },
       {
         question: "What is the difference between Jetpack Compose and XML layouts?",
